@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v382</title>
+<title>مركز الصيانة v383</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v382 — ١٨ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v383 — ١٨ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -218,6 +218,7 @@ document.addEventListener('DOMContentLoaded',function(){
         الهامش = بعد الخصم (_anSaleF) وبالفصل قطع/خدمات، وأي بند من غير سعر تكلفة بيتحذّر منه. نصيب الشريك في دورة التوزيع = _pcPartnerShare بس (رد رأس المال + الدخول في نص الفترة)، ممنوع Math.round(profit*pct/100) مباشرة.
 ============================================================ */
 /* ===== سجل التعديلات (Changelog) =====
+v383: [🧾 باقي المطلوب في المطبعة (من غير شاشات جديدة — كله جوه الموجود): (١) إيصال أمر الشغل (80mm) بـ QR فيه الكود — مولّد QR مكتوب بإيدي (بايت، تصحيح M، إصدارات ١–٦) واتأكد بفك شفرته بـ OpenCV لكل ٨ أقنعة (٧٢/٧٢) — زرار «🧾 إيصال» في تفاصيل الأمر • (٢) ملفات العميل: زرار «📎 ملفات» في تفاصيل الأمر (حد ٢٥ ميجا)، الملف محلي (print_blobs، مش في النسخة الاحتياطية) + رفع لـ Supabase Storage (bucket print-files) لو فيه نت، ومسح تلقائي بعد التسليم بـ N يوم (الإعداد في الأسعار ← الحد الأدنى، الافتراضي ٧) — الجهاز اللي معاه صلاحية حذف بيمسح من السيرفر كمان، وغيره بيمسح نسخته المحلية ويعلّم purged • (٣) الجرد الأسبوعي: «📋 جرد الكل» في المخزن + تنبيه لو متأخر (المخزن + لوحة المتابعة) • (٤) ملء الحبر: «🧴 ملء حبر» لماكينات التانكات (لون، مل مضاف، عدّاد، كامل/جزئي) والاستهلاك = المضاف ÷ الصفحات بين ملءتين كاملتين (متوسط آخر ٣) وبيظهر في الماكينة ولو اتفعّل «استخدم المحسوب» بيدخل في تكلفة الصفحة • (٥) تقدير تغطية الحبر من صورة العميل (🎨) بالتقريب (±١٥–٢٥٪) على معيار تغطية ٥٪ — صور بس (PDF محتاج مكتبة مش ممكن أوفلاين). SQL: print_sync_v383.sql (ملفات + Storage). ⚠️ لازم يفضل: أي مخزن بيانات جديد يتسجل في STORES وNOSYNC (لو blob). مش مغطّى: مسح الكاميرا للـQR جوه التطبيق (الـQR بيتقرا بأي كاميرا موبايل)، قراءة العدّادات التلقائية (برنامج Windows)، تقدير الحبر من PDF.]
 v382: [🧹 تبسيط المطبعة (بعد شكوى: الشاشات كتير والكلام كبير): (١) شريط تبويبات ثابت صغير في كل شاشة مطبعة (اليوم · شغل · عدّادات · مخزن · «أكتر» فيها هدر/عروض/ماكينات/أسعار/تكلفة/تقارير/لوحة المتابعة) حسب الصلاحيات — بدل كروت كبيرة وتنقل بين ١٠ شاشات • (٢) شاشة «اليوم» (print): ٣ أزرار بس (أمر شغل جديد / إغلاق اليوم / تسجيل هدر) + مؤشرات (اتقفل كام ماكينة، متأخر، قرّب يخلص) + الشغل المفتوح (متأخر الأول) • (٣) نموذج أمر الشغل: وصف + سعر + مدفوع دلوقتي بس، والباقي (كمية/تسليم/ماكينة/صفحات/عميل/خصم/ملاحظات) في «تفاصيل أكتر» مطوية • (٤) خط ١٣px وكروت أصغر وقايمة أوامر من سطرين في كل شاشات المطبعة (CSS مقصور على [id^=screen-print]) • (٥) بلاطات صغيرة ٣ في الصف في رئيسية موظف المطبعة بدل ٦ كروت كبيرة. ⚠️ لازم يفضل: أي شاشة مطبعة جديدة تتضاف في __PT_MAIN أو __PT_MORE وتتحط فيها <div class="pt-strip">، وأي نموذج جديد يبدأ بالأساسي بس.]
 v381: [🔄 مزامنة المطبعة + 📊 لوحة متابعة المالك: (١) صندوق صادر في IndexedDB (print_outbox) بيسجّل كل تعديل محلي، ومحرّك __psSync بيرفعه لجدول print_sync على Supabase (print_sync_v381.sql) ويسحب تعديلات الأجهزة التانية — كل ٤٥ ثانية، وأول ما النت يرجع، وبعد كل تعديل بـ٢٫٥ ثانية، وزرار «مزامنة الآن». الحسم: آخر تعديل يكسب (updated_at)، والحذف بيتزامن، وما بيتخطاش تعديل محلي أحدث لسه ما اترفعش • (٢) أكواد الأوامر الجديدة بتاخد وسم الجهاز (P-A7K-00001) لما التطبيق متوصّل بسيرفر عشان جهازين ما يطلّعوش نفس الكود • (٣) تغيير المستخدم على نفس الجهاز: لو مفيش صادر بيبدأ بنسخة نضيفة، ولو فيه صادر بيرفض ويطلب تسجيل صاحب البيانات • (٤) لوحة المتابعة (print-dashboard): ملخص النهارده + تنبيهات (إغلاق ناقص، صفحات مجهولة، متأخر، مخزن، مزامنة قديمة) • (٥) آخر إعدادات سليمة (اسم/رابط/مفتاح) بتتحفظ في الجهاز كاحتياطي لو config.js ما اتحملش أوفلاين. ⚠️ لازم يفضل: أي تعديل على بيانات المطبعة يعدّي على __pdb() عشان يتسجّل في الصادر. ⚠️ حدود: السيرفر بيرجّع الصف كامل (تكلفة/ملاحظات) لأي دور له عرض في القسم — إخفاء الحقول على الشاشة بس. مش مغطّى: شبكة داخلية للموبايلات من غير نت خالص (خادم Windows — في خطة نسخة البيع).]
 v380: [🖨️ المطبعة بتشتغل من غير نت — كل الأقسام التسعة: (١) تخزين محلي IndexedDB (__PDB) بنفس شكل نداءات Supabase بدل السيرفر (المحل مفيهوش نت)، أوامر الشغل اتحوّلت له. ⚠️ الأمان هنا على مستوى الواجهة/الجهاز (مفيش RLS) وSQL الـ v378 بقى للمزامنة المستقبلية بس • (٢) الماكينات (أسماء حرة، نوع حبر، ملوّنة، إهلاك، تكلفة الصفحة) • (٣) الإغلاق اليومي: عدّاد كل ماكينة بإدخال يدوي (source=manual جاهز لبرنامج القراءة التلقائي)، رفض أقل من السابق، تنبيه القفزة، «الماكينة لم تعمل»، صورة إثبات، تصنيف بيع/داخلي/صيانة والمجهول = الإنتاج − المصنّف، وقفل: ممنوع أمر شغل جديد قبل إغلاق آخر يوم شغل (المالك يتخطى بسبب مسجّل) • (٤) مخزن حبر/ورق/مستهلكات بدفعات وخصم FIFO وجرد (الفرق = عجز) وتنبيه حد أدنى • (٥) الهدر (بيخصم من المخزن لو اختير صنف) • (٦) الأسعار (شرايح كمية ووش/وشّين وحد أدنى) والتكلفة (حبر+ورق+إهلاك+صيانة+هدر متوقع+عمالة+أعباء) وحاسبة، ولقطة تكلفة ثابتة على كل أمر شغل • (٧) عروض الأسعار وتحويلها لأمر شغل • (٨) تقارير (إيراد/تكلفة/ربح/محصّل/متبقي/إنتاج/هدر/تنبيهات) • (٩) نسخة احتياطية/استرجاع JSON (ضرورية لأن البيانات على الجهاز). ⚠️ لازم يفضل: كل شاشة مطبعة جديدة تقرا/تكتب عن طريق __pdb() بس، وتتحقق من الصلاحيات والحقول المخفية. مش مغطّى: مزامنة Supabase/شبكة داخلية للموبايلات، برنامج قراءة العدّادات، حساب الحبر بالبكسل (مؤجل عمدًا)، جرد أسبوعي مجدول، باركود/QR وحذف ملفات العميل، حماية خصوصية (السيرفر مش موجود).]
@@ -6126,7 +6127,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=382;
+var APP_VERSION=383;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -35264,6 +35265,7 @@ function __pjOpen(id){
     h+='<div style="display:flex;gap:8px;margin-bottom:8px">'+(prv?'<button class="btn btn-outline" onclick="__pjMove(\''+r.id+'\',-1)">↩️ '+prv[1]+'</button>':'')+
        (nxt?'<button class="btn btn-primary btn-full" id="pj-next" onclick="__pjMove(\''+r.id+'\',1)">⏭ '+nxt[1]+'</button>':'')+'</div>';
   }
+  h+='<div style="display:flex;gap:6px;margin-bottom:8px"><button class="btn btn-outline btn-sm" id="pj-receipt" onclick="__pjPrintReceipt(\''+r.id+'\')">🧾 إيصال</button>'+(__pfCanSee()?'<button class="btn btn-outline btn-sm" id="pj-files" onclick="__pfOpen(\''+r.id+'\')">📎 ملفات</button>':'')+'</div>';
   var acts='';
   if(canU&&openS) acts+='<button class="btn btn-outline" id="pj-edit" onclick="__pjForm(\''+r.id+'\')">✏️ تعديل</button>';
   if(canU&&openS) acts+='<button class="btn btn-outline" id="pj-cancel" onclick="__pjCancel(\''+r.id+'\')">🚫 إلغاء الأمر</button>';
@@ -35396,15 +35398,15 @@ async function __pjSave(id){
 // القرار: المحل مفيهوش نت، فكل بيانات المطبعة محلية على الجهاز (IndexedDB مش localStorage عشان حدّه ٥ ميجا). نفس شكل نداءات Supabase (from().select/insert/update/delete)
 // عشان مزامنة Supabase بعدين (لما النت يتوفر) تكون طبقة فوقه من غير ما نعدّل الشاشات. ⚠️ الأمان هنا على مستوى الجهاز/الواجهة: مفيش RLS لأن مفيش سيرفر.
 var __PDB=(function(){
-  var NAME='mc_print_v1', STORES=['print_jobs','print_job_payments','print_machines','print_counters','print_materials','print_batches','print_stock_moves','print_waste','print_pricing','print_quotes','print_meta','print_outbox'];
-  var NOSYNC={print_meta:1,print_outbox:1};
+  var NAME='mc_print_v1', STORES=['print_jobs','print_job_payments','print_machines','print_counters','print_materials','print_batches','print_stock_moves','print_waste','print_pricing','print_quotes','print_meta','print_outbox','print_files','print_blobs','print_refills'];
+  var NOSYNC={print_meta:1,print_outbox:1,print_blobs:1};
   var dbp=null, mem={}; STORES.forEach(function(s){ mem[s]=[]; });
   function open(){
     if(dbp) return dbp;
     dbp=new Promise(function(res){
       try{
         if(!window.indexedDB){ res(null); return; }
-        var rq=indexedDB.open(NAME,2);
+        var rq=indexedDB.open(NAME,3);
         rq.onupgradeneeded=function(){ var d=rq.result; STORES.forEach(function(s){ if(!d.objectStoreNames.contains(s)) d.createObjectStore(s,{keyPath:'id'}); }); };
         rq.onsuccess=function(){ res(rq.result); try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){} };
         rq.onerror=function(){ res(null); }; rq.onblocked=function(){ res(null); };
@@ -35468,10 +35470,10 @@ var __PDB=(function(){
     }
     return q;
   }
-  async function exportAll(){ var o={app:'print',version:1,exported_at:new Date().toISOString(),data:{}}; for(var i=0;i<STORES.length;i++){ if(STORES[i]!=='print_outbox') o.data[STORES[i]]=await all(STORES[i]); } return o; }
+  async function exportAll(){ var o={app:'print',version:1,exported_at:new Date().toISOString(),data:{}}; for(var i=0;i<STORES.length;i++){ if(STORES[i]!=='print_outbox'&&STORES[i]!=='print_blobs') o.data[STORES[i]]=await all(STORES[i]); } return o; }
   async function importAll(o){
     if(!o||o.app!=='print'||!o.data) throw new Error('الملف ده مش نسخة احتياطية للمطبعة');
-    for(var i=0;i<STORES.length;i++){ var s=STORES[i]; if(s==='print_outbox') continue; var cur=await all(s); for(var a=0;a<cur.length;a++) await del(s,cur[a].id); var rows=o.data[s]||[]; for(var b=0;b<rows.length;b++){ await put(s,rows[b]); await mark(s,rows[b].id,'upsert'); } } // الاسترجاع بيتبعت للسيرفر كله
+    for(var i=0;i<STORES.length;i++){ var s=STORES[i]; if(s==='print_outbox'||s==='print_blobs') continue; var cur=await all(s); for(var a=0;a<cur.length;a++) await del(s,cur[a].id); var rows=o.data[s]||[]; for(var b=0;b<rows.length;b++){ await put(s,rows[b]); await mark(s,rows[b].id,'upsert'); } } // الاسترجاع بيتبعت للسيرفر كله
   }
   return {from:from,all:all,put:put,del:del,uuid:uuid,mark:mark,deviceInfo:deviceInfo,stores:STORES,nosync:NOSYNC,exportAll:exportAll,importAll:importAll,usesIdb:function(){return open().then(function(d){return !!d;});}};
 })();
@@ -35503,7 +35505,7 @@ var __PM_KINDS=[['ink_tank','تانكات حبر'],['toner','تونر'],['other'
 function __pmDep(m){ var life=+m.life_pages||0; return life>0?Math.max(0,(+m.price_buy||0)-(+m.scrap_value||0))/life:0; }
 async function renderPrintMachines(){
   var el=__pBody('print-machines-body'); if(!el) return;
-  var ms=await __pMachines(false), cs=await __pRows('print_counters');
+  var ms=await __pMachines(false), cs=await __pRows('print_counters'), rst={}; for(var q=0;q<ms.length;q++) rst[ms[q].id]=await __rfStats(ms[q].id);
   var h=__pHead(__pCan('machines_print','can_insert')?'<button class="btn btn-primary btn-full" id="pm-new" onclick="__pmForm()">➕ ماكينة جديدة</button>':'');
   if(!ms.length) h+=__pEmpty('مفيش ماكينات لسه');
   h+=ms.map(function(m){
@@ -35513,6 +35515,7 @@ async function renderPrintMachines(){
     if(!__pHide('machines_print','counter')&&last) lines.push('🔢 آخر عدّاد: <b>'+esc(last.counter)+'</b> ('+esc(last.day)+')');
     if(!__pHide('machines_print','ink_pct')&&m.ink_pct!==undefined&&m.ink_pct!=='') lines.push('🧴 الحبر: '+esc(m.ink_pct)+'٪');
     if(!__pHide('machines_print','page_cost')&&(+m.page_cost>0)) lines.push('💰 تكلفة الصفحة: '+fmt(m.page_cost));
+    if(!__pHide('machines_print','page_cost')){ var rs_=rst[m.id]||{}, ks=Object.keys(rs_); if(ks.length) lines.push('🧴 استهلاك الحبر: '+ks.map(function(k){ return ({K:'أسود',C:'أزرق',M:'أحمر',Y:'أصفر'})[k]+' '+rs_[k].mlPerPage.toFixed(4)+' مل/ص'; }).join(' • ')+(m.use_auto_ink?' (مستخدم في التكلفة)':'')); }
     if(!__pHide('machines_print','depreciation')&&__pmDep(m)>0) lines.push('📉 إهلاك الصفحة: '+__pmDep(m).toFixed(3)+' ج');
     return '<div class="card pm-card" data-pm="'+m.id+'" '+(canU?'onclick="__pmForm(\''+m.id+'\')" style="cursor:pointer;margin-bottom:8px"':'style="margin-bottom:8px"')+'>'+
       '<div style="display:flex;justify-content:space-between;align-items:center"><b>'+esc(m.name)+'</b><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:2px 8px;font-weight:700">'+kind+(m.color?' • ملوّن':'')+(m.active===false?' • متوقفة':'')+'</span></div>'+
@@ -35524,7 +35527,7 @@ async function __pmForm(id){
   var r=null; if(id){ var all=await __pMachines(false); r=all.filter(function(m){return m.id===id;})[0]||null; }
   if(r?!__pCan('machines_print','can_update'):!__pCan('machines_print','can_insert')){ __permDeny('machines_print',r?'can_update':'can_insert'); return; }
   var h=fld('pm-name','اسم/موديل الماكينة','text',r?r.name:'','مثال: Epson 5390',true)+__pSel('pm-kind','نوع الحبر',__PM_KINDS,r?r.kind:'ink_tank')+__pSel('pm-color','ملوّنة؟',[['0','لأ (أبيض/أسود)'],['1','أيوه']],r&&r.color?'1':'0');
-  if(!__pHide('machines_print','page_cost')) h+=fld('pm-pagecost','تكلفة الصفحة (متوسط مبدئي)','number',r?r.page_cost:'','0');
+  if(!__pHide('machines_print','page_cost')) h+=fld('pm-pagecost','تكلفة الصفحة (متوسط مبدئي)','number',r?r.page_cost:'','0')+fld('pm-inkprice','سعر المل من الحبر (للحساب التلقائي)','number',r?(r.ink_price_per_ml||''):'','0')+__pSel('pm-autoink','استخدم استهلاك الحبر المحسوب من الملء؟',[['0','لأ — التكلفة اليدوية'],['1','أيوه (لو فيه قياسات)']],r&&r.use_auto_ink?'1':'0');
   if(!__pHide('machines_print','depreciation')) h+=fld('pm-price','سعر شراء الماكينة','number',r?r.price_buy:'','0')+fld('pm-scrap','قيمة الخردة','number',r?r.scrap_value:'','0')+fld('pm-life','العمر بالصفحات','number',r?r.life_pages:'','0');
   if(!__pHide('machines_print','ink_pct')) h+=fld('pm-ink','نسبة الحبر/التونر الحالية ٪ (يدوي)','number',r?r.ink_pct:'','');
   h+=fld('pm-notes','ملاحظات','text',r?(r.notes||''):'','')+__pSel('pm-active','الحالة',[['1','شغالة'],['0','متوقفة']],r&&r.active===false?'0':'1');
@@ -35535,7 +35538,7 @@ async function __pmForm(id){
 function __pmSave(id){ return __pGuard(async function(){
   var name=__pV('pm-name'); if(!name){ showToast('اكتب اسم الماكينة','#dc2626'); return; }
   var row={name:name,kind:__pV('pm-kind'),color:__pV('pm-color')==='1',notes:__pV('pm-notes')||null,active:__pV('pm-active')!=='0'};
-  if(__pV('pm-pagecost')!==null) row.page_cost=__pN('pm-pagecost'); if(__pV('pm-price')!==null){ row.price_buy=__pN('pm-price'); row.scrap_value=__pN('pm-scrap'); row.life_pages=__pN('pm-life'); }
+  if(__pV('pm-pagecost')!==null) row.page_cost=__pN('pm-pagecost'); if(__pV('pm-inkprice')!==null){ row.ink_price_per_ml=__pN('pm-inkprice'); row.use_auto_ink=__pV('pm-autoink')==='1'; } if(__pV('pm-price')!==null){ row.price_buy=__pN('pm-price'); row.scrap_value=__pN('pm-scrap'); row.life_pages=__pN('pm-life'); }
   if(__pV('pm-ink')!==null&&__pV('pm-ink')!=='') row.ink_pct=__pN('pm-ink');
   var dup=(await __pMachines(false)).filter(function(m){return m.id!==id&&normalizeAr(m.name)===normalizeAr(name);}); if(dup.length){ showToast('فيه ماكينة بنفس الاسم','#dc2626'); return; }
   var r=id?await __pdb('print_machines').update(Object.assign(row,{updated_at:new Date().toISOString()})).eq('id',id):await __pdb('print_machines').insert(row);
@@ -35575,7 +35578,7 @@ async function renderPrintCounters(){
     }
     var can=rec?__pCan('counters_print','can_update'):__pCan('counters_print','can_insert');
     return '<div class="card pc-card" data-pc="'+m.id+'" style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+esc(m.name)+'</b><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:2px 8px;font-weight:700">'+st+'</span></div>'+info+
-      (can?'<button class="btn '+(rec?'btn-outline':'btn-primary btn-full')+'" style="margin-top:8px" onclick="__pcForm(\''+m.id+'\')">'+(rec?'✏️ تعديل':'🔢 إدخال العدّاد')+'</button>':'')+'</div>';
+      (can?'<button class="btn '+(rec?'btn-outline':'btn-primary btn-full')+'" style="margin-top:8px" onclick="__pcForm(\''+m.id+'\')">'+(rec?'✏️ تعديل':'🔢 إدخال العدّاد')+'</button>':'')+(m.kind==='ink_tank'&&__pCan('counters_print','can_insert')?' <button class="btn btn-outline btn-sm" style="margin-top:6px" onclick="__rfForm(\''+m.id+'\')">🧴 ملء حبر</button>':'')+'</div>';
   }).join('');
   if(!ms.length) h+=__pEmpty('ضيف ماكينات الأول من شاشة «بيانات الماكينات»');
   else h+='<div class="card" id="pc-status" style="margin-bottom:10px;font-size:13px;background:'+(closed===ms.length?'#dcfce7':'#fef3c7')+'">'+(closed===ms.length?'✅ اليوم اتقفل (':'⏳ اتقفل ')+closed+' من '+ms.length+' ماكينة'+(closed===ms.length?')':'')+'</div>';
@@ -35639,7 +35642,7 @@ async function renderPrintMaterials(){
     cards+='<div class="card mt-card" data-mt="'+it.id+'" onclick="__mtOpen(\''+it.id+'\')" style="margin-bottom:8px;cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:center"><b>'+esc(it.name)+'</b><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:2px 8px;font-weight:700">'+((__MT_KINDS.filter(function(x){return x[0]===it.kind;})[0]||['','مستهلكات'])[1])+'</span></div>'+
       '<div style="font-size:12px;color:#475569;margin-top:6px">'+(__pHide('materials_print','qty_available')?'':'المتاح: <b class="mt-qty">'+esc(a.qty)+'</b> '+esc(it.unit||''))+(isLow&&!__pHide('materials_print','qty_available')?' <span class="mt-low" style="color:#dc2626;font-weight:800">⚠️ قرّب يخلص</span>':'')+
       (!__pHide('materials_print','buy_price')&&a.avg>0?' — متوسط السعر: '+fmt(a.avg):'')+'</div></div>'; }
-  el.innerHTML=__pHead(__pCan('materials_print','can_insert')?'<button class="btn btn-primary btn-full" id="mt-new" onclick="__mtForm()">➕ صنف جديد</button>':'')+(low&&!__pHide('materials_print','qty_available')?'<div class="card" style="background:#fef2f2;color:#991b1b;font-size:13px;margin-bottom:10px">⚠️ '+low+' صنف قرّب يخلص</div>':'')+(items.length?cards:__pEmpty('مفيش أصناف لسه'));
+  var due=await __mtStocktakeDue(); el.innerHTML=__pHead((__pCan('materials_print','can_insert')?'<button class="btn btn-primary btn-full" id="mt-new" onclick="__mtForm()">➕ صنف جديد</button>':'')+(__pCan('materials_print','can_update')&&items.length?'<button class="btn btn-outline" id="mt-countall" onclick="__mtCountAllForm()">📋 جرد الكل</button>':''))+(due&&__pCan('materials_print','can_update')?'<div class="card" id="mt-due" style="background:#fffbeb;color:#92400e;font-size:12px">📋 الجرد الأسبوعي متأخر — اضغط «جرد الكل»</div>':'')+(low&&!__pHide('materials_print','qty_available')?'<div class="card" style="background:#fef2f2;color:#991b1b;font-size:13px;margin-bottom:10px">⚠️ '+low+' صنف قرّب يخلص</div>':'')+(items.length?cards:__pEmpty('مفيش أصناف لسه'));
 }
 async function __mtForm(id){
   var r=null; if(id) r=(await __pRows('print_materials')).filter(function(i){return i.id===id;})[0]||null;
@@ -35723,7 +35726,7 @@ async function __pPriceFor(pages,sides){
   return Math.max(+cfg.min_charge||0,Math.round(pages*unit*100)/100);
 }
 async function __pCostPerPage(m){
-  var cfg=await __pCfg('cfg_cost'), ink=+m.page_cost||0, paper=+cfg.paper_per_sheet||0, dep=__pmDep(m), maint=+cfg.maintenance_per_page||0, waste=(ink+paper)*(+cfg.waste_pct||0)/100, labor=+cfg.labor_per_page||0, over=+cfg.overhead_per_page||0;
+  var cfg=await __pCfg('cfg_cost'), ink=await __pInkPerPage(m), paper=+cfg.paper_per_sheet||0, dep=__pmDep(m), maint=+cfg.maintenance_per_page||0, waste=(ink+paper)*(+cfg.waste_pct||0)/100, labor=+cfg.labor_per_page||0, over=+cfg.overhead_per_page||0;
   return {ink:ink,paper:paper,dep:dep,maint:maint,waste:waste,labor:labor,over:over,total:ink+paper+dep+maint+waste+labor+over};
 }
 async function __pCostSnap(machineId,pages){ if(!machineId||!(pages>0)) return null; var m=(await __pMachines(false)).filter(function(x){return x.id===machineId;})[0]; if(!m) return null; var c=await __pCostPerPage(m); return Math.round(c.total*pages*100)/100; }
@@ -35743,8 +35746,8 @@ function __ppSave(id){ return __pGuard(async function(){ var mp=__pN('pp-min-pag
   var r=id?await __pdb('print_pricing').update(Object.assign(row,{updated_at:new Date().toISOString()})).eq('id',id):await __pdb('print_pricing').insert(row); if(r.error){ showToast('❌ '+__pjErrMsg(r.error),'#dc2626'); return; } __pLog(id?'update':'insert','pricing_print',id||'new',row); closeModal(); renderPrintPricing(); }); }
 function __ppDelete(id){ if(!__pCan('pricing_print','can_delete')){ __permDeny('pricing_print','can_delete'); return; } confirmAction('حذف الشريحة؟',async function(){ await __pdb('print_pricing').delete().eq('id',id); __pLog('delete','pricing_print',id,{}); renderPrintPricing(); }); }
 async function __ppMin(){ if(!__pCan('pricing_print','can_update')){ __permDeny('pricing_print','can_update'); return; } var c=await __pCfg('cfg_price');
-  document.getElementById('modal-title').textContent='💵 الحد الأدنى'; document.getElementById('modal-body').innerHTML=fld('pp-minv','الحد الأدنى لسعر الأمر','number',c.min_charge||'','0')+'<button class="btn btn-primary btn-full" id="pp-min-save" onclick="__ppMinSave()">💾 حفظ</button>'; openModal(); }
-function __ppMinSave(){ return __pGuard(async function(){ await __pdb('print_pricing').insert({id:'cfg_price',kind:'cfg_price',min_charge:__pN('pp-minv')}); __pLog('update','pricing_print','cfg_price',{}); closeModal(); renderPrintPricing(); }); }
+  document.getElementById('modal-title').textContent='💵 الحد الأدنى'; document.getElementById('modal-body').innerHTML=fld('pp-minv','الحد الأدنى لسعر الأمر','number',c.min_charge||'','0')+fld('pp-filedays','مسح ملفات العميل بعد التسليم بـ (أيام)','number',c.file_days!==undefined?c.file_days:7,'7')+'<button class="btn btn-primary btn-full" id="pp-min-save" onclick="__ppMinSave()">💾 حفظ</button>'; openModal(); }
+function __ppMinSave(){ return __pGuard(async function(){ await __pdb('print_pricing').insert({id:'cfg_price',kind:'cfg_price',min_charge:__pN('pp-minv'),file_days:(__pV('pp-filedays')===''?7:__pN('pp-filedays'))}); __pLog('update','pricing_print','cfg_price',{}); closeModal(); renderPrintPricing(); }); }
 
 var __pcostSt={machine:'',pages:100,sides:1};
 async function renderPrintCosts(){
@@ -35916,7 +35919,7 @@ async function __dbCompute(){
   o.stages={received:0,design:0,printing:0,finishing:0}; js.forEach(function(j){ if(o.stages[j.stage]!==undefined) o.stages[j.stage]++; });
   o.debts=js.filter(function(j){return j.stage!=='cancelled';}).map(function(j){ var due=Math.max(0,(+j.price||0)-(+j.discount||0)), paid=ps.filter(function(p){return p.job_id===j.id;}).reduce(function(s,p){return s+(+p.amount||0);},0); return {code:j.code,rem:Math.round((due-paid)*100)/100}; }).filter(function(x){return x.rem>0;}).sort(function(a,b){return b.rem-a.rem;});
   o.closing=ms.map(function(m){ var r=cs.filter(function(c){return c.machine_id===m.id&&c.day===t;})[0]; return {name:m.name,closed:!!r,idle:!!(r&&r.didnt_work),unknown:r&&r.unknown>0?r.unknown:0}; });
-  o.lock=lk; await __psCount(); return o;
+  o.lock=lk; o.stockDue=await __mtStocktakeDue(); await __psCount(); return o;
 }
 async function renderPrintDashboard(){
   var el=__pBody('print-dashboard-body'); if(!el) return; var o=await __dbCompute(), st=__PS.st, al=[];
@@ -35924,6 +35927,7 @@ async function renderPrintDashboard(){
   o.closing.forEach(function(c){ if(c.unknown>0) al.push(['#fef2f2','#991b1b','⚠️ '+c.name+': '+c.unknown+' صفحة مجهولة النهارده']); });
   if(o.late.length) al.push(['#fffbeb','#92400e','⏰ '+o.late.length+' أمر شغل متأخر']);
   if(o.low.length) al.push(['#fffbeb','#92400e','📦 قرّب يخلص: '+o.low.join('، ')]);
+  if(o.stockDue) al.push(['#fffbeb','#92400e','📋 الجرد الأسبوعي متأخر']);
   if(st.pending) al.push(['#eff6ff','#1e40af','🔄 '+st.pending+' تعديل لسه ما اتبعتش للسيرفر']);
   if(st.last&&(Date.now()-new Date(st.last).getTime())>864e5) al.push(['#fffbeb','#92400e','🕒 آخر مزامنة من أكتر من ٢٤ ساعة — الأرقام ممكن تكون قديمة']);
   var row=function(l,v,id,c){ return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f1f5f9"><span>'+l+'</span><b'+(id?' id="'+id+'"':'')+(c?' style="color:'+c+'"':'')+'>'+v+'</b></div>'; };
@@ -35937,6 +35941,183 @@ async function renderPrintDashboard(){
     (o.debts.length?'<div class="card" style="margin-bottom:10px;font-size:13px"><b>💳 أعلى المتبقي</b>'+o.debts.slice(0,5).map(function(d){ return row(esc(d.code),fmt(d.rem),null,'#dc2626'); }).join('')+'</div>':'');
   __psUi();
 }
+// ===== ⚠️ v383 — مولّد QR (بايت، تصحيح M، إصدارات ١–٦) + إيصال أمر الشغل =====
+var __QR=(function(){
+  var CAP=[0,14,26,42,62,84,106], BLK={1:[[1,16]],2:[[1,28]],3:[[1,44]],4:[[2,32]],5:[[2,43]],6:[[4,27]]}, ECN={1:10,2:16,3:26,4:18,5:24,6:16}, ALIGN={2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34]};
+  var EXP=[],LOG=[]; (function(){ var x=1; for(var i=0;i<255;i++){ EXP[i]=x; LOG[x]=i; x<<=1; if(x&256) x^=0x11d; } for(i=255;i<512;i++) EXP[i]=EXP[i-255]; })();
+  function gm(a,b){ return (a&&b)?EXP[LOG[a]+LOG[b]]:0; }
+  function rs(data,n){ var g=[1]; for(var i=0;i<n;i++){ var ng=new Array(g.length+1).fill(0); for(var j=0;j<g.length;j++){ ng[j]^=g[j]; ng[j+1]^=gm(g[j],EXP[i]); } g=ng; }
+    var res=data.concat(new Array(n).fill(0)); for(var a=0;a<data.length;a++){ var c=res[a]; if(c){ for(var b=0;b<g.length;b++) res[a+b]^=gm(g[b],c); } } return res.slice(data.length); }
+  function utf8(s){ return Array.prototype.slice.call(new TextEncoder().encode(s)); }
+  function bch(d){ var G=0x537, v=d<<10, dg=function(x){var n=0;while(x){n++;x>>>=1;}return n;}; while(dg(v)-dg(G)>=0) v^=G<<(dg(v)-dg(G)); return ((d<<10)|v)^0x5412; }
+  function maskFn(m,i,j){ switch(m){ case 0:return (i+j)%2===0; case 1:return i%2===0; case 2:return j%3===0; case 3:return (i+j)%3===0; case 4:return (Math.floor(i/2)+Math.floor(j/3))%2===0; case 5:return (i*j)%2+(i*j)%3===0; case 6:return ((i*j)%2+(i*j)%3)%2===0; default:return ((i*j)%3+(i+j)%2)%2===0; } }
+  function codewords(bytes,v){
+    var blocks=BLK[v], total=blocks.reduce(function(a,b){return a+b[0]*b[1];},0), bits=[]; function put(val,len){ for(var i=len-1;i>=0;i--) bits.push((val>>>i)&1); }
+    put(4,4); put(bytes.length,8); bytes.forEach(function(b){ put(b,8); });
+    for(var t=0;t<4&&bits.length<total*8;t++) bits.push(0); while(bits.length%8) bits.push(0);
+    var cw=[]; for(var i=0;i<bits.length;i+=8){ var x=0; for(var k=0;k<8;k++) x=(x<<1)|bits[i+k]; cw.push(x); }
+    for(var p=0;cw.length<total;p++) cw.push(p%2?0x11:0xec);
+    var arr=[],pos=0; blocks.forEach(function(bl){ for(var q=0;q<bl[0];q++){ arr.push(cw.slice(pos,pos+bl[1])); pos+=bl[1]; } });
+    var ecs=arr.map(function(d){ return rs(d,ECN[v]); }), out=[], mx=Math.max.apply(null,arr.map(function(d){return d.length;}));
+    for(var a=0;a<mx;a++) arr.forEach(function(d){ if(a<d.length) out.push(d[a]); }); for(var e=0;e<ECN[v];e++) ecs.forEach(function(d){ out.push(d[e]); });
+    return out;
+  }
+  function build(v,cw,mask){
+    var n=17+4*v, M=[],F=[]; for(var i=0;i<n;i++){ M.push(new Array(n).fill(null)); F.push(new Array(n).fill(false)); }
+    function set(r,c,val){ M[r][c]=!!val; F[r][c]=true; }
+    function finder(r,c){ for(var y=-1;y<=7;y++) for(var x=-1;x<=7;x++){ var rr=r+y,cc=c+x; if(rr<0||cc<0||rr>=n||cc>=n) continue; set(rr,cc,(y>=0&&y<=6&&(x===0||x===6))||(x>=0&&x<=6&&(y===0||y===6))||(y>=2&&y<=4&&x>=2&&x<=4)); } }
+    finder(0,0); finder(n-7,0); finder(0,n-7);
+    for(var t=8;t<n-8;t++){ set(6,t,t%2===0); set(t,6,t%2===0); }
+    if(ALIGN[v]){ var P=ALIGN[v]; P.forEach(function(r){ P.forEach(function(c){ if(F[r][c]) return; for(var y=-2;y<=2;y++) for(var x=-2;x<=2;x++) set(r+y,c+x,Math.max(Math.abs(y),Math.abs(x))!==1); }); }); }
+    for(var k=0;k<15;k++){ F[k<6?k:(k<8?k+1:n-15+k)][8]=true; F[8][k<8?n-k-1:(k<9?15-k-1+1:15-k-1)]=true; } F[n-8][8]=true;
+    var inc=-1,row=n-1,bi=7,by=0;
+    for(var col=n-1;col>0;col-=2){ if(col===6) col--; while(true){ for(var cc=0;cc<2;cc++){ var c2=col-cc; if(!F[row][c2]){ var dark=false; if(by<cw.length) dark=((cw[by]>>>bi)&1)===1; if(maskFn(mask,row,c2)) dark=!dark; M[row][c2]=dark; bi--; if(bi===-1){ by++; bi=7; } } } row+=inc; if(row<0||row>=n){ row-=inc; inc=-inc; break; } } }
+    var bits=bch(mask);
+    for(var q=0;q<15;q++){ var m=((bits>>q)&1)===1; M[q<6?q:(q<8?q+1:n-15+q)][8]=m; M[8][q<8?n-q-1:(q<9?15-q-1+1:15-q-1)]=m; }
+    M[n-8][8]=true;
+    return M;
+  }
+  function penalty(M){ var n=M.length,s=0,i,j,k;
+    for(i=0;i<n;i++){ var rr=1,cr=1; for(j=1;j<n;j++){ if(M[i][j]===M[i][j-1]){ rr++; if(rr===5) s+=3; else if(rr>5) s++; } else rr=1; if(M[j][i]===M[j-1][i]){ cr++; if(cr===5) s+=3; else if(cr>5) s++; } else cr=1; } }
+    for(i=0;i<n-1;i++) for(j=0;j<n-1;j++){ var d=M[i][j]; if(d===M[i+1][j]&&d===M[i][j+1]&&d===M[i+1][j+1]) s+=3; }
+    var pat=[1,0,1,1,1,0,1]; for(i=0;i<n;i++) for(j=0;j<=n-7;j++){ var okr=true,okc=true; for(k=0;k<7;k++){ if((M[i][j+k]?1:0)!==pat[k]) okr=false; if((M[j+k][i]?1:0)!==pat[k]) okc=false; } if(okr) s+=40; if(okc) s+=40; }
+    var dk=0; for(i=0;i<n;i++) for(j=0;j<n;j++) if(M[i][j]) dk++; s+=Math.floor(Math.abs(dk*20/(n*n)-10))*10; return s; }
+  function make(text,forceMask){
+    var bytes=utf8(String(text)), v=0; for(var i=1;i<CAP.length;i++){ if(bytes.length<=CAP[i]){ v=i; break; } } if(!v) throw new Error('النص أطول من اللازم للـQR');
+    var cw=codewords(bytes,v), best=null,bs=1e9; for(var m=0;m<8;m++){ if(forceMask!==undefined&&forceMask!==m) continue; var M=build(v,cw,m), p=penalty(M); if(p<bs){ bs=p; best=M; } } return best;
+  }
+  function svg(text,px){ var M=make(text),n=M.length,q=4,d=''; for(var r=0;r<n;r++) for(var c=0;c<n;c++) if(M[r][c]) d+='M'+(c+q)+' '+(r+q)+'h1v1h-1z';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+(px||120)+'" height="'+(px||120)+'" viewBox="0 0 '+(n+2*q)+' '+(n+2*q)+'" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'; }
+  return {make:make,svg:svg};
+})();
+function __pjReceiptHtml(r){
+  var biz=(window.APP_CONFIG&&(APP_CONFIG.business||APP_CONFIG.name))||'', money=__pjMoney(), rows='';
+  var row=function(l,v,b){ return '<tr><td>'+l+'</td><td style="text-align:left'+(b?';font-weight:800':'')+'">'+v+'</td></tr>'; };
+  if(money){ rows+=row('السعر',fmt(r.price)); if(!__pjHide('discount')&&+r.discount>0) rows+=row('الخصم',fmt(r.discount)); rows+=row('المطلوب',fmt(__pjDue(r)),true); if(__pjPaidOn()){ var paid=__pjPaid(r); rows+=row('المدفوع',fmt(paid))+row('المتبقي',fmt(Math.max(0,money_(__pjDue(r)-paid))),true); } }
+  function money_(x){ return Math.round(x*100)/100; }
+  return '<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>إيصال '+esc(r.code)+'</title><style>@page{size:80mm auto;margin:3mm}body{font-family:Tahoma,Arial,sans-serif;width:72mm;margin:0 auto;font-size:12px;color:#000}h1{font-size:15px;text-align:center;margin:4px 0}.c{text-align:center}table{width:100%;border-collapse:collapse;margin:6px 0}td{padding:2px 0}hr{border:0;border-top:1px dashed #000}</style></head><body>'+
+    '<h1>'+esc(biz)+'</h1><div class="c" style="font-size:11px">'+esc(new Date(r.created_at).toLocaleString('ar-EG'))+'</div><hr><div class="c" style="font-size:16px;font-weight:800">'+esc(r.code)+'</div>'+
+    '<div style="margin:6px 0">'+esc(r.description)+(+r.qty>1?' × '+esc(r.qty):'')+'</div>'+(r.due_date?'<div>📅 التسليم: '+esc(r.due_date)+'</div>':'')+
+    (!__pjHide('customer_name')&&r.customer_name?'<div>👤 '+esc(r.customer_name)+'</div>':'')+(rows?'<table>'+rows+'</table>':'')+'<hr><div class="c" style="margin:6px 0">'+__QR.svg(r.code,110)+'</div><div class="c" style="font-size:11px">احتفظ بالإيصال لاستلام شغلك</div></body></html>';
+}
+function __pjPrintReceipt(id){
+  var r=__pjFind(id); if(!r) return; var f=document.createElement('iframe'); f.style.cssText='position:fixed;right:-9999px;width:0;height:0;border:0'; document.body.appendChild(f);
+  var d=f.contentWindow.document; d.open(); d.write(__pjReceiptHtml(r)); d.close();
+  setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ showToast('الطباعة مش متاحة هنا','#dc2626'); } setTimeout(function(){ f.remove(); },2000); },300);
+}
+
+// ===== ⚠️ v383 — ملفات العميل (مع مسح تلقائي بعد التسليم) + جرد أسبوعي + ملء الحبر ومعايرته =====
+// ---------- ملفات العميل ----------
+// الملف نفسه (blob) محلي على الجهاز + بيتبعت لـ Supabase Storage (bucket print-files) لو فيه نت، والبيانات الوصفية بتتزامن زي باقي المطبعة.
+var __PF_MAX=25*1024*1024;
+function __pfCanSee(){ return !__pHide('jobs_print','customer_file'); }
+async function __pfList(jobId){ return (await __pRows('print_files')).filter(function(f){return f.job_id===jobId&&!f.purged;}).sort(function(a,b){return a.created_at<b.created_at?-1:1;}); }
+async function __pfAdd(jobId,files){
+  if(!__pjCan('can_update')||!__pfCanSee()){ __permDeny('jobs_print','can_update'); return {added:0,rejected:0}; }
+  var added=0,rej=0;
+  for(var i=0;i<files.length;i++){ var f=files[i]; if(f.size>__PF_MAX){ rej++; showToast('الملف '+f.name+' أكبر من ٢٥ ميجا','#dc2626'); continue; }
+    var id=__PDB.uuid(); await __PDB.put('print_blobs',{id:id,blob:f});
+    var r=await __pdb('print_files').insert({id:id,job_id:jobId,name:f.name,type:f.type||'',size:f.size,uploaded:false,by_name:__pName()}); if(r.error){ rej++; continue; } added++; }
+  __pLog('update','jobs_print',jobId,{files_added:added}); setTimeout(function(){ __pfUpload(); },500); return {added:added,rejected:rej};
+}
+async function __pfUpload(){
+  try{ if(typeof sb==='undefined'||!sb||!sb.storage||!(window.APP_CONFIG&&APP_CONFIG.sbUrl)||!window.__currentProfile||navigator.onLine===false) return 0;
+    var metas=(await __pRows('print_files')).filter(function(f){return !f.uploaded&&!f.purged;}), blobs=await __PDB.all('print_blobs'), n=0;
+    for(var i=0;i<metas.length;i++){ var m=metas[i], b=blobs.filter(function(x){return x.id===m.id;})[0]; if(!b) continue;
+      var path=m.job_id+'/'+m.id, r=await sb.storage.from('print-files').upload(path,b.blob,{upsert:true,contentType:m.type||'application/octet-stream'}); if(r&&r.error) continue;
+      await __pdb('print_files').update({uploaded:true,path:path,updated_at:new Date().toISOString()}).eq('id',m.id); n++; }
+    return n; }catch(e){ return 0; }
+}
+async function __pfBlob(id){
+  var b=(await __PDB.all('print_blobs')).filter(function(x){return x.id===id;})[0]; if(b) return b.blob;
+  var m=(await __pRows('print_files')).filter(function(x){return x.id===id;})[0];
+  if(m&&m.path&&typeof sb!=='undefined'&&sb&&sb.storage&&navigator.onLine!==false){ var r=await sb.storage.from('print-files').download(m.path); if(r&&r.data){ await __PDB.put('print_blobs',{id:id,blob:r.data}); return r.data; } }
+  return null;
+}
+async function __pfView(id){
+  var m=(await __pRows('print_files')).filter(function(x){return x.id===id;})[0], b=await __pfBlob(id); if(!b){ showToast('الملف مش موجود على الجهاز ده ومفيش نت لتحميله','#d97706'); return; }
+  var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=(m&&m.name)||'file'; a.target='_blank'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1000);
+}
+async function __pfRemove(m,removeServer){
+  await __PDB.del('print_blobs',m.id);
+  if(removeServer){ try{ if(m.path&&typeof sb!=='undefined'&&sb&&sb.storage) await sb.storage.from('print-files').remove([m.path]); }catch(e){} await __pdb('print_files').delete().eq('id',m.id); }
+  else await __pdb('print_files').update({purged:true,updated_at:new Date().toISOString()}).eq('id',m.id);
+}
+function __pfDelete(id,jobId){ return __pGuard(async function(){ if(!__pjCan('can_update')){ __permDeny('jobs_print','can_update'); return; } var m=(await __pRows('print_files')).filter(function(x){return x.id===id;})[0]; if(!m) return; await __pfRemove(m,__pjCan('can_delete')); __pLog('update','jobs_print',jobId,{file_deleted:m.name}); __pfOpen(jobId); }); }
+// مسح تلقائي: ملفات الأوامر المسلّمة بعد N يوم (الإعداد في «الأسعار ← الحد الأدنى»، الافتراضي ٧). الجهاز اللي معاه صلاحية حذف بيمسح من السيرفر كمان
+async function __pfCleanup(){
+  try{ var cfg=await __pCfg('cfg_price'), days=(cfg.file_days!==undefined&&cfg.file_days!=='')?+cfg.file_days:7; if(!(days>=0)) return 0;
+    var js=await __pRows('print_jobs'), fs=await __pRows('print_files'), now=Date.now(), n=0, canDel=__pjCan('can_delete');
+    for(var i=0;i<fs.length;i++){ var f=fs[i], j=js.filter(function(x){return x.id===f.job_id;})[0];
+      var expired=j&&j.delivered_at&&(now-new Date(j.delivered_at).getTime())>days*864e5;
+      if(f.purged){ if(canDel){ await __pfRemove(f,true); n++; } continue; }
+      if(expired){ await __pfRemove(f,canDel); n++; } }
+    return n; }catch(e){ return 0; }
+}
+setInterval(function(){ __pfCleanup(); },6*3600*1000); setTimeout(function(){ __pfCleanup(); },8000);
+async function __pfOpen(jobId){
+  var r=__pjFind(jobId); if(!r||!__pfCanSee()) return; var fs=await __pfList(jobId), canU=__pjCan('can_update'), cfg=await __pCfg('cfg_price'), days=(cfg.file_days!==undefined&&cfg.file_days!=='')?cfg.file_days:7;
+  var h='<div style="font-size:11px;color:#64748b;margin-bottom:6px">بتتمسح تلقائيًا بعد '+esc(days)+' يوم من التسليم.</div>'+
+    (fs.length?fs.map(function(f){ return '<div class="pt-row pf-row" data-pf="'+f.id+'"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis" onclick="__pfView(\''+f.id+'\')">📎 '+esc(f.name)+' <span style="color:#94a3b8;font-size:11px">'+Math.round(f.size/1024)+' ك'+(f.uploaded?' ☁️':'')+'</span></span><span style="white-space:nowrap">'+
+        (/^image\//.test(f.type)?'<button class="btn btn-sm btn-outline pf-ink" onclick="__pfInk(\''+f.id+'\',\''+jobId+'\')">🎨</button> ':'')+(canU?'<button class="btn btn-sm btn-outline pf-del" onclick="__pfDelete(\''+f.id+'\',\''+jobId+'\')">🗑️</button>':'')+'</span></div>'; }).join(''):'<div style="color:#94a3b8;text-align:center;padding:10px;font-size:12px">مفيش ملفات</div>')+
+    (canU?'<div class="field" style="margin-top:8px"><label>إضافة ملف (من الجهاز أو الكاميرا)</label><input id="pf-input" type="file" multiple onchange="__pfPicked(\''+jobId+'\',this)"></div>':'');
+  document.getElementById('modal-title').textContent='📎 ملفات '+r.code; document.getElementById('modal-body').innerHTML=h; openModal();
+}
+async function __pfPicked(jobId,inp){ var res=await __pfAdd(jobId,Array.prototype.slice.call(inp.files||[])); if(res.added) __pfOpen(jobId); }
+// ---------- تقدير تغطية الحبر من الصورة (تقريبي) ----------
+function __inkCoverage(d){ var c=0,m=0,y=0,k=0,n=d.length/4; for(var i=0;i<d.length;i+=4){ var r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255,K=1-Math.max(r,g,b); k+=K; if(K<1){ c+=(1-r-K)/(1-K); m+=(1-g-K)/(1-K); y+=(1-b-K)/(1-K); } } return {C:c/n,M:m/n,Y:y/n,K:k/n}; }
+async function __pfInk(id,jobId){
+  var b=await __pfBlob(id); if(!b){ showToast('الملف مش موجود','#dc2626'); return; }
+  var bmp=await createImageBitmap(b), s=Math.min(1,300/Math.max(bmp.width,bmp.height)), cv=document.createElement('canvas'); cv.width=Math.max(1,Math.round(bmp.width*s)); cv.height=Math.max(1,Math.round(bmp.height*s)); var cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(bmp,0,0,cv.width,cv.height);
+  var cov=__inkCoverage(cx.getImageData(0,0,cv.width,cv.height).data), j=__pjFind(jobId), st=(j&&j.machine_id)?await __rfStats(j.machine_id):{}, names={K:'أسود',C:'أزرق',M:'أحمر',Y:'أصفر'}, h='<div style="font-size:11px;color:#b45309;margin-bottom:8px">⚠️ تقدير تقريبي (±١٥–٢٥٪) للصورة دي كصفحة واحدة. ما تعتمدش عليه لوحده.</div>';
+  ['K','C','M','Y'].forEach(function(c){ var est=(st[c]&&st[c].mlPerPage)?(st[c].mlPerPage*cov[c]/0.05):null; h+='<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f1f5f9"><span>'+names[c]+'</span><b class="ink-'+c+'">'+(cov[c]*100).toFixed(1)+'٪'+(est!=null?' — ≈ '+est.toFixed(4)+' مل':'')+'</b></div>'; });
+  h+='<div style="font-size:11px;color:#64748b;margin-top:6px">المل بيتحسب من متوسط استهلاك الماكينة عند تغطية ٥٪ (المعيار) × تغطية الصورة.</div>';
+  document.getElementById('modal-title').textContent='🎨 تقدير الحبر'; document.getElementById('modal-body').innerHTML=h; openModal();
+}
+
+// ---------- الجرد الأسبوعي (كل الأصناف مرة واحدة) ----------
+async function __mtStocktakeDue(){ var its=(await __pRows('print_materials')).filter(function(i){return i.active!==false;}); if(!its.length) return false; var m=(await __pRows('print_meta')).filter(function(r){return r.id==='stocktake_last';})[0]; return !m||((Date.now()-new Date(m.v).getTime())/864e5>7); }
+async function __mtCountAllForm(){
+  if(!__pCan('materials_print','can_update')){ __permDeny('materials_print','can_update'); return; } var its=(await __pRows('print_materials')).filter(function(i){return i.active!==false;}), bs=await __pRows('print_batches');
+  if(!its.length){ showToast('مفيش أصناف','#d97706'); return; }
+  var h='<div style="font-size:11px;color:#64748b;margin-bottom:6px">اكتب الكمية الفعلية لكل صنف (سيبه فاضي لو مش هتجرده). الفرق عن المتوقع بيتسجل عجز/زيادة.</div>', k;
+  for(k=0;k<its.length;k++){ var a=await __mtAvail(its[k].id,bs); h+='<div class="pt-row" style="cursor:default"><span style="min-width:0">'+esc(its[k].name)+(__pHide('materials_print','qty_available')?'':' <span style="color:#64748b;font-size:11px">(متوقع '+esc(a.qty)+')</span>')+'</span><input class="sa-in" data-item="'+its[k].id+'" type="number" step="any" style="width:80px"></div>'; }
+  h+='<button class="btn btn-primary btn-full" id="sa-save" style="margin-top:10px" onclick="__mtCountAll()">📋 تسجيل الجرد</button>';
+  document.getElementById('modal-title').textContent='📋 الجرد الأسبوعي'; document.getElementById('modal-body').innerHTML=h; openModal();
+}
+function __mtCountAll(){ return __pGuard(async function(){
+  if(!__pCan('materials_print','can_update')){ __permDeny('materials_print','can_update'); return; }
+  var ins=document.querySelectorAll('.sa-in'), short=0, over=0, done=0;
+  for(var i=0;i<ins.length;i++){ var v=ins[i].value; if(v===''||isNaN(parseFloat(v))) continue; var act=parseFloat(v), id=ins[i].dataset.item; if(act<0) continue; var a=await __mtAvail(id), diff=Math.round((act-a.qty)*1000)/1000;
+    if(diff<0){ await __mtConsume(id,-diff,'adjust','جرد أسبوعي: عجز'); short+=-diff; }
+    else if(diff>0){ await __pdb('print_batches').insert({item_id:id,qty_in:diff,qty_left:diff,unit_price:a.avg,supplier:null,received_at:new Date().toISOString()}); await __pdb('print_stock_moves').insert({item_id:id,type:'adjust',qty:diff,unit_price:a.avg,note:'جرد أسبوعي: زيادة',by_name:__pName()}); over+=diff; } done++; }
+  await __PDB.put('print_meta',{id:'stocktake_last',v:new Date().toISOString()}); __pLog('update','materials_print','stocktake',{items:done,short:short,over:over});
+  closeModal(); showToast('✅ اتجرد '+done+' صنف'+(short?' — عجز '+short:''),short?'#d97706':'#16a34a'); renderPrintMaterials(); __ptAfter();
+}); }
+
+// ---------- ملء الحبر (تانكات) ومعايرة الاستهلاك ----------
+var __RF_COLORS=[['K','أسود'],['C','أزرق'],['M','أحمر'],['Y','أصفر']];
+async function __rfStats(mid){
+  var rs=(await __pRows('print_refills')).filter(function(r){return r.machine_id===mid&&r.full&&r.counter!=null;}), out={};
+  __RF_COLORS.forEach(function(c){ var l=rs.filter(function(r){return r.color===c[0];}).sort(function(a,b){return a.counter-b.counter;}), samples=[]; for(var i=1;i<l.length;i++){ var pages=l[i].counter-l[i-1].counter; if(pages>0&&l[i].ml_added>0) samples.push(l[i].ml_added/pages); }
+    if(samples.length){ var last=samples.slice(-3); out[c[0]]={mlPerPage:last.reduce(function(a,b){return a+b;},0)/last.length,n:last.length,samples:samples.length}; } });
+  return out;
+}
+async function __rfForm(mid){
+  if(!__pCan('counters_print','can_insert')){ __permDeny('counters_print','can_insert'); return; }
+  var cs=(await __pRows('print_counters')).filter(function(c){return c.machine_id===mid&&c.counter!=null;}).sort(function(a,b){return a.day<b.day?1:-1;}), last=cs[0];
+  var h='<div style="font-size:11px;color:#64748b;margin-bottom:6px">املا التانك لحد الخط الثابت وسجّل اللي اتضاف. الملء الجزئي بيتسجل بس مبيدخلش في حساب الاستهلاك.</div>'+__pSel('rf-color','اللون',__RF_COLORS,'K')+fld('rf-ml','الكمية المضافة (مل)','number','','0',true)+fld('rf-counter','عدّاد الماكينة دلوقتي','number',last?last.counter:'','',true)+__pSel('rf-full','نوع الملء',[['1','كامل لحد الخط'],['0','جزئي']],'1')+
+    '<button class="btn btn-primary btn-full" id="rf-save" onclick="__rfSave(\''+mid+'\')">💾 تسجيل الملء</button>';
+  document.getElementById('modal-title').textContent='🧴 ملء حبر'; document.getElementById('modal-body').innerHTML=h; openModal();
+}
+function __rfSave(mid){ return __pGuard(async function(){
+  var ml=__pN('rf-ml'), counter=parseFloat(__pV('rf-counter')); if(!(ml>0)||isNaN(counter)||counter<0){ showToast('اكتب الكمية والعدّاد','#dc2626'); return; }
+  var r=await __pdb('print_refills').insert({machine_id:mid,color:__pV('rf-color'),ml_added:ml,counter:counter,full:__pV('rf-full')==='1',day:today(),by_name:__pName()}); if(r.error){ showToast('❌ '+__pjErrMsg(r.error),'#dc2626'); return; }
+  __pLog('insert','counters_print',mid,{refill:ml}); closeModal(); showToast('✅ اتسجّل الملء','#16a34a'); renderPrintCounters();
+}); }
+
+async function __pInkPerPage(m){ var ink=+m.page_cost||0; if(m.use_auto_ink&&+m.ink_price_per_ml>0){ var st=await __rfStats(m.id), ml=0; ['K','C','M','Y'].forEach(function(c){ if(st[c]) ml+=st[c].mlPerPage; }); if(ml>0) ink=ml*(+m.ink_price_per_ml); } return ink; }
+
 function __moreItemAllowed(it){
   if(it.ownerOnly&&!window.__isOwner) return false;
   if(__isPrintOnly()) return !!it.screen&&__canOpenScreen(it.screen); // ⚠️ v375 — «مطبعة فقط»: مفيش أي إجراء (action) بدون شاشة مسموحة
