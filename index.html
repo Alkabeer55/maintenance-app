@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v383</title>
+<title>مركز الصيانة v384</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v383 — ١٨ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v384 — ١٨ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -218,6 +218,7 @@ document.addEventListener('DOMContentLoaded',function(){
         الهامش = بعد الخصم (_anSaleF) وبالفصل قطع/خدمات، وأي بند من غير سعر تكلفة بيتحذّر منه. نصيب الشريك في دورة التوزيع = _pcPartnerShare بس (رد رأس المال + الدخول في نص الفترة)، ممنوع Math.round(profit*pct/100) مباشرة.
 ============================================================ */
 /* ===== سجل التعديلات (Changelog) =====
+v384: [🧹 تبسيط باقي التطبيق (بداية): قايمة «المزيد» مضغوطة — ٤ بلاطات في الصف بدل ٢، أيقونة ٢٢px وخط ١٠٫٥px وعناوين أقسام أصغر (كانت ٣٣ زرار كبير = ١٩٤٦px تقريبًا شاشتين). ⚠️ لازم يفضل: أي عنصر جديد في «المزيد» لازم يبقى اسمه قصير (٢ سطر بالكتير). لسه: الرئيسية للمالك وباقي الشاشات.]
 v383: [🧾 باقي المطلوب في المطبعة (من غير شاشات جديدة — كله جوه الموجود): (١) إيصال أمر الشغل (80mm) بـ QR فيه الكود — مولّد QR مكتوب بإيدي (بايت، تصحيح M، إصدارات ١–٦) واتأكد بفك شفرته بـ OpenCV لكل ٨ أقنعة (٧٢/٧٢) — زرار «🧾 إيصال» في تفاصيل الأمر • (٢) ملفات العميل: زرار «📎 ملفات» في تفاصيل الأمر (حد ٢٥ ميجا)، الملف محلي (print_blobs، مش في النسخة الاحتياطية) + رفع لـ Supabase Storage (bucket print-files) لو فيه نت، ومسح تلقائي بعد التسليم بـ N يوم (الإعداد في الأسعار ← الحد الأدنى، الافتراضي ٧) — الجهاز اللي معاه صلاحية حذف بيمسح من السيرفر كمان، وغيره بيمسح نسخته المحلية ويعلّم purged • (٣) الجرد الأسبوعي: «📋 جرد الكل» في المخزن + تنبيه لو متأخر (المخزن + لوحة المتابعة) • (٤) ملء الحبر: «🧴 ملء حبر» لماكينات التانكات (لون، مل مضاف، عدّاد، كامل/جزئي) والاستهلاك = المضاف ÷ الصفحات بين ملءتين كاملتين (متوسط آخر ٣) وبيظهر في الماكينة ولو اتفعّل «استخدم المحسوب» بيدخل في تكلفة الصفحة • (٥) تقدير تغطية الحبر من صورة العميل (🎨) بالتقريب (±١٥–٢٥٪) على معيار تغطية ٥٪ — صور بس (PDF محتاج مكتبة مش ممكن أوفلاين). SQL: print_sync_v383.sql (ملفات + Storage). ⚠️ لازم يفضل: أي مخزن بيانات جديد يتسجل في STORES وNOSYNC (لو blob). مش مغطّى: مسح الكاميرا للـQR جوه التطبيق (الـQR بيتقرا بأي كاميرا موبايل)، قراءة العدّادات التلقائية (برنامج Windows)، تقدير الحبر من PDF.]
 v382: [🧹 تبسيط المطبعة (بعد شكوى: الشاشات كتير والكلام كبير): (١) شريط تبويبات ثابت صغير في كل شاشة مطبعة (اليوم · شغل · عدّادات · مخزن · «أكتر» فيها هدر/عروض/ماكينات/أسعار/تكلفة/تقارير/لوحة المتابعة) حسب الصلاحيات — بدل كروت كبيرة وتنقل بين ١٠ شاشات • (٢) شاشة «اليوم» (print): ٣ أزرار بس (أمر شغل جديد / إغلاق اليوم / تسجيل هدر) + مؤشرات (اتقفل كام ماكينة، متأخر، قرّب يخلص) + الشغل المفتوح (متأخر الأول) • (٣) نموذج أمر الشغل: وصف + سعر + مدفوع دلوقتي بس، والباقي (كمية/تسليم/ماكينة/صفحات/عميل/خصم/ملاحظات) في «تفاصيل أكتر» مطوية • (٤) خط ١٣px وكروت أصغر وقايمة أوامر من سطرين في كل شاشات المطبعة (CSS مقصور على [id^=screen-print]) • (٥) بلاطات صغيرة ٣ في الصف في رئيسية موظف المطبعة بدل ٦ كروت كبيرة. ⚠️ لازم يفضل: أي شاشة مطبعة جديدة تتضاف في __PT_MAIN أو __PT_MORE وتتحط فيها <div class="pt-strip">، وأي نموذج جديد يبدأ بالأساسي بس.]
 v381: [🔄 مزامنة المطبعة + 📊 لوحة متابعة المالك: (١) صندوق صادر في IndexedDB (print_outbox) بيسجّل كل تعديل محلي، ومحرّك __psSync بيرفعه لجدول print_sync على Supabase (print_sync_v381.sql) ويسحب تعديلات الأجهزة التانية — كل ٤٥ ثانية، وأول ما النت يرجع، وبعد كل تعديل بـ٢٫٥ ثانية، وزرار «مزامنة الآن». الحسم: آخر تعديل يكسب (updated_at)، والحذف بيتزامن، وما بيتخطاش تعديل محلي أحدث لسه ما اترفعش • (٢) أكواد الأوامر الجديدة بتاخد وسم الجهاز (P-A7K-00001) لما التطبيق متوصّل بسيرفر عشان جهازين ما يطلّعوش نفس الكود • (٣) تغيير المستخدم على نفس الجهاز: لو مفيش صادر بيبدأ بنسخة نضيفة، ولو فيه صادر بيرفض ويطلب تسجيل صاحب البيانات • (٤) لوحة المتابعة (print-dashboard): ملخص النهارده + تنبيهات (إغلاق ناقص، صفحات مجهولة، متأخر، مخزن، مزامنة قديمة) • (٥) آخر إعدادات سليمة (اسم/رابط/مفتاح) بتتحفظ في الجهاز كاحتياطي لو config.js ما اتحملش أوفلاين. ⚠️ لازم يفضل: أي تعديل على بيانات المطبعة يعدّي على __pdb() عشان يتسجّل في الصادر. ⚠️ حدود: السيرفر بيرجّع الصف كامل (تكلفة/ملاحظات) لأي دور له عرض في القسم — إخفاء الحقول على الشاشة بس. مش مغطّى: شبكة داخلية للموبايلات من غير نت خالص (خادم Windows — في خطة نسخة البيع).]
@@ -6127,7 +6128,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=383;
+var APP_VERSION=384;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -36140,14 +36141,15 @@ function renderMore(){
     var sec=sectionsMap[key];if(!sec)return'';
     var items=sec.items.filter(__moreItemAllowed);
     if(!items.length)return'';
-    return '<div style="margin-bottom:18px">'+
-      '<div style="font-size:14px;font-weight:900;color:#0f172a;margin-bottom:9px">'+sec.title+'</div>'+
-      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
+    // ⚠️ v384 — قايمة «المزيد» مضغوطة: ٤ بلاطات في الصف بدل ٢ (كانت ٣٣ زرار كبير = شاشتين)
+    return '<div class="more-sec" style="margin-bottom:10px">'+
+      '<div style="font-size:12px;font-weight:900;color:#475569;margin-bottom:5px">'+sec.title+'</div>'+
+      '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">'+
       items.map(function(item){
         var onclick=item.screen?'navigate(\''+item.screen+'\')':item.action;
-        return '<button onclick="'+onclick+'" style="background:'+item.color+';border:none;border-radius:16px;padding:16px 12px;cursor:pointer;font-family:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px">'+
-          '<span style="font-size:28px">'+item.icon+'</span>'+
-          '<span style="font-size:12px;font-weight:800;color:'+item.tc+'">'+item.label+'</span>'+
+        return '<button class="more-tile" onclick="'+onclick+'" style="background:'+item.color+';border:none;border-radius:12px;padding:8px 2px;min-height:64px;cursor:pointer;font-family:inherit;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px">'+
+          '<span style="font-size:22px;line-height:1">'+item.icon+'</span>'+
+          '<span style="font-size:10.5px;line-height:1.25;font-weight:800;color:'+item.tc+'">'+item.label+'</span>'+
           '</button>';
       }).join('')+
       '</div></div>';
