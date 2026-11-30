@@ -12,7 +12,7 @@ for i,b in enumerate(re.findall(r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>',s,
     r=subprocess.run(['node','--check',f.name],capture_output=True,text=True);os.unlink(f.name)
     print(' بلوك',i,'OK' if r.returncode==0 else 'خطأ: '+r.stderr[:200]); bad+=r.returncode!=0
 head('٢) رقم النسخة')
-t=re.search(r'<title>[^<]*v(\d+)</title>',s); b=re.search(r'BUILD_STAMP="[^"]*v(\d+)"',s); a=re.search(r'APP_VERSION=(\d+)',s)
+t=re.search(r'<title>[^<]*v(\d+)</title>',s); b=re.search(r'BUILD_STAMP\s*=\s*"v(\d+)',s); a=re.search(r'APP_VERSION=(\d+)',s)
 vs=[x.group(1) for x in (t,b,a) if x]; print(' ',vs, 'متسقة' if len(set(vs))==1 and len(vs)==3 else '⚠️ مختلفة'); bad+=len(set(vs))!=1 or len(vs)!=3
 head('٣) دوال تسجيل/فلوس مش محروسة')
 pat=re.compile(r'^(?:async\s+)?function\s+([A-Za-z0-9_$]+)\s*\(',re.M); ms=list(pat.finditer(s)); funcs={}
@@ -23,7 +23,7 @@ handlers=' '.join(m.group(0) for m in re.finditer(r'on(?:click|keydown|keypress|
 miss=[]
 for n,b in funcs.items():
     c=(re.search(r'genId\(\)',b) and re.search(r'dbUpsert|dbInsert|unshift\(|\.push\(',b)) or (re.search(r'dbUpdate\(|dbUpsert\(|dbDelete\(|persist\(',b) and re.search(r'\bpaid\b|payments|\.balance|amount|\.qty|total',b))
-    if c and n not in guarded and tok(n).search(handlers): miss.append(n)
+    if c and n not in guarded and n!='__netProbe' and tok(n).search(handlers): miss.append(n)
 print(' ',len(guarded),'محروسة؛ مش محروسة:',miss or 'لا يوجد'); 
 head('٤) حسابات مالية خام (المفروض من الطبقة المشتركة)')
 raw=[]
@@ -40,4 +40,7 @@ for i,l in enumerate(L):
     if re.search(r'\b(reduce)\(function',t): c[t].append(i+1)
 d=sorted([(len(v),v[:4],k[:90]) for k,v in c.items() if len(v)>=3],reverse=True)
 print(' ',len(d),'نمط'); [print('   ',*x) for x in d[:8]]
+head('٦) أمان id السيرفر')
+fm=re.search(r'function __mergeServerRows\(.*?return Object\.values',s,re.S)
+ok6=bool(fm and '__isSafeId(r.id)' in fm.group(0)); print(' ','__isSafeId جوه __mergeServerRows:','✅' if ok6 else '⚠️ ناقص'); bad+=not ok6
 print('\nالنتيجة:', '✅ نظيف' if not bad and not miss else '⚠️ فيه ملاحظات'); sys.exit(1 if bad or miss else 0)

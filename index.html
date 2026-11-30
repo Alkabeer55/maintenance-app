@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v385</title>
+<title>مركز الصيانة v388</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <!-- Built: 2026-08-12T00:00:00.000Z | Modules: 23 -->
 <script src="config.js"></script>
-<script src="clients_base.js"></script>
+<!-- v386: اتشال <script src="clients_base.js"> (كان 404 في كل فتحة). الكود بيرجع لقايمة عملاء فاضية لوحده لو window.CLIENTS_BASE_DATA_EXT مش موجود -->
 <script>
 // ⚠️ v385 — شاشة «جاري فتح التطبيق» بدل فورم الدخول لو فيه مستخدم محفوظ (كان بيظهر فورم دخول/رسالة نت لحظات وبعدين التطبيق يفتح)
 try{ if(localStorage.getItem("mc8_last_user_id")){ document.documentElement.classList.add("booting"); setTimeout(function(){ document.documentElement.classList.remove("booting"); },15000); } }catch(e){}
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v385 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v388 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -222,6 +222,9 @@ document.addEventListener('DOMContentLoaded',function(){
 /* ===== سجل التعديلات (Changelog) =====
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v388: [🧮 تثبيت الحسابات المالية (دفعة ١): ١٢ موضع كان بيحسب qty*price خام: (١) 🖨️ printInvoice كان بيطبع سعر الصنف وإجمالي السطر خام من غير تقريب (ممكن يطلع ٠٫٣٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤ على الفاتورة المطبوعة) — بقى money()/lineTotal() • (٢) إجماليات تفاصيل بيع/شراء المنتج (openProductSoldDetail) وتقرير الدخل (renderIncomeReport) وكشف العميل (renderLedger) وتكلفة السكراب المسترجعة (_scrapRemainingCost) وقيمة الاستثمار (_invBatchStats) وقيمة المخزون في الميزانية وسطر الأصناف في الفاتورة — بقت بتتقرّب بـmoney() وبتحمي من NaN لو الكمية/السعر فاضيين أو نص. • ⏭️ اتسابوا عن قصد: متوسط التكلفة المرجّح (٣ مواضع) لأنه لازم يتحسب من غير تقريب وسيط وبيتقرّب في الآخر، وصافي الربح (lineProfit) لأن تقريب كل سطر لوحده ممكن يفرّق سنت عن إجمالي الفاتورة (saleItemsSubtotal بيقرّب المجموع مش كل سطر). ⚠️ لازم يفضل: أي إجمالي فلوس جديد = money() على المجموع، مش qty*price خام.]
+v387: [🛡️ أمان الـid (من فحص XSS): الـid الجاي من السيرفر بيتحط في onclick='...' من غير تهريب في أماكن كتير، فموظف خبيث بيكتب id فيه ' أو " أو & كان ممكن يكسر الـHTML. دلوقتي __mergeServerRows بيتجاهل أي صف id بتاعه فيه ' " ` < > \\ & أو رمز تحكم (بيتسجّل في window.__badIdRows وconsole.warn)، ويتطبّق على keyField==='id' بس — مفاتيح الاسم العربي (byNameArrays) مش متأثرة. • تأكدت إن esc() بيهرّب & < > " ' وإن showToast بيستخدم textContent وإن البحث الشامل بيهرّب الأسماء ويستخدم encodeURIComponent. • audit.py: فحص جديد (٦) بيتأكد إن __isSafeId شغّال جوه __mergeServerRows. ⚠️ لازم يفضل: أي مسار جديد بيدخّل صفوف من السيرفر لازم يعدّي على __mergeServerRows.]
+v386: [🛡️ تثبيت وتنضيف (من غير شاشات جديدة): (١) اتشال سطر <script src="clients_base.js"> اللي كان بيدّي 404 في كل فتحة (الملف اختياري والكود بيكمّل بقايمة عملاء فاضية) • (٢) ١٥ دالة فلوس/مخزون كانت من غير حارس الضغط المتكرر اتضافت لـ__ONCE_GUARDED: undoLastMerge, kitOpExec, reopenScrapMachine, _invLedDel, _invLedEditSave, scrapWriteOffPast, scrapAuditFix, delScrapPart, saveScrapPartDetail, markScrapDepleted, saveOwnerWithdraw, delOwnerWithdraw, deleteProfitCycle, saveReturn, __pjSave (ضغطتين سريعتين على «سحب مالك»/«مرتجع»/«حذف دورة أرباح» كانوا ممكن يسجّلوا مرتين). __netProbe متقصودة خارجه (فحص شبكة مش فلوس). • (٣) audit.py: فحص رقم النسخة كان بيدّي تحذير كاذب (الريجكس مش بيقرا BUILD_STAMP لما بعده شرطة)، اتصلح. ⚠️ لازم يفضلوا: أي دالة جديدة بتسجّل فلوس تتضاف في __ONCE_GUARDED، ومتتحطش clients_base.js تاني من غير ملف فعلي.]
 v385: [🛠️ إصلاحات من قايمة مهام ١٦/١٤٤٨ وسجل الأخطاء: (١) 🚫 خطأ RLS على المهام (حتى للمالك): السبب الجذري إن كل الحفظ كان upsert وبوستجرس بيفحص سياسة الإضافة على الصف المقترح حتى لو موجود، والتعديل الجزئي كان بيبعت id + الحقول المتغيّرة بس (created_by فاضي). بقى التعديل UPDATE حقيقي بالـid، ولو السجل مش على السيرفر نكمّل بـupsert بالصف الكامل، وأي upsert اترفض 42501 بنجرّب UPDATE قبلها • رسالة الخطأ اتصحّحت (كانت بتقول إن السبب assigned_to وده كان تخمين) والتنبيه بيتشال لوحده لما السجل يتزامن • ملف rls_fix_v385.sql بيضيف سياسات للمالك/صاحب السجل/الموظف المعيَّن من غير ما يمسح أي سياسة • (٢) 📴 «لا يوجد إنترنت» وقت فتح التطبيق وبعدين يتحمّل: navigator.onLine بيكدّب لحظات أول التشغيل فالتطبيق كان يتخطى السيرفر ويعرض «أوفلاين» — دلوقتي بنفحص السيرفر فعليًا قبل ما نصدّق • تنبيه «مفيش نت» القديم كان بيتحفظ ويظهر في الجلسة الجاية — بقى بيتشال وقت التحميل • فورم الدخول كان بيظهر لحظات لمستخدم محفوظ — بقت شاشة «جاري فتح التطبيق» • (٣) ↩️ الرجوع من الرئيسية ما بيخرجش من التطبيق أبدًا (كان بيخرج بالضغطة التانية) + حماية الرجوع بتتفعّل بأول لمسة (كروم بيتجاهل الحالات اللي بتتضاف من غير لمسة). ⚠️ لازم يفضل: أي حفظ على جدول متزامن يعدّي على __pushRowToServer/__sbWrite (UPDATE أولًا للتعديل)، وممنوع upsert جزئي. مش متجرّب على Supabase حقيقي — الاختبار على بديل مقلَّد.]
 v384: [🧹 تبسيط باقي التطبيق (بداية): قايمة «المزيد» مضغوطة — ٤ بلاطات في الصف بدل ٢، أيقونة ٢٢px وخط ١٠٫٥px وعناوين أقسام أصغر (كانت ٣٣ زرار كبير = ١٩٤٦px تقريبًا شاشتين). ⚠️ لازم يفضل: أي عنصر جديد في «المزيد» لازم يبقى اسمه قصير (٢ سطر بالكتير). لسه: الرئيسية للمالك وباقي الشاشات.]
 v383: [🧾 باقي المطلوب في المطبعة (من غير شاشات جديدة — كله جوه الموجود): (١) إيصال أمر الشغل (80mm) بـ QR فيه الكود — مولّد QR مكتوب بإيدي (بايت، تصحيح M، إصدارات ١–٦) واتأكد بفك شفرته بـ OpenCV لكل ٨ أقنعة (٧٢/٧٢) — زرار «🧾 إيصال» في تفاصيل الأمر • (٢) ملفات العميل: زرار «📎 ملفات» في تفاصيل الأمر (حد ٢٥ ميجا)، الملف محلي (print_blobs، مش في النسخة الاحتياطية) + رفع لـ Supabase Storage (bucket print-files) لو فيه نت، ومسح تلقائي بعد التسليم بـ N يوم (الإعداد في الأسعار ← الحد الأدنى، الافتراضي ٧) — الجهاز اللي معاه صلاحية حذف بيمسح من السيرفر كمان، وغيره بيمسح نسخته المحلية ويعلّم purged • (٣) الجرد الأسبوعي: «📋 جرد الكل» في المخزن + تنبيه لو متأخر (المخزن + لوحة المتابعة) • (٤) ملء الحبر: «🧴 ملء حبر» لماكينات التانكات (لون، مل مضاف، عدّاد، كامل/جزئي) والاستهلاك = المضاف ÷ الصفحات بين ملءتين كاملتين (متوسط آخر ٣) وبيظهر في الماكينة ولو اتفعّل «استخدم المحسوب» بيدخل في تكلفة الصفحة • (٥) تقدير تغطية الحبر من صورة العميل (🎨) بالتقريب (±١٥–٢٥٪) على معيار تغطية ٥٪ — صور بس (PDF محتاج مكتبة مش ممكن أوفلاين). SQL: print_sync_v383.sql (ملفات + Storage). ⚠️ لازم يفضل: أي مخزن بيانات جديد يتسجل في STORES وNOSYNC (لو blob). مش مغطّى: مسح الكاميرا للـQR جوه التطبيق (الـQR بيتقرا بأي كاميرا موبايل)، قراءة العدّادات التلقائية (برنامج Windows)، تقدير الحبر من PDF.]
@@ -4500,6 +4503,8 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
   // دلوقتي: أي حقل حرج (زي اسم العميل/المورد) فاضي جاي من السيرفر ما بيغلبش على قيمة محلية
   // موجودة فعلاً — بيتم تجاهله والاحتفاظ بالقيمة المحلية بس لحد ما تتحدث بقيمة حقيقية.
   var __PROTECTED_NONEMPTY_FIELDS = {movements:['customer'],purchases:['supplier'],sales:['customer']};
+  // v387 — فحص أمان الـid (انظر __mergeServerRows). undefined/null بيعدّوا زي ما كانوا (مش بنغيّر سلوك قديم).
+  function __isSafeId(v){ if(v===undefined||v===null) return true; return !/['"`<>\\&\u0000-\u001f]/.test(String(v)); }
   function __mergeServerRows(localArr, serverRows, tableName, keyField){
     keyField = keyField || 'id';
     var byId = {};
@@ -4511,6 +4516,8 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
     // عملية حذف معلّقة، السطر ده ميترجعش تاني؛ ولو فيه تعديل/إضافة معلّقة، بنسيب النسخة
     // المحلية زي ما هي لحد ما تتأكد إنها وصلت السيرفر فعلاً.
     (serverRows||[]).forEach(function(r){
+      // v387 — أمان: أي id جاي من السيرفر فيه ' أو " أو ` أو < أو > أو \ أو & أو رمز تحكم بيتتجاهل (بيتحط في onclick='...' فممكن يكسر الـHTML). بيتطبّق على keyField==='id' بس (مفاتيح الأسماء العربي حرة).
+      if(keyField==='id' && r && !__isSafeId(r.id)){ try{ (window.__badIdRows=window.__badIdRows||[]).push({t:tableName||'',id:String(r.id).slice(0,60)}); console.warn('v387: صف اتتجاهل بسبب id غير آمن',tableName); }catch(_e){} return; }
       var pendingOp = __pendingSyncOp(tableName, r[keyField]);
       if(pendingOp==='delete') return;
       var localRow = byId[r[keyField]];
@@ -6143,7 +6150,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=385;
+var APP_VERSION=388;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -9932,9 +9939,9 @@ function openProductSoldDetail(id){
   sells.sort(function(a,b){return(b.date||'')>(a.date||'')?1:-1;});
 
   var totalBoughtQty=buys.reduce(function(s,b){return s+b.qty;},0);
-  var totalBoughtVal=buys.reduce(function(s,b){return s+b.qty*b.price;},0);
+  var totalBoughtVal=money(buys.reduce(function(s,b){return s+(+b.qty||0)*(+b.price||0);},0));
   var totalSoldQty=sells.reduce(function(s,x){return s+x.qty;},0);
-  var totalSoldVal=sells.reduce(function(s,x){return s+x.qty*x.price;},0);
+  var totalSoldVal=money(sells.reduce(function(s,x){return s+(+x.qty||0)*(+x.price||0);},0));
   var totalProfit=sells.reduce(function(s,x){return s+(x.price-(x.buyPrice!=null?x.buyPrice:(p.landed_cost||p.buy_price||0)))*x.qty;},0);
 
   var sourceLabel=p.source==='manual'?'✍️ اتسجل يدوي':p.source==='purchase'?'🛒 دخل من المشتريات':'❔ غير معروف (صنف قديم قبل ما نبدأ نسجل المصدر)';
@@ -11749,7 +11756,7 @@ function renderSaleBody(s){
             '<button onclick="chgQty('+i+',-1)" style="background:#fee2e2;border:none;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:14px;font-weight:900;color:#dc2626">−</button>'+
             '<span onclick="editSaleItemQtyPrompt('+i+')" style="font-weight:900;font-size:14px;min-width:22px;text-align:center;cursor:pointer;text-decoration:underline dotted">'+fmtQty(it.qty)+'</span>'+
             '<button onclick="chgQty('+i+',1)" style="background:#dcfce7;border:none;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:14px;font-weight:900;color:#16a34a">+</button>'+
-            '<b style="color:#16a34a;min-width:50px;text-align:left;font-size:12px">'+fmt(it.qty*it.price)+'</b>'+
+            '<b style="color:#16a34a;min-width:50px;text-align:left;font-size:12px">'+fmt(lineTotal(it.qty,it.price))+'</b>'+
             (it.productId?'<button onclick="__runOnce(this,function(){return markSaleItemDamaged('+i+');})" title="تسجيل كخطأ/تالف بدل البيع" style="background:#fef3c7;border:none;border-radius:6px;padding:2px 6px;cursor:pointer;font-size:11px;color:#b45309">⚠️</button>':'')+
             '<button onclick="rmSaleItem('+i+')" style="background:#fee2e2;border:none;border-radius:6px;padding:2px 6px;cursor:pointer;font-size:11px;color:#dc2626">✕</button>'+
             '</div>'+_invSourceHtml(it,i)+'</div>';
@@ -13472,8 +13479,8 @@ function renderLedger(customerName){
       var prod=it.productId?DB.products.find(function(x){return x.id===it.productId;}):null;
       var unitCost=it.buyPrice!=null?it.buyPrice:((prod&&(prod.landed_cost||prod.buy_price))||0);
       custParts[key].qty+=it.qty;
-      custParts[key].total+=it.qty*it.price;
-      custParts[key].cost+=it.qty*unitCost;
+      custParts[key].total=money(custParts[key].total+(+it.qty||0)*(+it.price||0));
+      custParts[key].cost=money(custParts[key].cost+(+it.qty||0)*(+unitCost||0));
     });
   });
   var custPartsList=Object.values(custParts).sort(function(a,b){return b.total-a.total;});
@@ -19803,7 +19810,7 @@ function _invBatchStats(b,excludeSaleId,asOf){
       rows.push({date:s.date,sale:s.id,customer:s.customer,name:it.name,qty:q,rev:rv,cost:c,profit:rv-c});
     });
   });
-  var deployed=items.reduce(function(t,x){return t+x.qty*x.cost;},0);
+  var deployed=money(items.reduce(function(t,x){return t+(+x.qty||0)*(+x.cost||0);},0));
   var profit=revenue-soldCost,pct=+b.pct||0,share=Math.round(profit*pct)/100;
   if(b.pct_hist&&b.pct_hist.length){ // ⚠️ v306 — نسبة الدفعة بتاريخ البيع (من غير pct_hist النتيجة هي نفس v305)
     var _sx=0;rows.forEach(function(r){_sx+=r.profit*_invPctAt(b,r.date);});share=Math.round(_sx)/100;
@@ -22326,8 +22333,8 @@ function renderIncomeReport(){
       var key=it.productId||it.name;
       if(!soldProducts[key])soldProducts[key]={name:it.name,qty:0,revenue:0,cost:0};
       soldProducts[key].qty+=it.qty;
-      soldProducts[key].revenue+=it.qty*it.price;
-      soldProducts[key].cost+=it.qty*(it.buyPrice||it.buy_price||0);
+      soldProducts[key].revenue=money(soldProducts[key].revenue+(+it.qty||0)*(+it.price||0));
+      soldProducts[key].cost=money(soldProducts[key].cost+(+it.qty||0)*(+(it.buyPrice||it.buy_price)||0));
     });
   });
   var soldList=Object.values(soldProducts).sort(function(a,b){return b.revenue-a.revenue;});
@@ -22475,7 +22482,7 @@ function renderBalanceReport(){
             '<div><span style="font-weight:700">'+esc(p.name)+'</span>'+
             (low?'<span style="color:#dc2626;font-size:10px"> ⚠️</span>':'')+
             '<div style="color:#94a3b8;font-size:10px">'+p.qty+' × '+p.buy_price+' ج</div></div>'+
-            '<b style="color:#0d9488">'+fmt(p.qty*(p.buy_price||0))+'</b></div>';
+            '<b style="color:#0d9488">'+fmt(lineTotal(p.qty,p.buy_price))+'</b></div>';
         }).join('')
       :'<div class="empty">لا يوجد مخزون</div>'
     );
@@ -27630,8 +27637,8 @@ function printInvoice(id){
   var rows=(s.items||[]).map(function(i){ // ⚠️ v330 — فاتورة خدمة بس (من غير items) كانت بتكسر الطباعة
     return '<tr><td style="padding:6px 8px;border-bottom:1px solid #eee">'+esc(i.name)+'</td>'+
       '<td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:center">'+fmtQty(i.qty)+'</td>'+
-      '<td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:left">'+i.price+' ج</td>'+
-      '<td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:left">'+(i.qty*i.price)+' ج</td></tr>';
+      '<td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:left">'+money(i.price)+' ج</td>'+
+      '<td style="padding:6px 8px;border-bottom:1px solid #eee;text-align:left">'+lineTotal(i.qty,i.price)+' ج</td></tr>';
   }).join('');
   var srvRows=s.services&&s.services.length?s.services.map(function(sv){
     return '<tr style="background:#fff7ed"><td colspan="3" style="padding:6px 8px;border-bottom:1px solid #eee">🔧 '+esc(sv.name)+'</td>'+
@@ -28368,7 +28375,7 @@ var _scrapFilter='all'; // all | active | depleted
 function _scrapRemainingCost(machineId){
   var m=(DB.scrap_machines||[]).find(function(x){return x.id===machineId;});
   if(!m)return 0;
-  var recovered=(m.parts_extracted||[]).reduce(function(s,p){return s+(p.qty*(p.buy_price||0));},0);
+  var recovered=money((m.parts_extracted||[]).reduce(function(s,p){return s+(+p.qty||0)*(+p.buy_price||0);},0));
   // ⚠️ v297 — detached_cost: تكلفة قطع اتحذفت من السجل بس لسه موجودة/اتباعت، فتكلفتها فضلت معاها مش راجعة للماكينة
   return Math.max(0,(m.buy_price||0)-recovered-(m.detached_cost||0));
 }
@@ -36430,7 +36437,7 @@ function _minChip(){
   window[x[0]]=function(){if(_minModal&&_minModal.kind===x[1]){showToast('فيه '+_MIN_LABEL[x[1]].slice(2)+' متصغّرة — كمّل عليها أو امسحها الأول','#b45309');restoreMinimized();return;}return orig.apply(this,arguments);};
 });
 
-var __ONCE_GUARDED=["_snapSave", "_snapBackfillAll", "_snapBackfillOne", "markSaleNoStockReviewed", "_saleSaveBundle", "_ocSave", "_ocApproveSave", "_invDeleteGoods", "_oiActivate", "_oiSaveContribution", "_oiDelContribution", "_invEmpApply", "_empMergeExec", "_pcPayInv", "_oiDelWithdrawal", "_oiDeactivate", "saveNewCompany", "saveGoalTask", "saveGoalResult", "saveGoal", "saveWorkRule", "confirmWorkRule", "__giveEmpCashAdvance", "__settleEmpCashBalance", "__undoLastCashAdvance", "_applyLinkRepair", "_duaSave", "_invBatchDel", "_invBatchSave", "_invCreateGoodsAcc", "_invMoneySave", "_invPaySave", "_invSave", "_invBaselineSnapshots", "_invRestoreBackup", "_invBatchClose", "_invArchive", "saveEditInvestor", "_mfUnify", "_movTodoAdd", "_wsSaveSettings", "addExpenseTemplate", "delPurchaseExec", "addMovAdvancePayment", "approveStocktake", "confirmAutoBalanceDiff", "confirmCloseMovement", "confirmContinueMovement", "confirmExtractParts", "confirmMarkLeave", "confirmMyAttendance", "confirmPayAdvance", "confirmPayDailyWage", "confirmPayFixedExp", "confirmPaySalary", "confirmSchedDone", "convertOpeningInventoryToPurchase", "delScrapMachine", "deleteAllArchivedDebts", "deleteKnowledge", "deleteVisitLog", "duplicateTask", "endVisit", "execMergeProducts", "finishExtractForSale", "importBaseClients", "markSaleItemDamaged", "mergeModelFamily", "openDeleteSaleModal", "payDebt", "payGroupDebts", "quickLogExpense", "removeMovAdvancePayment", "saveAddCapital", "saveAsset", "saveBalanceSnapshot", "saveBatchExpenses", "saveBundleDraft", "saveCapital", "saveConsignmentOutSale", "saveDebt", "saveEditCapital", "saveEditDebt", "saveEditExpense", "saveEditFixedExp", "saveEditReceivable", "saveEmpIncrement", "saveEmployee", "saveExpense", "saveFixedExp", "saveGiveConsignment", "saveIncrement", "saveInventorySnapshot", "saveInvestorWithdraw", "saveKnowledge", "saveLog", "saveMachine", "saveMovement", "saveNewClient", "saveNewInvestor", "saveProduct", "saveProfitCycle", "savePurchase", "saveReceivable", "saveReceiveConsignment", "saveReturnConsignment", "saveSale", "saveScrapMachine", "confirmScrapPurchaseMigration", "markScrapNoPurchase", "saveSupplier", "saveTask", "setExtraIncome", "startStocktake", "startVisit", "syncSalesWithDebts", "withdrawPartForMovement", "withdrawPickedParts"];
+var __ONCE_GUARDED=["_snapSave", "_snapBackfillAll", "_snapBackfillOne", "markSaleNoStockReviewed", "_saleSaveBundle", "_ocSave", "_ocApproveSave", "_invDeleteGoods", "_oiActivate", "_oiSaveContribution", "_oiDelContribution", "_invEmpApply", "_empMergeExec", "_pcPayInv", "_oiDelWithdrawal", "_oiDeactivate", "saveNewCompany", "saveGoalTask", "saveGoalResult", "saveGoal", "saveWorkRule", "confirmWorkRule", "__giveEmpCashAdvance", "__settleEmpCashBalance", "__undoLastCashAdvance", "_applyLinkRepair", "_duaSave", "_invBatchDel", "_invBatchSave", "_invCreateGoodsAcc", "_invMoneySave", "_invPaySave", "_invSave", "_invBaselineSnapshots", "_invRestoreBackup", "_invBatchClose", "_invArchive", "saveEditInvestor", "_mfUnify", "_movTodoAdd", "_wsSaveSettings", "addExpenseTemplate", "delPurchaseExec", "addMovAdvancePayment", "approveStocktake", "confirmAutoBalanceDiff", "confirmCloseMovement", "confirmContinueMovement", "confirmExtractParts", "confirmMarkLeave", "confirmMyAttendance", "confirmPayAdvance", "confirmPayDailyWage", "confirmPayFixedExp", "confirmPaySalary", "confirmSchedDone", "convertOpeningInventoryToPurchase", "delScrapMachine", "deleteAllArchivedDebts", "deleteKnowledge", "deleteVisitLog", "duplicateTask", "endVisit", "execMergeProducts", "finishExtractForSale", "importBaseClients", "markSaleItemDamaged", "mergeModelFamily", "openDeleteSaleModal", "payDebt", "payGroupDebts", "quickLogExpense", "removeMovAdvancePayment", "saveAddCapital", "saveAsset", "saveBalanceSnapshot", "saveBatchExpenses", "saveBundleDraft", "saveCapital", "saveConsignmentOutSale", "saveDebt", "saveEditCapital", "saveEditDebt", "saveEditExpense", "saveEditFixedExp", "saveEditReceivable", "saveEmpIncrement", "saveEmployee", "saveExpense", "saveFixedExp", "saveGiveConsignment", "saveIncrement", "saveInventorySnapshot", "saveInvestorWithdraw", "saveKnowledge", "saveLog", "saveMachine", "saveMovement", "saveNewClient", "saveNewInvestor", "saveProduct", "saveProfitCycle", "savePurchase", "saveReceivable", "saveReceiveConsignment", "saveReturnConsignment", "saveSale", "saveScrapMachine", "confirmScrapPurchaseMigration", "markScrapNoPurchase", "saveSupplier", "saveTask", "setExtraIncome", "startStocktake", "startVisit", "syncSalesWithDebts", "withdrawPartForMovement", "withdrawPickedParts", "undoLastMerge", "kitOpExec", "reopenScrapMachine", "_invLedDel", "_invLedEditSave", "scrapWriteOffPast", "scrapAuditFix", "delScrapPart", "saveScrapPartDetail", "markScrapDepleted", "saveOwnerWithdraw", "delOwnerWithdraw", "deleteProfitCycle", "saveReturn", "__pjSave"];
 (function(){
   var busy={};
   function wrap(name){
