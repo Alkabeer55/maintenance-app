@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v384</title>
+<title>مركز الصيانة v385</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,6 +16,8 @@
 <script src="config.js"></script>
 <script src="clients_base.js"></script>
 <script>
+// ⚠️ v385 — شاشة «جاري فتح التطبيق» بدل فورم الدخول لو فيه مستخدم محفوظ (كان بيظهر فورم دخول/رسالة نت لحظات وبعدين التطبيق يفتح)
+try{ if(localStorage.getItem("mc8_last_user_id")){ document.documentElement.classList.add("booting"); setTimeout(function(){ document.documentElement.classList.remove("booting"); },15000); } }catch(e){}
 // ==================== ⚠️ v326 — فحص اتصال حقيقي + سجل تشخيص ====================
 // navigator.onLine بيكدّب: ممكن يقول false والسيرفر واصل (VPN/DNS خاص/بعض متصفحات الموبايل)، وممكن يقول true وهو واي فاي من غير إنترنت.
 // الحل: نسأل السيرفر فعليًا (طلب خفيف بمهلة ٣٫٥ث) ونصدّق النتيجة دي.
@@ -78,7 +80,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v384 — ١٨ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v385 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -218,6 +220,9 @@ document.addEventListener('DOMContentLoaded',function(){
         الهامش = بعد الخصم (_anSaleF) وبالفصل قطع/خدمات، وأي بند من غير سعر تكلفة بيتحذّر منه. نصيب الشريك في دورة التوزيع = _pcPartnerShare بس (رد رأس المال + الدخول في نص الفترة)، ممنوع Math.round(profit*pct/100) مباشرة.
 ============================================================ */
 /* ===== سجل التعديلات (Changelog) =====
+v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
+v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v385: [🛠️ إصلاحات من قايمة مهام ١٦/١٤٤٨ وسجل الأخطاء: (١) 🚫 خطأ RLS على المهام (حتى للمالك): السبب الجذري إن كل الحفظ كان upsert وبوستجرس بيفحص سياسة الإضافة على الصف المقترح حتى لو موجود، والتعديل الجزئي كان بيبعت id + الحقول المتغيّرة بس (created_by فاضي). بقى التعديل UPDATE حقيقي بالـid، ولو السجل مش على السيرفر نكمّل بـupsert بالصف الكامل، وأي upsert اترفض 42501 بنجرّب UPDATE قبلها • رسالة الخطأ اتصحّحت (كانت بتقول إن السبب assigned_to وده كان تخمين) والتنبيه بيتشال لوحده لما السجل يتزامن • ملف rls_fix_v385.sql بيضيف سياسات للمالك/صاحب السجل/الموظف المعيَّن من غير ما يمسح أي سياسة • (٢) 📴 «لا يوجد إنترنت» وقت فتح التطبيق وبعدين يتحمّل: navigator.onLine بيكدّب لحظات أول التشغيل فالتطبيق كان يتخطى السيرفر ويعرض «أوفلاين» — دلوقتي بنفحص السيرفر فعليًا قبل ما نصدّق • تنبيه «مفيش نت» القديم كان بيتحفظ ويظهر في الجلسة الجاية — بقى بيتشال وقت التحميل • فورم الدخول كان بيظهر لحظات لمستخدم محفوظ — بقت شاشة «جاري فتح التطبيق» • (٣) ↩️ الرجوع من الرئيسية ما بيخرجش من التطبيق أبدًا (كان بيخرج بالضغطة التانية) + حماية الرجوع بتتفعّل بأول لمسة (كروم بيتجاهل الحالات اللي بتتضاف من غير لمسة). ⚠️ لازم يفضل: أي حفظ على جدول متزامن يعدّي على __pushRowToServer/__sbWrite (UPDATE أولًا للتعديل)، وممنوع upsert جزئي. مش متجرّب على Supabase حقيقي — الاختبار على بديل مقلَّد.]
 v384: [🧹 تبسيط باقي التطبيق (بداية): قايمة «المزيد» مضغوطة — ٤ بلاطات في الصف بدل ٢، أيقونة ٢٢px وخط ١٠٫٥px وعناوين أقسام أصغر (كانت ٣٣ زرار كبير = ١٩٤٦px تقريبًا شاشتين). ⚠️ لازم يفضل: أي عنصر جديد في «المزيد» لازم يبقى اسمه قصير (٢ سطر بالكتير). لسه: الرئيسية للمالك وباقي الشاشات.]
 v383: [🧾 باقي المطلوب في المطبعة (من غير شاشات جديدة — كله جوه الموجود): (١) إيصال أمر الشغل (80mm) بـ QR فيه الكود — مولّد QR مكتوب بإيدي (بايت، تصحيح M، إصدارات ١–٦) واتأكد بفك شفرته بـ OpenCV لكل ٨ أقنعة (٧٢/٧٢) — زرار «🧾 إيصال» في تفاصيل الأمر • (٢) ملفات العميل: زرار «📎 ملفات» في تفاصيل الأمر (حد ٢٥ ميجا)، الملف محلي (print_blobs، مش في النسخة الاحتياطية) + رفع لـ Supabase Storage (bucket print-files) لو فيه نت، ومسح تلقائي بعد التسليم بـ N يوم (الإعداد في الأسعار ← الحد الأدنى، الافتراضي ٧) — الجهاز اللي معاه صلاحية حذف بيمسح من السيرفر كمان، وغيره بيمسح نسخته المحلية ويعلّم purged • (٣) الجرد الأسبوعي: «📋 جرد الكل» في المخزن + تنبيه لو متأخر (المخزن + لوحة المتابعة) • (٤) ملء الحبر: «🧴 ملء حبر» لماكينات التانكات (لون، مل مضاف، عدّاد، كامل/جزئي) والاستهلاك = المضاف ÷ الصفحات بين ملءتين كاملتين (متوسط آخر ٣) وبيظهر في الماكينة ولو اتفعّل «استخدم المحسوب» بيدخل في تكلفة الصفحة • (٥) تقدير تغطية الحبر من صورة العميل (🎨) بالتقريب (±١٥–٢٥٪) على معيار تغطية ٥٪ — صور بس (PDF محتاج مكتبة مش ممكن أوفلاين). SQL: print_sync_v383.sql (ملفات + Storage). ⚠️ لازم يفضل: أي مخزن بيانات جديد يتسجل في STORES وNOSYNC (لو blob). مش مغطّى: مسح الكاميرا للـQR جوه التطبيق (الـQR بيتقرا بأي كاميرا موبايل)، قراءة العدّادات التلقائية (برنامج Windows)، تقدير الحبر من PDF.]
 v382: [🧹 تبسيط المطبعة (بعد شكوى: الشاشات كتير والكلام كبير): (١) شريط تبويبات ثابت صغير في كل شاشة مطبعة (اليوم · شغل · عدّادات · مخزن · «أكتر» فيها هدر/عروض/ماكينات/أسعار/تكلفة/تقارير/لوحة المتابعة) حسب الصلاحيات — بدل كروت كبيرة وتنقل بين ١٠ شاشات • (٢) شاشة «اليوم» (print): ٣ أزرار بس (أمر شغل جديد / إغلاق اليوم / تسجيل هدر) + مؤشرات (اتقفل كام ماكينة، متأخر، قرّب يخلص) + الشغل المفتوح (متأخر الأول) • (٣) نموذج أمر الشغل: وصف + سعر + مدفوع دلوقتي بس، والباقي (كمية/تسليم/ماكينة/صفحات/عميل/خصم/ملاحظات) في «تفاصيل أكتر» مطوية • (٤) خط ١٣px وكروت أصغر وقايمة أوامر من سطرين في كل شاشات المطبعة (CSS مقصور على [id^=screen-print]) • (٥) بلاطات صغيرة ٣ في الصف في رئيسية موظف المطبعة بدل ٦ كروت كبيرة. ⚠️ لازم يفضل: أي شاشة مطبعة جديدة تتضاف في __PT_MAIN أو __PT_MORE وتتحط فيها <div class="pt-strip">، وأي نموذج جديد يبدأ بالأساسي بس.]
@@ -2374,11 +2379,15 @@ body.dark .pt-chip{background:#334155;color:#e2e8f0} body.dark .pt-more,body.dar
 #login-msg{margin-top:12px;font-size:13px;text-align:center;min-height:18px}
 #login-msg.err{color:#dc2626}
 #login-msg.ok{color:#16a34a}
+#boot-splash{display:none;text-align:center;color:#fff;font-weight:800;font-size:16px;line-height:2}
+html.booting #boot-splash{display:block}
+html.booting #login-box,html.booting #setup-box{display:none!important}
 #sync-badge{position:fixed;top:2px;left:4px;z-index:9998;font-size:9px;line-height:1.3;background:#16a34a;color:#fff;padding:1px 7px;border-radius:20px;display:none;pointer-events:none;opacity:.92}
 /* ⚠️ v261 — إشعار طابور المزامنة يختفي طول ما أي نافذة مفتوحة (كان بيغطي أزرار إلغاء/تأكيد) */
 #modal-overlay.open ~ #__sync-queue-badge{display:none!important}
 </style>
 <div id="login-gate">
+  <div id="boot-splash"><div style="font-size:42px">🔧</div><span data-appname></span><br>⏳ جاري فتح التطبيق…</div>
   <div id="login-box">
     <h2>🔧 <span data-appname></span></h2>
     <p class="sub">سجّل دخولك للمتابعة</p>
@@ -5553,6 +5562,9 @@ async function __pushBlobSafe(id){
   }
   async function __checkExistingSession(){
     var userId = null;
+    // ⚠️ v385 — [🐛 «لا يوجد إنترنت» وقت فتح التطبيق وبعدين يتحمّل] navigator.onLine بيرجّع false لحظات أول ما التطبيق يتفتح (خصوصًا PWA على أندرويد) رغم إن النت شغال،
+    // فالتطبيق كان بيعتبر نفسه أوفلاين ويتخطى السيرفر ويعرض «📴 أوفلاين» وبعدين يرجع «متصل». دلوقتي لو المتصفح قال أوفلاين بنسأل السيرفر فعليًا (حد أقصى ٣٫٥ث) قبل ما نصدّق.
+    if(typeof navigator!=='undefined' && navigator.onLine===false){ try{ await __netProbe(true); }catch(_eP){} }
     var __offlineFast = (__navOffline());
     try{
       // v154 — getSession() نفسها أحيانًا بتحاول تجدد التوكن بطلب شبكة، ولو النت مقطوع
@@ -5640,7 +5652,10 @@ async function __pushBlobSafe(id){
   // محدّثة، أو سجلات بتتكرر في القوائم لما الدمج يحصل على نسخة مش كاملة من DB. دلوقتي
   // الاستدعاء ده بقى بيحصل من جوه loadDB().then(...) تحت، عشان نضمن ترتيب واحد ثابت دايمًا:
   // 1) تحميل البيانات المحلية 2) ترحيل أي IDs قديمة 3) بعد كده بس نتصل بالسيرفر وندمج.
-  window.__runSessionCheckAfterLoad = __checkExistingSession;
+  window.__runSessionCheckAfterLoad = function(){ // ⚠️ v385 — بعد فحص الجلسة (نجح/فشل) نشيل شاشة «جاري الفتح» عشان فورم الدخول يظهر بس لو فعلًا محتاج دخول
+    var r; try{ r=__checkExistingSession(); }catch(e0){ r=Promise.reject(e0); }
+    return Promise.resolve(r).then(function(){ document.documentElement.classList.remove("booting"); },function(e1){ document.documentElement.classList.remove("booting"); throw e1; });
+  };
 
   // ⚠️ v123 — قبل كده، تغيير صلاحية موظف من المالك كان بياخد أثره بس لو الموظف عمل
   // تسجيل خروج ودخول تاني (لأن الصلاحيات كانت بتتحمّل مرة واحدة بس عند الدخول)، فكان
@@ -6128,7 +6143,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=384;
+var APP_VERSION=385;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -6528,7 +6543,9 @@ function setSyncStatus(msg,color){
 // ===== v144 — بنر أخطاء دائم =====
 // بيفضل ظاهر لحد ما المستخدم يقفله بنفسه (مش زي شريط الحالة اللي بيتغير كل شوية).
 // بيتحفظ في localStorage عشان لو حصل الخطأ والشاشة اتقفلت أو اتعمل رفرش، الأخطاء تفضل موجودة.
-var __errLog = (function(){ try{ return JSON.parse(localStorage.getItem('mc8_error_log')||'[]'); }catch(e){ return []; } })();
+// ⚠️ v385 — تنبيه «📴 مفيش نت» (soft) مالوش معنى بعد إعادة فتح التطبيق (كان بيظهر من الجلسة اللي فاتت لحد ما الطابور يفضى) — بنشيله وقت التحميل. الأخطاء الحقيقية بتفضل.
+var __errLog = (function(){ try{ var a=JSON.parse(localStorage.getItem('mc8_error_log')||'[]'); return (Array.isArray(a)?a:[]).filter(function(e){ return e && !e.soft; }); }catch(e){ return []; } })();
+function __clearRowErr(table,id){ try{ var k=table+':'+id,ch=false; for(var i=__errLog.length-1;i>=0;i--){ if(__errLog[i]&&__errLog[i].rowKey===k){ __errLog.splice(i,1); ch=true; } } if(ch){ __saveErrLog(); __renderErrorBanner(); } }catch(e){} }
 function __saveErrLog(){ try{ localStorage.setItem('mc8_error_log', JSON.stringify(__errLog)); }catch(e){} }
 // ⚠️ v260 — تنبيه "مفيش نت" بيفضل في سجل الأخطاء حتى بعد ما النت يرجع وكل التغييرات تتزامن: بنمسحه لما الطابور يفضى والنت شغال.
 function __clearOfflineNotice(){
@@ -7244,7 +7261,9 @@ async function dbUpdate(table, id, data){
   }
   await persist();
   await __directConflictNote(table, id, data); // ⚠️ v310
-  var __ok2 = await __pushRowToServer(table, Object.assign({id:id}, data));
+  // ⚠️ v385 — الصف الكامل بيتبعت كاحتياطي بس لو السجل لسه مش موجود على السيرفر (اتعمل أوفلاين) — التعديل نفسه بيروح UPDATE بالحقول المتغيّرة بس
+  var __loc = Array.isArray(DB[table]) ? DB[table].find(function(r){ return r && r.id===id; }) : null;
+  var __ok2 = await __pushRowToServer(table, Object.assign({id:id}, data), __loc ? {full:Object.assign({}, __loc, data)} : undefined);
   if(__SYNCED_TABLES[table]){
     if(__ok2) __dequeueSync(table, id);
     else __queueForSync(table, id, 'upsert');
@@ -7282,7 +7301,28 @@ async function dbDelete(table, id, oldRow){
   return null;
 }
 
-async function __pushRowToServer(table, row){
+// ⚠️ v385 — [🐛 «new row violates row-level security policy for table tasks» حتى للمالك] السبب الجذري: كل الحفظ كان بـ upsert (INSERT ... ON CONFLICT DO UPDATE)، وبوستجرس بيفحص سياسة الإضافة
+// (WITH CHECK على created_by) على الصف المقترح *حتى لو الصف موجود فعلًا* — والتعديل الجزئي (dbUpdate) كان بيبعت id + الحقول المتغيّرة بس (created_by مش فيهم = null) فكان بيترفض.
+// الحل: التعديل بيتبعت UPDATE حقيقي بالـid (سياسة التعديل بس)، ولو الصف مش موجود على السيرفر (اتعمل أوفلاين) بنكمّل بـ upsert بالصف الكامل. وأي upsert اترفض 42501 بنجرّب UPDATE قبل ما نبلّغ بالخطأ.
+async function __sbWrite(table, payload, fullPayload){
+  var partial = !!fullPayload;
+  function stripForUpdate(b){ var u=Object.assign({},b); delete u.id; delete u.created_by; return u; }
+  async function tryUpdate(b){ return await sb.from(table).update(stripForUpdate(b)).eq('id', payload.id).select('id'); }
+  if(partial){
+    var r1 = await tryUpdate(payload);
+    if(r1 && !r1.error && r1.data && r1.data.length) return {error:null};
+    if(r1 && r1.error && r1.error.code==='PGRST204') return r1; // عمود ناقص: الحلقة اللي برّه بتشيله وتعيد
+    // 0 صف (مش موجود على السيرفر لسه أو مخفي بالسياسة) أو رفض RLS → نكمّل بـ upsert بالصف الكامل
+  }
+  var body = partial ? fullPayload : payload;
+  var r2 = await sb.from(table).upsert(body);
+  if(r2 && r2.error && r2.error.code==='42501' && !partial){
+    var r3 = await tryUpdate(body);
+    if(r3 && !r3.error && r3.data && r3.data.length) return {error:null};
+  }
+  return r2;
+}
+async function __pushRowToServer(table, row, opts){
   if(window.__dbLoadFailed) return false; // ⚠️ v311
   if(!__SYNCED_TABLES[table] || typeof sb === 'undefined' || !window.__currentProfile) return;
   // ⚠️ v223 — [🐛 سبب جديد لـ"جلسة الدخول تالفة"] لو الموظف سايب التطبيق مفتوح فترة
@@ -7332,13 +7372,24 @@ async function __pushRowToServer(table, row){
     // القسم ده كان بيفشل يتزامن بصمت من غير أي تفسير. دلوقتي: لو حصل الخطأ ده، بنقرا
     // اسم العمود من نص رسالة الخطأ نفسها، نشيله من البيانات المُرسلة، ونعيد المحاولة —
     // لحد 5 مرات (في حالة أكتر من عمود ناقص في نفس الصف).
+    // ⚠️ v385 — الصف الكامل (للتعديل الجزئي) بيتنضّف بنفس القواعد، وبيُستخدم بس لو الصف مش موجود على السيرفر
+    var fullPayload = null;
+    if(opts && opts.full){
+      fullPayload = Object.assign({}, opts.full, {updated_by:payload.updated_by, updated_at:payload.updated_at});
+      if(!fullPayload.created_by) fullPayload.created_by = window.__currentProfile.id;
+      if(!fullPayload.branch_id) fullPayload.branch_id = payload.branch_id;
+      __LOCAL_ONLY_FIELDS.forEach(function(f){ delete fullPayload[f]; });
+      Object.keys(fullPayload).forEach(function(k){
+        if((k.slice(-3)==='_id' || __ID_LIKE_FIELDS.indexOf(k)>-1) && fullPayload[k]!=null && fullPayload[k]!=='' && (typeof fullPayload[k]!=='string' || !__UUID_RE.test(fullPayload[k]))) fullPayload[k]=null;
+      });
+    }
     var res, attempts=0, strippedFields=[];
     while(true){
-      res = await sb.from(table).upsert(payload);
+      res = await __sbWrite(table, payload, fullPayload);
       if(res.error && res.error.code === 'PGRST204' && attempts < 5){
         var m = /Could not find the '([^']+)' column/.exec(res.error.message||'');
-        if(m && payload.hasOwnProperty(m[1])){
-          delete payload[m[1]];
+        if(m && (payload.hasOwnProperty(m[1]) || (fullPayload && fullPayload.hasOwnProperty(m[1])))){
+          delete payload[m[1]]; if(fullPayload) delete fullPayload[m[1]];
           strippedFields.push(m[1]);
           attempts++;
           continue;
@@ -7375,12 +7426,12 @@ async function __pushRowToServer(table, row){
         setSyncStatus('⚠️ لم تتم المزامنة — صلاحية ناقصة','#dc2626');
         __reportError(
           '🚫 صلاحية ناقصة في قاعدة البيانات (مش مشكلة جلسة دخول)',
-          'الجلسة سليمة 100% (اتأكد منها فعليًا) — لكن سياسة RLS على جدول "'+table+'" رافضة الحفظ. '+
-          'السبب الأرجح: السجل ده created_by بتاعه شخص تاني (غالبًا المالك اللي سجّل المهمة وعيّنها للموظف)، '+
-          'وسياسة التعديل (UPDATE) في Supabase بتشترط created_by = auth.uid() بس، من غير ما تسمح كمان لما assigned_to = auth.uid(). '+
-          'الحل: من لوحة تحكم Supabase → Database → Policies → جدول "'+table+'" → سياسة UPDATE، ضيف شرط OR assigned_to = auth.uid(). '+
-          'التفاصيل الخام: '+(res.error.message||'')+' (صف id: '+(payload.id||'—')+', created_by بالصف: '+(payload.created_by||'—')+', updated_by: '+(payload.updated_by||'—')+')'
+          'الجلسة سليمة، لكن سياسة الأمان (RLS) على جدول "'+table+'" رفضت حفظ السجل رغم إن التطبيق جرّب تعديل مباشر (UPDATE) وإضافة (INSERT) الاتنين. '+
+          'يعني السياسات الحالية مش بتسمح لحسابك (حتى لو مالك) بالتعديل على السجل ده — غالبًا لأن السجل created_by بتاعه فاضي أو لمستخدم تاني، والسياسة بتشترط created_by = auth.uid() بس. '+
+          'الحل: شغّل ملف rls_fix_v385.sql (المرفق مع النسخة) مرة واحدة في Supabase ← SQL Editor — بيضيف سياسات بتسمح للمالك ولصاحب السجل وللموظف المعيَّن عليه، ومبيمسحش أي سياسة موجودة. '+
+          'التفاصيل الخام: '+(res.error.message||'')+' (صف id: '+(payload.id||'—')+', created_by المرسل: '+(payload.created_by||'—')+', updated_by: '+(payload.updated_by||'—')+')'
         );
+        try{ if(__errLog[0]){ __errLog[0].rowKey=table+':'+(payload.id||''); __saveErrLog(); } }catch(_eK){}
         return false;
       }
       console.warn('فشل مزامنة السجل مع السيرفر ('+table+'):', res.error.message);
@@ -7390,6 +7441,7 @@ async function __pushRowToServer(table, row){
     }
     setSyncStatus('☁️ متزامن مع السيرفر','#16a34a');
     window.__lastSyncOkAt = Date.now(); // ⚠️ v309
+    try{ __clearRowErr(table, payload.id); }catch(_eC){} // ⚠️ v385 — تنبيه الصلاحية بتاع السجل ده بيتشال لما يتزامن
     return true;
   }catch(e){
     console.warn('خطأ في مزامنة السجل:', e);
@@ -14251,6 +14303,7 @@ function _purchEditImpact(oldP){
 }
 function openPurchaseModal(id){
   _purchId=id||null;
+  window.__purchInvPick=''; // ⚠️ v385 — اختيار المستثمر بيتصفّر مع كل فتح
   var p=id?DB.purchases.find(function(x){return x.id===id;}):null;
   // ⚠️ إصلاح جذري v104: نفس مشكلة نسخ الفواتير الضحل (.slice() مش كافي لعناصر جوه array) —
   // اتصلحت هنا وقائيًا بنفس الطريقة عشان تعديل بنود مشترى قبل الحفظ ميأثرش على السجل الأصلي.
@@ -14368,6 +14421,15 @@ function renderPurchBody(p){
     '<div style="font-size:11px;color:#94a3b8">يُقسَّم على عدد القطع تلقائياً ويُستخدم كتكلفة حقيقية عند حساب الربح في البيع — مش بيغيّر السعر الأساسي للمنتج</div>'+
     '</div>'+
 
+    (function(){ // ⚠️ v385 — ضم المشترى لمستثمر وقت التسجيل (مشترى جديد + مالك بس)
+      if(p||!window.__isOwner) return '';
+      var invs=_invList().filter(function(n){return !n.archived;}); if(!invs.length) return '';
+      return '<div style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:11px;padding:11px 13px;margin-bottom:12px">'+
+        '<div style="font-size:12px;font-weight:800;color:#047857;margin-bottom:6px">🤝 ضم البضاعة دي لمستثمر (اختياري)</div>'+
+        '<select id="purch-inv" onchange="window.__purchInvPick=this.value" style="width:100%;padding:9px 12px;border:2px solid #e2e8f0;border-radius:9px;font-size:13px;font-family:inherit"><option value="">— من غير مستثمر (بضاعتي) —</option>'+
+        invs.map(function(n){return '<option value="'+esc(n.id)+'"'+(window.__purchInvPick===n.id?' selected':'')+'>'+esc(n.name)+'</option>';}).join('')+'</select>'+
+        '<div style="font-size:10.5px;color:#64748b;margin-top:5px">بعد حفظ المشترى بتفتح شاشة دفعة المستثمر بأصناف المشترى جاهزة تراجعها وتحفظها.</div></div>';
+    })()+
     fld('purch-paid','💰 المبلغ المدفوع (ج) — اكتب 0 لو لسه ما دفعتش','number',p?p.paid:'')+
     dateField('purch-date','📅 التاريخ',p?p.date:null)+
     '<div class="modal-actions"><button class="btn btn-purple btn-full" onclick="__runOnce(this,savePurchase)">'+(p?'حفظ':'حفظ المشترى')+'</button><button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>';
@@ -14815,6 +14877,63 @@ async function savePurchase(){
   closeModal();renderPurchases();renderHome();
   var debtMsg=(!_purchId&&!isPaidUp(paid,grandTotal))?' — 💳 دين '+fmt(grandTotal-paid)+' تم تسجيله':'';
   showToast(_purchId?'✅ تم التعديل':('✅ تم حفظ المشترى'+debtMsg),'#16a34a');
+  // ⚠️ v385 — ربط المشترى بالمستثمر / فحص تكلفة الدفعات المربوطة بعد تعديل السعر
+  if(!_purchId && window.__purchInvPick){ var __pk=window.__purchInvPick, __pid=obj.id; window.__purchInvPick=''; setTimeout(function(){ __purchToInvBatch(__pid,__pk); },350); }
+  else if(_purchId){ var __pe=_purchId; setTimeout(function(){ __invCostCheckAfterPurchEdit(__pe); },450); }
+}
+// ⚠️ v385 — فتح دفعة مستثمر جديدة بأصناف المشترى (بنعيد استخدام نموذج الدفعة نفسه: كل الحراسات والتنبيهات شغالة، والمالك بيراجع ويضغط حفظ)
+function __purchToInvBatch(purchId,invId){
+  try{
+    var inv=_invById(invId); if(!inv||_invGuard(null)) return;
+    _invId=invId; window.__invPurchId=null;
+    _invBatchForm(null); openModal();
+    var sel=document.getElementById('ib-purch');
+    if(sel){ if(!Array.prototype.some.call(sel.options,function(o){return o.value===purchId;})){ var o=document.createElement('option'); o.value=purchId; o.textContent='المشترى الجديد'; sel.appendChild(o); } sel.value=purchId; }
+    _invImportPurch();
+    showToast('🤝 راجع الأصناف والنسبة واضغط حفظ عشان تتسجّل على '+inv.name,'#7c3aed');
+  }catch(e){ console.warn('purch->inv',e); }
+}
+// فروق تكلفة الدفعات المربوطة بمشترى: chg = أصناف ما اتباعتش (آمن تتحدّث) • blk = أصناف اتباع منها (ثابتة إلا بتعديل متعمد)
+function __invPurchCostDiffs(pid){
+  var out={chg:[],blk:[]}, pu=(DB.purchases||[]).find(function(x){return x.id===pid;}); if(!pu) return out;
+  var sub=(pu.items||[]).reduce(function(t,i){return t+(i.qty||0)*(i.price||0);},0), extra=pu.extra_cost||0;
+  _invBatches().filter(function(b){return b.purchase_id===pid;}).forEach(function(b){
+    var st=_invBatchStats(b);
+    (b.items||[]).forEach(function(bi){
+      var it=(pu.items||[]).find(function(i){return i.productId===bi.productId;}); if(!it) return;
+      var line=(it.qty||0)*(it.price||0), cost=money((it.price||0)+(sub>0&&it.qty?extra*(line/sub)/it.qty:0));
+      if(Math.abs((+bi.cost||0)-cost)<0.0001) return;
+      var si=st.items.find(function(x){return x.productId===bi.productId;});
+      var rec={bi:bi,batch:b,name:bi.name,old:+bi.cost||0,nw:cost,sold:si?si.sold:0,inv:(_invById(b.investor_id)||{}).name||''};
+      (rec.sold>0?out.blk:out.chg).push(rec);
+    });
+  });
+  return out;
+}
+function __invApplyCost(list,why){
+  if(_invGuard(null)) return 0;
+  _invBackup(why);
+  list.forEach(function(r){ r.bi.cost=r.nw; _invAudit('batch_cost_sync','batch',r.batch.id,{investor:r.inv,item:r.name,from:r.old,to:r.nw,sold:r.sold,deliberate:r.sold>0}); });
+  return list.length;
+}
+function __invCostCheckAfterPurchEdit(pid){
+  try{
+    if(!window.__isOwner) return;
+    var d=__invPurchCostDiffs(pid); if(!d.chg.length&&!d.blk.length) return;
+    function line(r){return '• '+r.name+' ('+r.inv+'): '+fmt(r.old)+' ← '+fmt(r.nw)+(r.sold>0?' — اتباع منها '+r.sold:'');}
+    function askSold(){
+      if(!d.blk.length) return;
+      confirmAction('⚠️ تعديل متعمد: الأصناف دي اتباع منها وتكلفتها في دفعة المستثمر فضلت زي ما هي:\n'+d.blk.map(line).join('\n')+'\n\nلو عدّلتها بتتغيّر حسابات رأس المال المسترد/المتبقي للدفعة. ربح الفواتير القديمة مش بيتغيّر (تكلفتها متثبتة في الفاتورة). تعدّلها عمدًا؟',async function(){
+        var n=__invApplyCost(d.blk,'تعديل متعمد لتكلفة مباع'); if(n){ await persist(); showToast('✅ اتعدّلت تكلفة '+n+' صنف مباع (متعمد)','#d97706'); }
+      });
+    }
+    if(d.chg.length){
+      confirmAction('🤝 المشترى مربوط بدفعة مستثمر وسعره اتغيّر:\n'+d.chg.map(line).join('\n')+(d.blk.length?'\n\n(الأصناف اللي اتباع منها هتفضل ثابتة)':'')+'\n\nأحدّث تكلفة الأصناف اللي ما اتباعتش في الدفعة؟',async function(){
+        var n=__invApplyCost(d.chg,'تحديث تكلفة دفعة من تعديل مشترى'); if(n){ await persist(); showToast('✅ اتحدّثت تكلفة '+n+' صنف في دفعة المستثمر','#16a34a'); }
+        setTimeout(askSold,400);
+      });
+    } else { showToast('ℹ️ أصناف مباعة في دفعة مستثمر — تكلفتها ثابتة','#d97706'); setTimeout(askSold,600); }
+  }catch(e){ console.warn('inv cost check',e); }
 }
 
 
@@ -20217,6 +20336,36 @@ function openInvestor(id){
     '<button class="btn btn-outline btn-full" style="flex:1" onclick="openInvestors()">‹ رجوع</button></div>';
   openModal();_renderInv();
 }
+// ⚠️ v385 — عرض بضاعة المستثمر زي المخزن: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + المكسب المتوقع عند البيع بسعر البيع الحالي (حسابات للعرض بس، مبتكتبش أي بيانات)
+window.__invGoodsF=window.__invGoodsF||'all'; window.__invGoodsQ=window.__invGoodsQ||'';
+function _invGoodsSet(f,q){ if(f!=null)window.__invGoodsF=f; if(q!=null)window.__invGoodsQ=q; _renderInv(); }
+function _invGoodsView(inv,S){
+  var map={};
+  (S.bs||[]).forEach(function(x){ var b=x.b; if(b.closed) return;
+    x.st.items.forEach(function(it){
+      var k=it.productId||it.name, m=map[k]||(map[k]={name:it.name,pid:it.productId,qty:0,sold:0,remCost:0,exp:0,expShare:0,noPrice:false});
+      var rem=Math.max(0,it.qty-it.sold), pr=(DB.products||[]).find(function(q){return q.id===it.productId;}), sp=pr?(+pr.sell_price||0):0;
+      m.qty+=it.qty; m.sold+=it.sold; m.remCost+=rem*it.cost;
+      if(rem>0){ if(sp>0){ var e=rem*(sp-it.cost); m.exp+=e; m.expShare+=e*(+b.pct||0)/100; } else m.noPrice=true; }
+    });
+  });
+  var all=Object.keys(map).map(function(k){var m=map[k];m.rem=Math.max(0,m.qty-m.sold);return m;});
+  var F=window.__invGoodsF, Q=(window.__invGoodsQ||'').trim().toLowerCase();
+  var av=all.filter(function(m){return m.rem>0;}).length, out=all.length-av;
+  var rows=all.filter(function(m){return (F==='all'||(F==='avail'&&m.rem>0)||(F==='out'&&m.rem<=0))&&(!Q||m.name.toLowerCase().indexOf(Q)>-1);});
+  var totExp=rows.reduce(function(t,m){return t+m.exp;},0), totShare=rows.reduce(function(t,m){return t+m.expShare;},0);
+  var chip=function(f,l){var a=F===f;return '<button type="button" onclick="_invGoodsSet(\''+f+'\')" style="flex:1;padding:7px 2px;border-radius:9px;border:2px solid '+(a?'#047857':'#e2e8f0')+';background:'+(a?'#d1fae5':'#fff')+';color:#047857;font-family:inherit;font-size:12px;font-weight:800">'+l+'</button>';};
+  return '<div style="display:flex;gap:4px;margin-bottom:7px">'+chip('all','الكل ('+all.length+')')+chip('avail','✅ متاح ('+av+')')+chip('out','❌ نفذ ('+out+')')+'</div>'+
+    '<input type="search" value="'+esc(window.__invGoodsQ||'')+'" placeholder="🔍 دوّر على صنف" oninput="window.__invGoodsQ=this.value;clearTimeout(window.__igT);window.__igT=setTimeout(function(){_invGoodsSet();},300)" style="width:100%;padding:9px 12px;border:2px solid #e2e8f0;border-radius:10px;font-size:13px;font-family:inherit;margin-bottom:8px">'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"><div style="background:#ede9fe;border-radius:10px;padding:7px;text-align:center"><div style="font-size:10px;font-weight:800;color:#6d28d9">🧮 مكسب متوقع (إجمالي)</div><b style="color:#6d28d9">'+fmt(Math.round(totExp))+'</b></div><div style="background:#d1fae5;border-radius:10px;padding:7px;text-align:center"><div style="font-size:10px;font-weight:800;color:#047857">نصيب المستثمر المتوقع</div><b style="color:#047857">'+fmt(Math.round(totShare))+'</b></div></div>'+
+    (rows.length?rows.map(function(m){
+      var ok=m.rem>0;
+      return '<div style="background:#fff;border:1.5px solid #e2e8f0;border-right:4px solid '+(ok?'#16a34a':'#dc2626')+';border-radius:12px;padding:9px 12px;margin-bottom:7px;opacity:'+(ok?1:.75)+'">'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13px">'+esc(m.name)+'</b><span style="border-radius:6px;padding:1px 8px;font-size:11px;font-weight:800;background:'+(ok?'#dcfce7':'#fee2e2')+';color:'+(ok?'#15803d':'#b91c1c')+'">'+(ok?'متاح '+fmtQty(m.rem):'نفذ')+'</span></div>'+
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#475569;margin-top:4px"><span>اتشرى <b>'+fmtQty(m.qty)+'</b></span><span>اتباع <b>'+fmtQty(m.sold)+'</b></span><span>تكلفة الباقي <b style="color:#c2410c">'+fmt(Math.round(m.remCost))+'</b></span></div>'+
+        (ok?'<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;margin-top:3px"><span>مكسب متوقع <b style="color:'+(m.exp<0?'#dc2626':'#6d28d9')+'">'+fmt(Math.round(m.exp))+'</b></span><span>نصيبه <b style="color:#047857">'+fmt(Math.round(m.expShare))+'</b></span>'+(m.noPrice?'<span style="color:#d97706">⚠️ سعر بيع غير محدد</span>':'')+'</div>':'')+'</div>';
+    }).join(''):'<div class="empty">مفيش أصناف بالفلتر ده</div>');
+}
 function _invSetView(v_){_invView=v_;if(v_!=='sales')window.__invSalesBatch='';_renderInv();}
 // ⚠️ v316 — كارت العقد + كشف المستثمر الملخّص (تكلفة المبيعات / رأس المال المتبقي والمتاح / الأرباح) + جدول كشف مضغوط
 function _invContractCard(inv){
@@ -20279,7 +20428,8 @@ function _renderInv(){
       tile('📦 رأس مال في بضاعة',T.remCost,'#c2410c','#ffedd5','بضاعة لسه ما اتباعتش')+
       tile('🧮 أرباحه المستحقة',T.profRem,'#6d28d9','#ede9fe','نصيبه '+fmt(Math.round(T.share))+' − مسحوب '+fmt(Math.round(T.pw)))+
       tile('⚖️ إجمالي المستحق له',T.owed,'#0f172a','#e2e8f0','رأس مال '+fmt(Math.round(T.capRem))+' + أرباح '+fmt(Math.round(T.profRem)))+'</div>'+
-    '<div style="display:flex;gap:4px;margin-bottom:7px">'+[['batches','📦 الدفعات'],['sales','🧾 المبيعات'],['ledger','📒 الكشف'],['contract','📜 العقد']].map(function(tb){var a=_invView===tb[0];return '<button type="button" onclick="_invSetView(\''+tb[0]+'\')" style="flex:1;padding:6px 2px;border-radius:9px;border:2px solid '+(a?'#047857':'#e2e8f0')+';background:'+(a?'#d1fae5':'#fff')+';color:#047857;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer">'+tb[1]+'</button>';}).join('')+'</div>';
+    '<div style="display:flex;gap:4px;margin-bottom:7px">'+[['batches','📦 الدفعات'],['goods','🛒 البضاعة'],['sales','🧾 المبيعات'],['ledger','📒 الكشف'],['contract','📜 العقد']].map(function(tb){var a=_invView===tb[0];return '<button type="button" onclick="_invSetView(\''+tb[0]+'\')" style="flex:1;padding:6px 2px;border-radius:9px;border:2px solid '+(a?'#047857':'#e2e8f0')+';background:'+(a?'#d1fae5':'#fff')+';color:#047857;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer">'+tb[1]+'</button>';}).join('')+'</div>';
+  if(_invView==='goods'){list.innerHTML=_invGoodsView(inv,S);return;} // ⚠️ v385
   if(_invView==='sales'){list.innerHTML=_invSalesView(inv,S);return;}
   if(_invView==='contract'){list.innerHTML=_invContractTabHtml(inv);return;}
   if(_invView==='ledger'){
@@ -36489,7 +36639,7 @@ var __OWNER_ONLY_FUNCS=['_invRestoreBackup','__approveJoin','__resetRoleToDefaul
 // جوه شاشة فرعية، من غير أي تحذير. دلوقتي: لو لسه جوه شاشات فرعية، الرجوع بيرجعك
 // خطوة جوه التطبيق زي أي تطبيق موبايل عادي. ولو وصلت للرئيسية، أول ضغطة بتوريك
 // تحذير "اضغط تاني للخروج" بدل ما تقفل على طول بالغلط =====
-var __exitArmed=false, __exitArmedTimer=null;
+var __exitArmed=false, __exitArmedTimer=null, __backHintAt=0;
 try{
   // ⚠️ v183 — كروم أندرويد الحديث عنده ميزة "توقّع الرجوع" (predictive back gesture):
   // بيبدأ يعرض أنيميشن "خروج من الصفحة/التبويب" أثناء السحب نفسه *قبل* ما الجافاسكريبت
@@ -36508,15 +36658,18 @@ try{
       return;
     }
     // وصلنا لأول شاشة (الرئيسية) ومفيش حاجة تانية نرجعلها جوه التطبيق
-    if(__exitArmed){
-      // ضغطة تانية خلال 2 ثانية — سيبها تخرج فعلاً (منعملش pushState جديد)
-      return;
-    }
-    __exitArmed=true;
-    showToast('اضغط رجوع تاني للخروج','#374151');
+    // ⚠️ v385 — الرجوع من الرئيسية *ما بيخرجش* من التطبيق أبدًا (طلب المالك): كان بيخرج بالضغطة التانية. دلوقتي بنرجّع حالة الحماية وبنوري تنبيه، والخروج بزرار الهوم بتاع الموبايل.
     history.pushState({trap:true},'','');
-    if(__exitArmedTimer)clearTimeout(__exitArmedTimer);
-    __exitArmedTimer=setTimeout(function(){__exitArmed=false;},2000);
+    if(Date.now()-__backHintAt>4000){ __backHintAt=Date.now(); showToast('🏠 أنت في الرئيسية — للخروج استخدم زرار الهوم','#374151'); }
+  });
+  // ⚠️ v385 — كروم بيتجاهل (يعدّي من فوق) أي حالة تاريخ اتضافت من غير لمسة من المستخدم، فحماية الرجوع اللي بتتحط وقت التحميل ممكن متتحسبش وزرار الرجوع يخرج من أول ضغطة.
+  // الحل: أول لمسة/ضغطة بتضيف حالتين حماية بلمسة حقيقية (وبعد كل رجوع بنعوّض حالة جديدة فالعمق ثابت).
+  var __trapUserArmed=false;
+  ['pointerdown','touchstart','keydown','click'].forEach(function(ev){
+    document.addEventListener(ev,function(){
+      if(__trapUserArmed) return; __trapUserArmed=true;
+      try{ history.pushState({trap:true},'',''); history.pushState({trap:true},'',''); }catch(_eT){}
+    },{capture:true,passive:true});
   });
   // ⚠️ v185 — إصلاح: __exitArmed كان بيفضل "مسلّح" لمدة ثانيتين حتى لو المستخدم
   // انتقل لشاشة/تاب تاني تمامًا (مش سحب رجوع فعلي) — فسحبة عادية في شاشة/تاب جديد
