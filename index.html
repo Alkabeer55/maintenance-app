@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v391</title>
+<title>مركز الصيانة v392</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v391 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v392 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -227,6 +227,7 @@ document.addEventListener('DOMContentLoaded',function(){
 v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v392: [☁️ إعدادات ← «نسخة من السيرفر (للمالك)»: نسخة احتياطية من Supabase نفسه (٢١ جدول: العمليات + الموظفين والصلاحيات + سجل النشاط/التدقيق + المطبعة) بتتنزّل JSON، بخلاف «نسخة احتياطية» القديمة اللي بتاخد النسخة المحلية على الجهاز (ناقصة وممكن فيها تغييرات لسه ما اتبعتتش). بتقرا صفحات ١٠٠٠ صف، ولو جدول فشل بتنزّل نسخة معلَّم عليها complete=false وتقولك أنهي جداول. للمالك وأونلاين بس. ⚠️ مفيش زر استرجاع ليها (للطوارئ، الاسترجاع بسكريبت). الخطة المجانية في Supabase **مفيهاش نسخ احتياطية تلقائية** — الزر ده بديل يدوي.]
 v391: [🔐 رسالة خطأ 42501 (RLS) كانت بتقول «مش مشكلة جلسة دخول / الجلسة سليمة» وبعدين بتوجّه المستخدم لتشغيل SQL — وده اتسبب في حيرة فعلية بعد تفعيل RLS على business_state (الحل كان تسجيل خروج ودخول). الرسالة بقت بتقترح خروج/دخول الأول وبعدين rls_fix_v385.sql. من غير أي تغيير في منطق المزامنة. ⚠️ لازم يفضل: متتقالش «مش مشكلة جلسة» في رسالة RLS إلا بعد فحص جلسة فعلي من السيرفر (getUser).]
 v390: [🔀 دمج: مصدر المشروع المقسوم (mc_project_v385) كان فيه ميزة «شكل قوائم المبيعات والمشتريات» (v385 تكملة ٣: كروت/مدمج + فلتر مشتريات) مش موجودة في index.html اللي اشتغلت عليه v386–v389. v390 = المصدر المقسوم + كل إصلاحات v386 وv387 وv388 وv389 (حراسة ١٥ دالة، فلتر id السيرفر، حسابات الفلوس بـmoney/NaN، تسجيل الأخطاء المبلوعة)، ومن هنا فصاعدًا الشغل بيتم في src/ وبيتبني بـbuild.py. ⚠️ لازم يفضل: متتعدّلش index.html يدويًا — التعديل في src/ بس ثم build.py + run_tests.sh.]
 v389: [🧮 الحسابات المالية (دفعة ٢ — الأخيرة) + 🔇 أخطاء الحفظ المبلوعة: (١) باقي مواضع qty*price الخام اتأمّنت من NaN والنص: متوسط التكلفة المرجّح (٣ مواضع، من غير تقريب وسيط عن قصد)، صافي الربح (lineProfit)، تقرير الأصناف، ترتيب قيمة المخزون، تحليل دوران المخزون، إجمالي أصناف الفاتورة، حساب تكلفة/بيع السكراب (صنف واحد بـqty فاضي كان بيصفّر الإجمالي كله)، وتقرير قطع الغيار. • (٢) مجاميع الكمية بقت (+q||0) — كانت لو الكمية نص «2» بتتجمع كنص «02» بدل ٢ (٤ مواضع). • (٣) ٤٠ catch فاضي حوالين الحفظ/المزامنة/التخزين (persist وupsert وinsert وdelete ومزامنة السيرفر وlocalStorage.setItem) كانوا بيبلعوا الخطأ من غير أثر؛ بقوا بيسجّلوه صامت في window.__swallowed (آخر ٥٠) وconsole.debug — من غير banner ولا تغيير في السلوك. باقي الـcatch الفاضية (٢٧٣) فيها UI/تنسيق وسبناها. • audit.py: فحص ٤ بقى بيتجاهل سطور الـChangelog/التعليقات (كانت بتتعدّ غلط) + فحص ٧ للـ__sw. ⚠️ لازم يفضل: أي catch جديد حوالين حفظ/مزامنة يستخدم window.__sw&&window.__sw(...) مش catch فاضي.]
@@ -6163,7 +6164,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=391;
+var APP_VERSION=392;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -25498,6 +25499,7 @@ function renderSettings(){
       return '<button onclick="setBackupInterval('+opt[1]+');renderSettings()" style="padding:8px 12px;border:2px solid '+(active?'#2563eb':'#e2e8f0')+';border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:'+(active?'#dbeafe':'#fff')+';color:'+(active?'#1e40af':'#64748b')+'">'+opt[0]+'</button>';
     }).join('')+'</div></div>'+
     '<button class="settings-btn success" onclick="exportBackup()">📤 تصدير نسخة الآن</button>'+
+    (window.__isOwner?'<button class="settings-btn" onclick="exportServerBackup()" style="margin-top:8px">☁️ نسخة من السيرفر (للمالك)</button>':'')+
     '<button class="settings-btn" onclick="document.getElementById(\'import-file\').click()" style="margin-top:8px">📥 استيراد نسخة</button>'+
     '<input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(this)">'+
     '</div>'+
@@ -27132,6 +27134,59 @@ function exportBackup(){
     showToast('✅ تم التصدير — تحقق من Downloads','#16a34a');
     renderSettings();
   }catch(e){showToast('❌ فشل التصدير','#dc2626');}
+}
+
+// ☁️ v392 — نسخة احتياطية من **السيرفر نفسه** (للمالك بس): بتقرا كل جداول Supabase مباشرة، مش النسخة المحلية.
+// الفرق عن exportBackup: دي بتشمل الموظفين والصلاحيات وسجل النشاط والمطبعة، ومش بتتأثر بتغييرات لسه ما اتبعتتش من الجهاز ده.
+// ⚠️ ده للحفظ والطوارئ — مفيش زر «استرجاع» ليها (الاسترجاع بيتم بسكريبت مخصوص).
+var __SRV_BK_TABLES=[
+  {t:'products',o:['id']},{t:'movements',o:['id']},{t:'sales',o:['id']},{t:'expenses',o:['id']},
+  {t:'part_withdrawals',o:['id']},{t:'debts',o:['id']},{t:'purchases',o:['id']},{t:'tasks',o:['id']},
+  {t:'business_state',o:['id']},{t:'profiles',o:['id']},{t:'roles',o:['id']},
+  {t:'role_permissions',o:['role_id','table_name']},{t:'user_permissions',o:['user_id','table_name']},
+  {t:'activity_log',o:['id']},{t:'audit_log',o:['id']},
+  {t:'print_jobs',o:['id']},{t:'print_job_payments',o:['id']},{t:'print_sync',o:['store','id']},
+  {t:'branches',o:['id']},{t:'settings',o:['key']},{t:'transactions',o:['id']}
+];
+var __srvBkBusy=false;
+async function exportServerBackup(){
+  if(__srvBkBusy) return;
+  try{
+    if(!window.__isOwner){ showToast('⛔ النسخة من السيرفر للمالك بس','#dc2626'); return; }
+    if(typeof navigator!=='undefined' && navigator.onLine===false){ showToast('📡 مفيش إنترنت — النسخة دي بتقرا من السيرفر','#dc2626'); return; }
+    if(typeof sb==='undefined' || !sb){ showToast('⚠️ مفيش اتصال بالسيرفر','#dc2626'); return; }
+    __srvBkBusy=true;
+    var PAGE=1000, out={}, counts={}, errors=[];
+    for(var i=0;i<__SRV_BK_TABLES.length;i++){
+      var spec=__SRV_BK_TABLES[i], rows=[], from=0, failed=false;
+      showToast('☁️ ('+(i+1)+'/'+__SRV_BK_TABLES.length+') '+spec.t+'...','#0d9488');
+      while(true){
+        var q=sb.from(spec.t).select('*');
+        for(var oi=0;oi<spec.o.length;oi++) q=q.order(spec.o[oi],{ascending:true});
+        var res=await q.range(from,from+PAGE-1);
+        if(res && res.error){ errors.push({table:spec.t,message:String(res.error.message||res.error).slice(0,200)}); failed=true; break; }
+        var d=(res&&res.data)||[];
+        for(var k=0;k<d.length;k++) rows.push(d[k]);
+        if(d.length<PAGE) break;
+        from+=PAGE;
+        if(from>500000){ errors.push({table:spec.t,message:'تجاوز الحد الأقصى للصفوف (500000)'}); failed=true; break; }
+      }
+      if(!failed){ out[spec.t]=rows; counts[spec.t]=rows.length; }
+    }
+    var complete=(errors.length===0);
+    var payload={__meta:{kind:'server-backup',format:1,app_version:APP_VERSION,exportedAt:new Date().toISOString(),complete:complete,counts:counts,errors:errors},tables:out};
+    var blob=new Blob([JSON.stringify(payload)],{type:'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url;
+    var d0=new Date();
+    a.download='mc-server-backup-'+today()+'-'+String(d0.getHours()).padStart(2,'0')+String(d0.getMinutes()).padStart(2,'0')+String(d0.getSeconds()).padStart(2,'0')+'.json';
+    a.click(); setTimeout(function(){ URL.revokeObjectURL(url); },4000);
+    var total=0; Object.keys(counts).forEach(function(k2){ total+=counts[k2]; });
+    if(complete){ try{ LS.set('mc8_last_server_backup',new Date().toISOString()); }catch(_e){} showToast('✅ اتحفظت نسخة السيرفر ('+total+' سجل) في Downloads','#16a34a'); }
+    else showToast('⚠️ النسخة ناقصة — جداول فشلت: '+errors.map(function(e2){return e2.table;}).join('، '),'#d97706');
+  }catch(e){
+    showToast('❌ فشل نسخ السيرفر: '+String((e&&e.message)||e).slice(0,80),'#dc2626');
+  }finally{ __srvBkBusy=false; }
 }
 
 // ⚠️ v308 — استيراد النسخ الاحتياطية بقى آمن: فحص كامل للملف قبل أي استبدال، رفض الملف بالكامل لو فيه خلل، نسخة أمان من البيانات الحالية قبل الاستبدال،
