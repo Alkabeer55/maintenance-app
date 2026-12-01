@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v388</title>
+<title>مركز الصيانة v391</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,6 +13,10 @@
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSI5MCIgZmlsbD0iIzBmMTcyYSIvPgo8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyMzAiIHI9IjE1MCIgZmlsbD0iIzg2MTk4ZiIvPgo8dGV4dCB4PSIyNTYiIHk9IjI3MCIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE1MCIgZm9udC13ZWlnaHQ9IjkwMCIgZmlsbD0iI2ZmZmZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+2K08L3RleHQ+CjxyZWN0IHg9IjEwNiIgeT0iNDAwIiB3aWR0aD0iMzAwIiBoZWlnaHQ9IjYwIiByeD0iMTQiIGZpbGw9IiM4NjE5OGYiLz4KPC9zdmc+Cg==">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <!-- Built: 2026-08-12T00:00:00.000Z | Modules: 23 -->
+<script>
+// v389 — تسجيل صامت للأخطاء اللي كانت بتتبلع (حفظ/مزامنة/تخزين). مفيش UI ومفيش banner: بس window.__swallowed (آخر ٥٠) + console.debug للفحص. بيتحمي من أي خطأ جواه.
+(function(){ var buf=window.__swallowed=window.__swallowed||[]; window.__sw=function(id,e){ try{ buf.push({id:id,t:Date.now(),m:String(e&&e.message||e).slice(0,160)}); if(buf.length>50) buf.shift(); if(window.console&&console.debug) console.debug('[swallowed #'+id+']',e); }catch(_x){} }; })();
+</script>
 <script src="config.js"></script>
 <!-- v386: اتشال <script src="clients_base.js"> (كان 404 في كل فتحة). الكود بيرجع لقايمة عملاء فاضية لوحده لو window.CLIENTS_BASE_DATA_EXT مش موجود -->
 <script>
@@ -62,7 +66,7 @@ async function __netProbe(force){
   var c={"name":"مركز الصيانة","short":"الصيانة","business":"","desc":"تطبيق إدارة مركز صيانة","theme":"#0f172a","sbUrl":"","sbKey":"","salaryFallbackName":""};
   try{ var o=window.APP_CONFIG_OVERRIDE; if(o&&typeof o==='object'){ for(var k in o){ if(Object.prototype.hasOwnProperty.call(o,k)&&o[k]!==undefined&&o[k]!==null) c[k]=o[k]; } } }catch(e){}
   // ⚠️ v381 — آخر إعدادات سليمة بتتحفظ في الجهاز: لو config.js ما اتحملش (أوفلاين من غير كاش) التطبيق يفضل شغّال بنفس الهوية والاتصال
-  try{ if(window.APP_CONFIG_OVERRIDE&&window.APP_CONFIG_OVERRIDE.sbUrl&&window.APP_CONFIG_OVERRIDE.sbKey){ localStorage.setItem('mc_cfg_cache',JSON.stringify(c)); } else { var cc=JSON.parse(localStorage.getItem('mc_cfg_cache')||'null'); if(cc&&cc.sbUrl&&cc.sbKey){ for(var kk in cc){ if(Object.prototype.hasOwnProperty.call(cc,kk)) c[kk]=cc[kk]; } } } }catch(e){}
+  try{ if(window.APP_CONFIG_OVERRIDE&&window.APP_CONFIG_OVERRIDE.sbUrl&&window.APP_CONFIG_OVERRIDE.sbKey){ localStorage.setItem('mc_cfg_cache',JSON.stringify(c)); } else { var cc=JSON.parse(localStorage.getItem('mc_cfg_cache')||'null'); if(cc&&cc.sbUrl&&cc.sbKey){ for(var kk in cc){ if(Object.prototype.hasOwnProperty.call(cc,kk)) c[kk]=cc[kk]; } } } }catch(e){ window.__sw&&window.__sw(0,e); }
   try{ if(!c.sbUrl||!c.sbKey){ var st=JSON.parse(localStorage.getItem('mc_sb_config')||'null'); if(st&&st.sbUrl&&st.sbKey){ c.sbUrl=st.sbUrl; c.sbKey=st.sbKey; } } }catch(e){}
   return c;
 })();/*APP_CONFIG_END*/
@@ -80,7 +84,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v388 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v391 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -220,8 +224,12 @@ document.addEventListener('DOMContentLoaded',function(){
         الهامش = بعد الخصم (_anSaleF) وبالفصل قطع/خدمات، وأي بند من غير سعر تكلفة بيتحذّر منه. نصيب الشريك في دورة التوزيع = _pcPartnerShare بس (رد رأس المال + الدخول في نص الفترة)، ممنوع Math.round(profit*pct/100) مباشرة.
 ============================================================ */
 /* ===== سجل التعديلات (Changelog) =====
+v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v391: [🔐 رسالة خطأ 42501 (RLS) كانت بتقول «مش مشكلة جلسة دخول / الجلسة سليمة» وبعدين بتوجّه المستخدم لتشغيل SQL — وده اتسبب في حيرة فعلية بعد تفعيل RLS على business_state (الحل كان تسجيل خروج ودخول). الرسالة بقت بتقترح خروج/دخول الأول وبعدين rls_fix_v385.sql. من غير أي تغيير في منطق المزامنة. ⚠️ لازم يفضل: متتقالش «مش مشكلة جلسة» في رسالة RLS إلا بعد فحص جلسة فعلي من السيرفر (getUser).]
+v390: [🔀 دمج: مصدر المشروع المقسوم (mc_project_v385) كان فيه ميزة «شكل قوائم المبيعات والمشتريات» (v385 تكملة ٣: كروت/مدمج + فلتر مشتريات) مش موجودة في index.html اللي اشتغلت عليه v386–v389. v390 = المصدر المقسوم + كل إصلاحات v386 وv387 وv388 وv389 (حراسة ١٥ دالة، فلتر id السيرفر، حسابات الفلوس بـmoney/NaN، تسجيل الأخطاء المبلوعة)، ومن هنا فصاعدًا الشغل بيتم في src/ وبيتبني بـbuild.py. ⚠️ لازم يفضل: متتعدّلش index.html يدويًا — التعديل في src/ بس ثم build.py + run_tests.sh.]
+v389: [🧮 الحسابات المالية (دفعة ٢ — الأخيرة) + 🔇 أخطاء الحفظ المبلوعة: (١) باقي مواضع qty*price الخام اتأمّنت من NaN والنص: متوسط التكلفة المرجّح (٣ مواضع، من غير تقريب وسيط عن قصد)، صافي الربح (lineProfit)، تقرير الأصناف، ترتيب قيمة المخزون، تحليل دوران المخزون، إجمالي أصناف الفاتورة، حساب تكلفة/بيع السكراب (صنف واحد بـqty فاضي كان بيصفّر الإجمالي كله)، وتقرير قطع الغيار. • (٢) مجاميع الكمية بقت (+q||0) — كانت لو الكمية نص «2» بتتجمع كنص «02» بدل ٢ (٤ مواضع). • (٣) ٤٠ catch فاضي حوالين الحفظ/المزامنة/التخزين (persist وupsert وinsert وdelete ومزامنة السيرفر وlocalStorage.setItem) كانوا بيبلعوا الخطأ من غير أثر؛ بقوا بيسجّلوه صامت في window.__swallowed (آخر ٥٠) وconsole.debug — من غير banner ولا تغيير في السلوك. باقي الـcatch الفاضية (٢٧٣) فيها UI/تنسيق وسبناها. • audit.py: فحص ٤ بقى بيتجاهل سطور الـChangelog/التعليقات (كانت بتتعدّ غلط) + فحص ٧ للـ__sw. ⚠️ لازم يفضل: أي catch جديد حوالين حفظ/مزامنة يستخدم window.__sw&&window.__sw(...) مش catch فاضي.]
 v388: [🧮 تثبيت الحسابات المالية (دفعة ١): ١٢ موضع كان بيحسب qty*price خام: (١) 🖨️ printInvoice كان بيطبع سعر الصنف وإجمالي السطر خام من غير تقريب (ممكن يطلع ٠٫٣٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤ على الفاتورة المطبوعة) — بقى money()/lineTotal() • (٢) إجماليات تفاصيل بيع/شراء المنتج (openProductSoldDetail) وتقرير الدخل (renderIncomeReport) وكشف العميل (renderLedger) وتكلفة السكراب المسترجعة (_scrapRemainingCost) وقيمة الاستثمار (_invBatchStats) وقيمة المخزون في الميزانية وسطر الأصناف في الفاتورة — بقت بتتقرّب بـmoney() وبتحمي من NaN لو الكمية/السعر فاضيين أو نص. • ⏭️ اتسابوا عن قصد: متوسط التكلفة المرجّح (٣ مواضع) لأنه لازم يتحسب من غير تقريب وسيط وبيتقرّب في الآخر، وصافي الربح (lineProfit) لأن تقريب كل سطر لوحده ممكن يفرّق سنت عن إجمالي الفاتورة (saleItemsSubtotal بيقرّب المجموع مش كل سطر). ⚠️ لازم يفضل: أي إجمالي فلوس جديد = money() على المجموع، مش qty*price خام.]
 v387: [🛡️ أمان الـid (من فحص XSS): الـid الجاي من السيرفر بيتحط في onclick='...' من غير تهريب في أماكن كتير، فموظف خبيث بيكتب id فيه ' أو " أو & كان ممكن يكسر الـHTML. دلوقتي __mergeServerRows بيتجاهل أي صف id بتاعه فيه ' " ` < > \\ & أو رمز تحكم (بيتسجّل في window.__badIdRows وconsole.warn)، ويتطبّق على keyField==='id' بس — مفاتيح الاسم العربي (byNameArrays) مش متأثرة. • تأكدت إن esc() بيهرّب & < > " ' وإن showToast بيستخدم textContent وإن البحث الشامل بيهرّب الأسماء ويستخدم encodeURIComponent. • audit.py: فحص جديد (٦) بيتأكد إن __isSafeId شغّال جوه __mergeServerRows. ⚠️ لازم يفضل: أي مسار جديد بيدخّل صفوف من السيرفر لازم يعدّي على __mergeServerRows.]
 v386: [🛡️ تثبيت وتنضيف (من غير شاشات جديدة): (١) اتشال سطر <script src="clients_base.js"> اللي كان بيدّي 404 في كل فتحة (الملف اختياري والكود بيكمّل بقايمة عملاء فاضية) • (٢) ١٥ دالة فلوس/مخزون كانت من غير حارس الضغط المتكرر اتضافت لـ__ONCE_GUARDED: undoLastMerge, kitOpExec, reopenScrapMachine, _invLedDel, _invLedEditSave, scrapWriteOffPast, scrapAuditFix, delScrapPart, saveScrapPartDetail, markScrapDepleted, saveOwnerWithdraw, delOwnerWithdraw, deleteProfitCycle, saveReturn, __pjSave (ضغطتين سريعتين على «سحب مالك»/«مرتجع»/«حذف دورة أرباح» كانوا ممكن يسجّلوا مرتين). __netProbe متقصودة خارجه (فحص شبكة مش فلوس). • (٣) audit.py: فحص رقم النسخة كان بيدّي تحذير كاذب (الريجكس مش بيقرا BUILD_STAMP لما بعده شرطة)، اتصلح. ⚠️ لازم يفضلوا: أي دالة جديدة بتسجّل فلوس تتضاف في __ONCE_GUARDED، ومتتحطش clients_base.js تاني من غير ملف فعلي.]
@@ -2076,6 +2084,11 @@ input[type=number]{direction:ltr;text-align:center}
 .stats-row{display:flex;gap:8px;margin-bottom:8px}
 .stat-card{flex:1;border-radius:14px;padding:13px 12px;color:#fff;cursor:pointer;min-width:0}
 .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:10px}
+/* ⚠️ v385 — شكل القوائم «مدمج» (إعدادات ← عام): كروت أصغر والتفاصيل مخفية وبتفتح بلمسة على الكارت */
+body.ls-compact #sales-list .card,body.ls-compact #purchases-list .card{padding:7px 10px;margin-bottom:5px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+body.ls-compact #sales-list .lc-x,body.ls-compact #purchases-list .lc-x{display:none!important}
+body.ls-compact #sales-list .card.lc-open .lc-x{display:block!important}
+body.ls-compact #sales-list .card.lc-open .lc-x.lc-f{display:flex!important}
 .card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:2px solid #e2e8f0;padding-bottom:8px}
 .card-title{font-weight:900;font-size:15px;color:#0f172a}
 .screen-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -2586,10 +2599,10 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
     return h*3600000;
   }
   var __CLOCK_KEY='mc8_clock_hw';  // أعلى توقيت شافه الجهاز — لو الساعة اترجعت لورا بنرفض الثقة الأوفلاين (منع إطالة المدة بتغيير الساعة)
-  function __clockTouch(){ try{ var hw=+localStorage.getItem(__CLOCK_KEY)||0,now=Date.now(); if(now>hw) localStorage.setItem(__CLOCK_KEY,String(now)); }catch(e){} }
+  function __clockTouch(){ try{ var hw=+localStorage.getItem(__CLOCK_KEY)||0,now=Date.now(); if(now>hw) localStorage.setItem(__CLOCK_KEY,String(now)); }catch(e){ window.__sw&&window.__sw(1,e); } }
   function __clockRolledBack(){ try{ var hw=+localStorage.getItem(__CLOCK_KEY)||0; return Date.now() < hw-10*60000; }catch(e){ return false; } }
   function __trustKey(uid){ return 'mc8_trusted_perms_'+uid; }
-  function __trustSave(uid,role,perms,uperms){ try{ localStorage.setItem(__trustKey(uid), JSON.stringify({v:1,uid:uid,role:role,at:Date.now(),perms:perms,uperms:uperms})); }catch(e){} }
+  function __trustSave(uid,role,perms,uperms){ try{ localStorage.setItem(__trustKey(uid), JSON.stringify({v:1,uid:uid,role:role,at:Date.now(),perms:perms,uperms:uperms})); }catch(e){ window.__sw&&window.__sw(2,e); } }
   function __trustRead(uid,role){
     try{
       var sn=JSON.parse(localStorage.getItem(__trustKey(uid))||'null');
@@ -4378,7 +4391,7 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
       __applyPermVisibility();
       __updateHomeHeader();
       __logAttendanceAutoToday();
-      try{localStorage.setItem('mc8_open_log_'+userId,String(Date.now()));}catch(_eL){}
+      try{localStorage.setItem('mc8_open_log_'+userId,String(Date.now()));}catch(_eL){ window.__sw&&window.__sw(3,_eL); }
       __logActivity('login', 'auth', userId, {email: email}); // v129 — تسجيل دخول حقيقي بباسورد بس (مش استرجاع جلسة محفوظة)
       if(window.__isOwner) __purgeOldActivityLog(false); // تنظيف تلقائي هادئ حسب مدة الاحتفاظ اللي المالك حددها (لو حددها)
       await __pullAllFromServer();
@@ -4635,7 +4648,7 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
       __schedSnap('قبل تنضيف الأعطال المحذوفة');
       DB.scheduled_list=keep;
       ['scheduled_map','scheduled_carried'].forEach(function(k){var o=DB[k]||{};Object.keys(o).forEach(function(id){if(!ids[id])delete o[id];});});
-    }catch(e){}
+    }catch(e){ window.__sw&&window.__sw(4,e); }
   }
 
   // ⚠️ v310 — Supabase/PostgREST بيرجّع ١٠٠٠ صف بحد أقصى في الطلب الواحد من غير تقسيم → أي جدول فيه أكتر من ١٠٠٠ سجل كان بيتسحب ناقص بصمت (والسجلات الزيادة "مش موجودة" عند الجهاز التاني). دلوقتي السحب بصفحات.
@@ -4655,7 +4668,7 @@ async function __selectAll(table){
 // السبب: __mergeServerRows اتحاد → سجل اتحذف من جهاز كان بيفضل عايش على الجهاز التاني (وممكن يتعاد رفعه ويرجع). السجل بيتمسح من الجهاز التاني بس لو: عليه شاهد حذف + مش موجود في السيرفر (وبنأكد بطلب مباشر) + مفيش تعديل معلّق عندك.
 var __TOMB_ID='deleted_rows', __TOMB_MAX_AGE=365*86400000, __tombBusy=false;
 function __tombPending(){ try{ return JSON.parse(localStorage.getItem('mc8_tomb_pending')||'[]'); }catch(e){ return []; } }
-function __tombPendingSave(a){ try{ localStorage.setItem('mc8_tomb_pending',JSON.stringify(a)); }catch(e){} }
+function __tombPendingSave(a){ try{ localStorage.setItem('mc8_tomb_pending',JSON.stringify(a)); }catch(e){ window.__sw&&window.__sw(5,e); } }
 function __tombAdd(table,id){
   if(!__SYNCED_TABLES[table]||!id) return;
   var a=__tombPending();
@@ -5297,7 +5310,7 @@ function __m3Obj(b,l,s,rep){
 function __blobGet(id){ try{ return JSON.parse(localStorage.getItem('mc8_blob_base_'+id)||'null'); }catch(e){ return null; } }
 function __blobSetBase(id,data){ try{ localStorage.setItem('mc8_blob_base_'+id,JSON.stringify(data)); }catch(e){ try{ localStorage.removeItem('mc8_blob_base_'+id); }catch(_e){} } }
 function __blobVer(id){ try{ return localStorage.getItem('mc8_blob_ver_'+id)||''; }catch(e){ return ''; } }
-function __blobSetVer(id,ts){ try{ localStorage.setItem('mc8_blob_ver_'+id,ts||''); }catch(e){} }
+function __blobSetVer(id,ts){ try{ localStorage.setItem('mc8_blob_ver_'+id,ts||''); }catch(e){ window.__sw&&window.__sw(6,e); } }
 var __BLOB3={
   accounts:{ get:function(){return DB.accounts;}, set:function(v){DB.accounts=v;}, merge:function(b,l,s,rep){ return __m3Obj(b,l,s,rep); }, post:function(){ try{ if(typeof recalcRetainedEarnings==='function') recalcRetainedEarnings(); }catch(e){} } },
   clients:{ get:function(){return DB.clients||[];}, set:function(v){DB.clients=v;}, merge:function(b,l,s,rep){ return __m3Arr(b,l,s,rep,'clients'); }, post:function(){} }
@@ -5340,7 +5353,7 @@ async function __pushBlobSafe(id){
       var rep=[];
       var merged=cfg.merge(base,local,srvData,rep);
       cfg.set(merged); cfg.post(); local=cfg.get();
-      try{ await persist(); }catch(e){}
+      try{ await persist(); }catch(e){ window.__sw&&window.__sw(7,e); }
       __holdBlobConflicts(id,rep);
     }
     var up=await sb.from('business_state').update({id:id,data:local,updated_by:uid,updated_at:ts}).eq('id',id).eq('updated_at',srvTs).select('id');
@@ -5535,7 +5548,7 @@ async function __pushBlobSafe(id){
       if(now-last<3*3600*1000)return;
       localStorage.setItem(key,String(now));
       __logActivity('login','auth',p.id,{event:'فتح التطبيق (جلسة محفوظة)'});
-    }catch(e){}
+    }catch(e){ window.__sw&&window.__sw(8,e); }
   }
   async function __logAttendanceAutoToday(){
     try{
@@ -5674,7 +5687,7 @@ async function __pushBlobSafe(id){
   // ⚠️ v310 — استمرار صلاحيات المالك: بنتحقق من حساب المالك على السيرفر (نفس الدور؟ الحساب مفعّل؟). لو دوره اتغيّر أو الحساب اتوقف → سحب المالكية فورًا وإعادة فتح التطبيق/خروج.
   //   حد حقيقي: لو المالك أوفلاين التطبيق مش هيعرف. التخفيف: بعد مدة الثقة (٧٢ ساعة) من آخر تحقق ناجح، الإجراءات الإدارية الخطرة (صلاحيات/مسح/استيراد) بتتمنع لحد ما يتحقق أونلاين.
   function __ownerVerKey(uid){ return 'mc8_owner_verified_'+uid; }
-  function __ownerMarkVerified(uid){ try{ localStorage.setItem(__ownerVerKey(uid),String(Date.now())); __clockTouch(); }catch(e){} }
+  function __ownerMarkVerified(uid){ try{ localStorage.setItem(__ownerVerKey(uid),String(Date.now())); __clockTouch(); }catch(e){ window.__sw&&window.__sw(9,e); } }
   function __ownerStale(){
     try{
       var uid=window.__currentProfile&&window.__currentProfile.id; if(!uid) return false;
@@ -6150,7 +6163,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=388;
+var APP_VERSION=391;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -6194,7 +6207,7 @@ function loadDB(){
       }catch(parseErr){
         // البيانات المحفوظة اتعطبت (تلف في التخزين). قبل أي حاجة، خد نسخة احتياطية من الخام
         // عشان لو حفظنا فوق كده، متضيعش الفرصة الوحيدة لاسترجاعها لاحقاً.
-        try{ localStorage.setItem(DB_KEY+'_corrupted_backup_'+Date.now(), saved); }catch(e2){}
+        try{ localStorage.setItem(DB_KEY+'_corrupted_backup_'+Date.now(), saved); }catch(e2){ window.__sw&&window.__sw(10,e2); }
         console.error('loadDB: بيانات تالفة، اتحفظت نسخة احتياطية.', parseErr);
         setSyncStatus('⚠️ بيانات تالفة — راجع الدعم الفني','#dc2626');
         showToast('⚠️ البيانات المحفوظة تالفة! اتاخدت نسخة احتياطية طارئة، متعملش أي حفظ لحد ما تراجع الموضوع','#dc2626');
@@ -6313,7 +6326,7 @@ function loadDB(){
     if(DB.accounts.cash_formula_settings && !DB.accounts.cash_formula_settings.__v99CashFix){
       DB.accounts.cash_formula_settings.custDebtTotalEver=false;
       DB.accounts.cash_formula_settings.__v99CashFix=true;
-      setTimeout(function(){ try{ persist(); }catch(e){} }, 0); // نحفظها فورًا، مش مستنيين حفظ تاني
+      setTimeout(function(){ try{ persist(); }catch(e){ window.__sw&&window.__sw(11,e); } }, 0); // نحفظها فورًا، مش مستنيين حفظ تاني
     }
     setSyncStatus('💾 محلي','#16a34a');
     // ⚠️ v109 — ترقية تلقائية مرة واحدة: نضيف كود ثابت لأي عميل/مورد قديم مالوش كود
@@ -6338,7 +6351,7 @@ var _MAX_UNDO=10;
 // ⚠️ v310 — مفتاح Gemini كان محفوظ في DB.settings.gemini_api_key فبيتزامن مع business_state ويوصل لكل الأجهزة/الموظفين (وبيدخل في النسخ الاحتياطية).
 // دلوقتي بيتخزن على الجهاز بس (mc8_ai_key) وبيتشال من الإعدادات المتزامنة (المحلية والسيرفر). المفتاح القديم اللي اتكشف لازم يتلغى ويتعمل بدله (شوف التقرير).
 function __aiKeyGet(){ try{ return localStorage.getItem('mc8_ai_key')||''; }catch(e){ return ''; } }
-function __aiKeySet(k){ try{ if(k) localStorage.setItem('mc8_ai_key',String(k)); else localStorage.removeItem('mc8_ai_key'); }catch(e){} }
+function __aiKeySet(k){ try{ if(k) localStorage.setItem('mc8_ai_key',String(k)); else localStorage.removeItem('mc8_ai_key'); }catch(e){ window.__sw&&window.__sw(12,e); } }
 function __aiKeyMigrate(){
   var st=(typeof DB!=='undefined'&&DB&&DB.settings)?DB.settings:null;
   if(!st||st.gemini_api_key===undefined) return false;
@@ -6553,7 +6566,7 @@ function setSyncStatus(msg,color){
 // ⚠️ v385 — تنبيه «📴 مفيش نت» (soft) مالوش معنى بعد إعادة فتح التطبيق (كان بيظهر من الجلسة اللي فاتت لحد ما الطابور يفضى) — بنشيله وقت التحميل. الأخطاء الحقيقية بتفضل.
 var __errLog = (function(){ try{ var a=JSON.parse(localStorage.getItem('mc8_error_log')||'[]'); return (Array.isArray(a)?a:[]).filter(function(e){ return e && !e.soft; }); }catch(e){ return []; } })();
 function __clearRowErr(table,id){ try{ var k=table+':'+id,ch=false; for(var i=__errLog.length-1;i>=0;i--){ if(__errLog[i]&&__errLog[i].rowKey===k){ __errLog.splice(i,1); ch=true; } } if(ch){ __saveErrLog(); __renderErrorBanner(); } }catch(e){} }
-function __saveErrLog(){ try{ localStorage.setItem('mc8_error_log', JSON.stringify(__errLog)); }catch(e){} }
+function __saveErrLog(){ try{ localStorage.setItem('mc8_error_log', JSON.stringify(__errLog)); }catch(e){ window.__sw&&window.__sw(13,e); } }
 // ⚠️ v260 — تنبيه "مفيش نت" بيفضل في سجل الأخطاء حتى بعد ما النت يرجع وكل التغييرات تتزامن: بنمسحه لما الطابور يفضى والنت شغال.
 function __clearOfflineNotice(){
   try{
@@ -6708,7 +6721,7 @@ if(__errLog.length){ if(document.readyState==='loading'){ document.addEventListe
 // لو النت متصل، (3) لحظة فتح التطبيق. الطابور متخزن في localStorage فبيفضل موجود حتى
 // لو قفلت المتصفح والنت لسه مقطوع.
 var __syncQueue = (function(){ try{ return JSON.parse(localStorage.getItem('mc8_sync_queue')||'[]'); }catch(e){ return []; } })();
-function __saveSyncQueue(){ try{ localStorage.setItem('mc8_sync_queue', JSON.stringify(__syncQueue)); }catch(e){} __renderQueueBadge(); }
+function __saveSyncQueue(){ try{ localStorage.setItem('mc8_sync_queue', JSON.stringify(__syncQueue)); }catch(e){ window.__sw&&window.__sw(14,e); } __renderQueueBadge(); }
 function __queueKey(table,id){ return table+'::'+id; }
 // ⚠️ v195 — يقول لو السجل ده لسه له عملية معلّقة (upsert/delete) في طابور المزامنة
 // المحلي، عشان __mergeServerRows تعرف تحمي التعديل/الحذف المحلي من نسخة سيرفر قديمة.
@@ -6802,7 +6815,7 @@ async function __verifyBeforeSync(){
     try{
       var pv=await sb.from('profiles').select('is_active').eq('id',prof.id).maybeSingle();
       if(pv && !pv.error && pv.data && pv.data.is_active===false){ try{showToast('🚫 الحساب موقوف — المزامنة متوقفة (العمليات محفوظة على الجهاز)','#dc2626');}catch(e){} return false; }
-    }catch(e){}
+    }catch(e){ window.__sw&&window.__sw(15,e); }
     return true;
   }
   if(window.__permState==='ready' && Date.now()-(window.__permVerifiedAt||0)<60000) return true;
@@ -6868,7 +6881,7 @@ async function __drainSyncQueue(manual){
     if(Date.now()-(window.__pullStartedAt||0)<60000 && (window.__pullStartedAt||0)>0){ return; } // سحب شغال دلوقتي: نستنى
     if(!window.__initialPullRunning){
       window.__initialPullRunning = true;
-      try{ await __pullAllFromServer(); }catch(_ep){}
+      try{ await __pullAllFromServer(); }catch(_ep){ window.__sw&&window.__sw(16,_ep); }
       finally{ window.__initialPullRunning=false; window.__initialPullDone=true; }
     }
     if(window.__dbLoadFailed) return;
@@ -7225,7 +7238,7 @@ async function __directConflictNote(table,id,changed){
     if(!Object.keys(cols).length) return;
     try{ __logActivity('update',table,id,{event:'⚠️ تعارض: اتكتب فوق تعديل مستخدم/جهاز تاني',columns:cols}); }catch(e){}
     if(Date.now()-__conflictToastAt>20000){ __conflictToastAt=Date.now(); showToast('⚠️ السجل ده كان اتعدّل من مستخدم/جهاز تاني قبل حفظك — القيم القديمة اتسجّلت في سجل النشاط للمراجعة','#d97706'); }
-  }catch(e){}
+  }catch(e){ window.__sw&&window.__sw(17,e); }
 }
 async function dbUpsert(table, row){
   if(__SYNCED_TABLES[table]){
@@ -7432,10 +7445,10 @@ async function __pushRowToServer(table, row, opts){
         console.warn('فشل مزامنة (صلاحية RLS) في '+table+':', res.error.message);
         setSyncStatus('⚠️ لم تتم المزامنة — صلاحية ناقصة','#dc2626');
         __reportError(
-          '🚫 صلاحية ناقصة في قاعدة البيانات (مش مشكلة جلسة دخول)',
-          'الجلسة سليمة، لكن سياسة الأمان (RLS) على جدول "'+table+'" رفضت حفظ السجل رغم إن التطبيق جرّب تعديل مباشر (UPDATE) وإضافة (INSERT) الاتنين. '+
+          '🚫 صلاحية ناقصة في قاعدة البيانات (غالبًا جلسة دخول قديمة — جرّب تسجيل خروج ودخول الأول)',
+          'الجلسة شكلها سليم عندك (بس ممكن تكون منتهية على السيرفر)، لكن سياسة الأمان (RLS) على جدول "'+table+'" رفضت حفظ السجل رغم إن التطبيق جرّب تعديل مباشر (UPDATE) وإضافة (INSERT) الاتنين. '+
           'يعني السياسات الحالية مش بتسمح لحسابك (حتى لو مالك) بالتعديل على السجل ده — غالبًا لأن السجل created_by بتاعه فاضي أو لمستخدم تاني، والسياسة بتشترط created_by = auth.uid() بس. '+
-          'الحل: شغّل ملف rls_fix_v385.sql (المرفق مع النسخة) مرة واحدة في Supabase ← SQL Editor — بيضيف سياسات بتسمح للمالك ولصاحب السجل وللموظف المعيَّن عليه، ومبيمسحش أي سياسة موجودة. '+
+          'الحل: الأول اعمل تسجيل خروج ودخول من جديد (أغلب الحالات دي جلسة قديمة)، ولو الخطأ فضل بعدها شغّل ملف rls_fix_v385.sql (المرفق مع النسخة) مرة واحدة في Supabase ← SQL Editor — بيضيف سياسات بتسمح للمالك ولصاحب السجل وللموظف المعيَّن عليه، ومبيمسحش أي سياسة موجودة. '+
           'التفاصيل الخام: '+(res.error.message||'')+' (صف id: '+(payload.id||'—')+', created_by المرسل: '+(payload.created_by||'—')+', updated_by: '+(payload.updated_by||'—')+')'
         );
         try{ if(__errLog[0]){ __errLog[0].rowKey=table+':'+(payload.id||''); __saveErrLog(); } }catch(_eK){}
@@ -8025,7 +8038,7 @@ function _saleDupRecent(sig){
   try{var a=JSON.parse(localStorage.getItem('mc8_recent_sales')||'[]'),now=Date.now();return a.some(function(x){return now-x.ts<180000&&x.sig===sig;});}catch(e){return false;}
 }
 function _saleDupRemember(sig){
-  try{var a=JSON.parse(localStorage.getItem('mc8_recent_sales')||'[]'),now=Date.now();a=a.filter(function(x){return now-x.ts<180000;});a.push({sig:sig,ts:now});localStorage.setItem('mc8_recent_sales',JSON.stringify(a.slice(-20)));}catch(e){}
+  try{var a=JSON.parse(localStorage.getItem('mc8_recent_sales')||'[]'),now=Date.now();a=a.filter(function(x){return now-x.ts<180000;});a.push({sig:sig,ts:now});localStorage.setItem('mc8_recent_sales',JSON.stringify(a.slice(-20)));}catch(e){ window.__sw&&window.__sw(18,e); }
 }
 // ⚠️ v298 — حالة الفاتورة من paid/total دايمًا ('زيارة' بتفضل زي ما هي). الحالة المخزّنة كانت بتفضل قديمة بعد سداد الدين من شاشة الديون
 function _saleStatusOf(s){
@@ -11670,17 +11683,17 @@ function renderSales(){
       (window.__isOwner&&s.created_by&&s.created_by!==window.__currentProfile.id?' <span style="background:#ede9fe;color:#6d28d9;border-radius:6px;padding:1px 6px;font-weight:700">👤 '+esc(_employeeNameById(s.created_by)||'موظف')+'</span>':'')+'</span>'+
       '</div>'+
       ((s.serial||s.model)&&!__hSer?
-        '<div style="padding:0;margin-bottom:2px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap">'+
+        '<div class="lc-x lc-f" style="padding:0;margin-bottom:2px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap">'+
         (s.serial?'<span>🔢 <b>'+esc(s.serial)+'</b></span>':'')+
         (s.model?'<span>🖨️ '+esc(s.model)+'</span>':'')+
         '</div>':'')+
-      (s.counter?'<div style="font-size:11px;margin-bottom:3px">⚫ <b style="background:#0f172a;color:#fff;padding:1px 6px;border-radius:4px;font-size:11px">'+esc(s.counter)+'</b>'+(s.color_counter?' 🌈 <b>'+esc(s.color_counter)+'</b>':'')+'</div>':'')+
+      (s.counter?'<div class="lc-x" style="font-size:11px;margin-bottom:3px">⚫ <b style="background:#0f172a;color:#fff;padding:1px 6px;border-radius:4px;font-size:11px">'+esc(s.counter)+'</b>'+(s.color_counter?' 🌈 <b>'+esc(s.color_counter)+'</b>':'')+'</div>':'')+
       ((s.items||[]).length||(s.services||[]).length?
-        '<div style="font-size:11px;color:#64748b;display:flex;flex-wrap:wrap;gap:4px;margin-top:2px">'+
+        '<div class="lc-x lc-f" style="font-size:11px;color:#64748b;display:flex;flex-wrap:wrap;gap:4px;margin-top:2px">'+
         (s.items||[]).map(function(i){return '<span style="background:'+(i.qty<0?'#ede9fe':'#f1f5f9')+';border-radius:5px;padding:1px 6px">'+esc(i.name)+' ×'+i.qty+'</span>';}).join('')+
         (s.services||[]).map(function(sv){return '<span style="background:#fff7ed;border-radius:5px;padding:1px 6px;color:#ea580c">🔧 '+esc(sv.name)+'</span>';}).join('')+
         '</div>':'')+
-      (s.note&&!__hNote?'<div style="font-size:11px;color:#94a3b8;margin-top:2px">📝 '+esc(s.note)+'</div>':'')+
+      (s.note&&!__hNote?'<div class="lc-x" style="font-size:11px;color:#94a3b8;margin-top:2px">📝 '+esc(s.note)+'</div>':'')+
       '</div>'+
       '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0">'+
       (__hTot?'':'<div style="font-weight:900;font-size:16px;color:#0f172a">'+fmt(s.total)+'</div>')+
@@ -11688,7 +11701,7 @@ function renderSales(){
       (s.discount&&!__hDisc?'<div style="font-size:10px;color:#ca8a04">خصم: '+fmt(s.discount)+'</div>':'')+
       '</div></div>'+
       // ⚠️ v366 — الأزرار في صف واحد تحت الكارت بعرض كامل (كانت عمود جنب بياخد ٤٠٪ من العرض ويضغط الاسم)
-      '<div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;padding-top:4px;border-top:1px solid #f1f5f9">'+
+      '<div class="lc-x lc-f" style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;padding-top:4px;border-top:1px solid #f1f5f9">'+
       (_isReturnSale(s)?'':'<button class="btn-ic" style="background:#dbeafe;padding:3px 14px" onclick="openSaleModal(\''+s.id+'\')">✏️</button>')+
       (_isReturnSale(s)?'':'<button class="btn-ic" style="background:#ede9fe;padding:3px 14px" onclick="openReturnModal(\''+s.id+'\')" title="مرتجع">↩️</button>')+
       '<button class="btn-ic" style="background:#f0fdf4;padding:3px 14px" onclick="printInvoice(\''+s.id+'\')">🖨️</button>'+
@@ -12673,7 +12686,7 @@ function purchAddKit(i){
     var pr=DB.products.find(function(x){return x.id===it.productId;});if(!pr)return;
     var q=+it.qty||1,qty=roundQty(n*q),price=Math.round(P*ws[k]/q*100)/100;
     var ex=_purchItems.find(function(x){return x.productId===pr.id;});
-    if(ex){var tot=ex.qty*ex.price+qty*price;ex.qty=roundQty(ex.qty+qty);ex.price=Math.round(tot/ex.qty*100)/100;}
+    if(ex){var tot=(+ex.qty||0)*(+ex.price||0)+(+qty||0)*(+price||0);ex.qty=roundQty(ex.qty+qty);ex.price=Math.round(tot/ex.qty*100)/100;}
     else _purchItems.push({productId:pr.id,name:pr.name,qty:qty,price:price});
   });
   var st=_purchSaveState(),pur=_purchId?DB.purchases.find(function(x){return x.id===_purchId;}):null;
@@ -13478,7 +13491,7 @@ function renderLedger(customerName){
       if(!custParts[key])custParts[key]={name:it.name,productId:it.productId,qty:0,total:0,cost:0};
       var prod=it.productId?DB.products.find(function(x){return x.id===it.productId;}):null;
       var unitCost=it.buyPrice!=null?it.buyPrice:((prod&&(prod.landed_cost||prod.buy_price))||0);
-      custParts[key].qty+=it.qty;
+      custParts[key].qty+=(+it.qty||0);
       custParts[key].total=money(custParts[key].total+(+it.qty||0)*(+it.price||0));
       custParts[key].cost=money(custParts[key].cost+(+it.qty||0)*(+unitCost||0));
     });
@@ -13566,7 +13579,7 @@ function openCustomerInvoiceProfitDetail(name){
     var rows=(s.items||[]).map(function(it){
       var prod=it.productId?DB.products.find(function(x){return x.id===it.productId;}):null;
       var unitCost=it.buyPrice!=null?it.buyPrice:((prod&&(prod.landed_cost||prod.buy_price))||0);
-      var lineCost=it.qty*unitCost, lineSale=it.qty*it.price, lineProfit=lineSale-lineCost;
+      var lineCost=(+it.qty||0)*(+unitCost||0), lineSale=(+it.qty||0)*(+it.price||0), lineProfit=lineSale-lineCost;
       invCost+=lineCost;invSale+=lineSale;
       return '<tr><td>'+esc(it.name)+' ×'+it.qty+'</td><td>'+fmt(lineCost)+'</td><td>'+fmt(lineSale)+'</td><td style="color:'+(lineProfit>=0?'#16a34a':'#dc2626')+'">'+fmt(lineProfit)+'</td></tr>';
     }).join('');
@@ -13995,6 +14008,17 @@ var _purchSort='newest';
 var _purchExpanded={}; // المورد المفتوح حالياً (تجميع)
 var _purchPeriod=_makePeriodState();
 function setPurchSort(s){_purchSort=s;renderPurchases();}
+// ⚠️ v385 — شكل قوائم المبيعات/المشتريات: 'cards' (الافتراضي = الشكل الحالي) أو 'compact' (مدمج). بيتحفظ على الجهاز.
+function getListStyle(){ var v=LS.get('mc8_list_style','cards'); return v==='compact'?'compact':'cards'; }
+function applyListStyle(){ try{ document.body.classList.toggle('ls-compact',getListStyle()==='compact'); }catch(e){} }
+function setListStyle(m){ LS.set('mc8_list_style',m==='compact'?'compact':'cards'); applyListStyle(); try{renderSales();}catch(e){} try{renderPurchases();}catch(e){} try{renderSettings();}catch(e){} }
+applyListStyle(); document.addEventListener('DOMContentLoaded',applyListStyle);
+document.addEventListener('click',function(e){ // لمسة على كارت فاتورة في الوضع المدمج = فتح/قفل التفاصيل
+  try{ if(getListStyle()!=='compact') return; var t=e.target; if(t.closest('button,a,input,select,textarea,[onclick],.ms-check')) return; var c=t.closest('#sales-list .card'); if(c) c.classList.toggle('lc-open'); }catch(_e){}
+});
+var _purchF='all';
+function setPurchF(f){_purchF=f;renderPurchases();}
+function _purchChipsHtml(){ return '<div style="display:flex;gap:5px;margin-bottom:8px">'+[['all','الكل'],['debt','💳 عليها دين'],['paid','✅ مدفوعة']].map(function(c){var a=_purchF===c[0];return '<button type="button" onclick="setPurchF(\''+c[0]+'\')" style="flex:1;padding:7px 2px;border-radius:9px;border:2px solid '+(a?'#7c3aed':'#e2e8f0')+';background:'+(a?'#ede9fe':'#fff')+';color:#7c3aed;font-family:inherit;font-size:12px;font-weight:800">'+c[1]+'</button>';}).join('')+'</div>'; }
 
 function renderPurchases(){
   var filterEl=document.getElementById('purchases-period-filter');
@@ -14003,6 +14027,7 @@ function renderPurchases(){
   var q=document.getElementById('purch-search')?normalizeAr(document.getElementById('purch-search').value):'';
   var list=_whoApply('purchases',_visFilter([].concat(DB.purchases))).filter(function(p){return(!pr.from||p.date>=pr.from)&&(!pr.to||p.date<=pr.to);});
   if(q)list=list.filter(function(p){return normalizeAr(p.supplier).includes(q)||(p.items||[]).some(function(i){return normalizeAr(i.name).includes(q);});});
+  if(_purchF!=='all')list=list.filter(function(p){var d=((p.total||0)+(p.extra_cost||0))-(p.paid||0);return _purchF==='debt'?d>0.001:d<=0.001;}); // ⚠️ v385
 
   // ===== تجميع بالمورد =====
   var grouped={};
@@ -14021,7 +14046,7 @@ function renderPurchases(){
   else groups.sort(function(a,b){return(b.lastDate||'')>(a.lastDate||'')?1:-1;});
 
   var el=document.getElementById('purchases-list');
-  if(!groups.length){el.innerHTML=_sortBar(_purchSort,'setPurchSort',['newest','alpha','amount'])+'<div class="empty">لا توجد مشتريات</div>';return;}
+  if(!groups.length){el.innerHTML=_purchChipsHtml()+_sortBar(_purchSort,'setPurchSort',['newest','alpha','amount'])+'<div class="empty">لا توجد مشتريات</div>';return;}
 
   // ===== إحصائيات سريعة =====
   var grandTotalAll=groups.reduce(function(s,g){return s+g.totalAmount;},0);
@@ -14036,14 +14061,14 @@ function renderPurchases(){
     '<div style="font-size:10px;color:#dc2626;font-weight:700">ديون للموردين</div>'+
     '<div style="font-size:15px;font-weight:900;color:#dc2626">'+fmt(grandDebtAll)+'</div></div>'+
     '</div>'+
-    (top3.length?'<div class="card" style="margin-bottom:12px">'+
+    (top3.length?'<div class="card lc-x" style="margin-bottom:12px">'+
       '<div style="font-weight:800;font-size:12px;color:#374151;margin-bottom:8px">🏆 أكثر 3 موردين تعاملاً</div>'+
       top3.map(function(g,i){
         return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9;font-size:12px">'+
           '<span>'+(i===0?'🥇':i===1?'🥈':'🥉')+' '+esc(g.supplier)+'</span><b style="color:#7c3aed">'+fmt(g.totalAmount)+'</b></div>';
       }).join('')+'</div>':'');
 
-  el.innerHTML=statsHtml+_sortBar(_purchSort,'setPurchSort',['newest','alpha','amount'])+
+  el.innerHTML=_purchChipsHtml()+statsHtml+_sortBar(_purchSort,'setPurchSort',['newest','alpha','amount'])+
     groups.map(function(g){return _supplierGroupCard(g);}).join('');
 }
 
@@ -14358,7 +14383,7 @@ function renderPurchBody(p){
           var existingProd=DB.products.find(function(pp){return pp.id===it.productId;});
           if(existingProd&&existingProd.qty>0&&+it.price!==+existingProd.buy_price){
             var oldQty=existingProd.qty,oldPrice=existingProd.buy_price||0;
-            var newAvg=((oldQty*oldPrice)+(it.qty*it.price))/(oldQty+it.qty);
+            var newAvg=(((+oldQty||0)*(+oldPrice||0))+((+it.qty||0)*(+it.price||0)))/((+oldQty||0)+(+it.qty||0));
             avgNote='<div style="width:100%;font-size:10px;color:#7c3aed;margin-top:3px;background:#f5f3ff;border-radius:6px;padding:4px 7px">'+
               '💡 عندك '+oldQty+' قطعة بسعر '+fmt(oldPrice)+' — التطبيق هياخد <b>متوسط مرجّح</b> مش هيستبدل السعر، فسعر التكلفة النهائي هيبقى تقريباً <b>'+fmt(money(newAvg))+'</b></div>';
           }
@@ -14852,8 +14877,8 @@ async function savePurchase(){
           var oldQty=prod.qty||0;
           var oldBuy=prod.buy_price||0;
           var oldLanded=prod.landed_cost||oldBuy;
-          var avgBuy=newQty>0?Math.round(((oldQty*oldBuy+item.qty*item.price)/newQty)*100)/100:item.price;
-          var avgLanded=newQty>0?Math.round(((oldQty*oldLanded+item.qty*landedCost)/newQty)*100)/100:landedCost;
+          var avgBuy=newQty>0?Math.round((((+oldQty||0)*(+oldBuy||0)+(+item.qty||0)*(+item.price||0))/newQty)*100)/100:item.price;
+          var avgLanded=newQty>0?Math.round((((+oldQty||0)*(+oldLanded||0)+(+item.qty||0)*(+landedCost||0))/newQty)*100)/100:landedCost;
           var _pu={qty:newQty,buy_price:avgBuy,landed_cost:avgLanded};
           if(item.sellPrice>0&&item.sellPrice!==prod.sell_price)_pu.sell_price=item.sellPrice; // v277
           if(item.wholesalePrice!==undefined&&item.wholesalePrice!==(prod.wholesale_price||0))_pu.wholesale_price=item.wholesalePrice;
@@ -16362,7 +16387,7 @@ function getExpCategories(){
   Object.keys(used).forEach(function(t){if(!tree[t])tree[t]=[];used[t].forEach(function(sb){if(tree[t].indexOf(sb)===-1)tree[t].push(sb);});});
   return tree;
 }
-function _expCatsSave(tree){DB.settings.expCats=tree;try{persist();}catch(e){}}
+function _expCatsSave(tree){DB.settings.expCats=tree;try{persist();}catch(e){ window.__sw&&window.__sw(19,e); }}
 function addExpCategory(name){
   name=String(name||'').trim();if(!name)return;
   var t=getExpCategories();
@@ -16563,7 +16588,7 @@ async function quickLogExpense(idx){
 // الإعدادات في DB.settings.expCatsMeta = {pins:{مفتاح:true},arch:{مفتاح:true},sort:'usage'|'alpha'} — المفتاح = العنوان أو العنوان+\u0001+الفرع. بتتزامن مع الإعدادات.
 var _ECM_SEP='\u0001',_ecmOpen={},_ecmQ='',_ecmShowArch=false;
 function _ecmMeta(){var st=DB.settings||(DB.settings={});if(!st.expCatsMeta)st.expCatsMeta={pins:{},arch:{},sort:'usage'};var m=st.expCatsMeta;if(!m.pins)m.pins={};if(!m.arch)m.arch={};return m;}
-function _expMetaSave(){try{persist();}catch(e){}}
+function _expMetaSave(){try{persist();}catch(e){ window.__sw&&window.__sw(20,e); }}
 function _expMetaMove(from,to,merged){
   var m=_ecmMeta(),p=m.pins,a=m.arch,fp=!!p[from],fa=!!a[from],tp=!!p[to],ta=!!a[to];
   delete p[from];delete a[from];
@@ -16661,7 +16686,7 @@ function _ecmRows(fn){ // يطبّق التعديل على المصروفات و
 function _ecmCommit(label,details,changedIds){
   changedIds.forEach(function(id){try{__queueForSync('expenses',id,'upsert');}catch(e){}});
   try{__logActivity('update','expenses','bulk',Object.assign({event:label},details));}catch(e){}
-  var p=null;try{p=persist();}catch(e){}
+  var p=null;try{p=persist();}catch(e){ window.__sw&&window.__sw(21,e); }
   try{if(typeof __drainSyncQueue==='function')__drainSyncQueue(false);}catch(e){}
   return p;
 }
@@ -19653,7 +19678,7 @@ function _invAutoLink(){
     if(c){rec.client_id=c.id;cc++;}
   }
   olds.forEach(tryClient);news.forEach(tryClient);
-  if(cn||cc){try{persist();}catch(e){}}
+  if(cn||cc){try{persist();}catch(e){ window.__sw&&window.__sw(22,e); }}
   return {inv:cn,cli:cc};
 }
 function _invClientOf(oldInv,ni){
@@ -21970,9 +21995,9 @@ function renderPartsSoldReport(){
     (s.items||[]).forEach(function(it){
       var key=it.name;
       if(!parts[key])parts[key]={name:it.name,qty:0,revenue:0,cost:0};
-      parts[key].qty+=it.qty||0;
-      parts[key].revenue+=(it.price||0)*(it.qty||0);
-      parts[key].cost+=(it.buyPrice||it.buy_price||0)*(it.qty||0);
+      parts[key].qty+=(+it.qty||0);
+      parts[key].revenue=money(parts[key].revenue+(+it.price||0)*(+it.qty||0));
+      parts[key].cost=money(parts[key].cost+(+(it.buyPrice||it.buy_price)||0)*(+it.qty||0));
     });
   });
   var partsList=Object.values(parts);
@@ -22192,7 +22217,7 @@ function openCogsLedger(view){
     });
     var c=saleCost(s);totCost+=c;totRev+=(+s.total||0);
     rows.push({s:s,lines:lines,cost:c});
-    lines.forEach(function(l){var o=byItem[l.name]||(byItem[l.name]={name:l.name,qty:0,cost:0,rev:0});o.qty+=l.qty;o.cost+=l.total;o.rev+=l.qty*l.price;if(l.scrap)o.scrap=true;});
+    lines.forEach(function(l){var o=byItem[l.name]||(byItem[l.name]={name:l.name,qty:0,cost:0,rev:0});o.qty+=(+l.qty||0);o.cost+=(+l.total||0);o.rev=money(o.rev+(+l.qty||0)*(+l.price||0));if(l.scrap)o.scrap=true;});
   });
   totCost=money(totCost);
   var card=function(lbl,val,col,bg){return '<div style="background:'+bg+';border-radius:10px;padding:8px 6px;text-align:center"><div style="font-size:9.5px;color:'+col+';font-weight:700">'+lbl+'</div><div style="font-size:13px;font-weight:900;color:'+col+'">'+val+'</div></div>';};
@@ -22332,7 +22357,7 @@ function renderIncomeReport(){
     (s.items||[]).forEach(function(it){
       var key=it.productId||it.name;
       if(!soldProducts[key])soldProducts[key]={name:it.name,qty:0,revenue:0,cost:0};
-      soldProducts[key].qty+=it.qty;
+      soldProducts[key].qty+=(+it.qty||0);
       soldProducts[key].revenue=money(soldProducts[key].revenue+(+it.qty||0)*(+it.price||0));
       soldProducts[key].cost=money(soldProducts[key].cost+(+it.qty||0)*(+(it.buyPrice||it.buy_price)||0));
     });
@@ -22476,7 +22501,7 @@ function renderBalanceReport(){
     _renderBalanceSheetHTML(d,acc)+
     rCard('📦 تفاصيل المخزون','#0d9488',
       DB.products.length?
-        DB.products.slice().sort(function(a,b){return b.qty*(b.buy_price||0)-a.qty*(a.buy_price||0);}).map(function(p){
+        DB.products.slice().sort(function(a,b){return lineTotal(b.qty,b.buy_price)-lineTotal(a.qty,a.buy_price);}).map(function(p){
           var low=p.qty<=(p.min_qty||0);
           return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9;font-size:12px">'+
             '<div><span style="font-weight:700">'+esc(p.name)+'</span>'+
@@ -22498,7 +22523,7 @@ var _expSettledFilter='all'; // all | settled | pending — فلتر حالة ا
 function setExpReportSort(s){_expReportSort=s;renderExpensesReport();}
 function toggleExpReportType(type){_expReportOpenType=(_expReportOpenType===type)?'':type;renderExpensesReport();}
 function toggleExpGrouped(){_expGrouped=!_expGrouped;renderExpensesReport();}
-function setExpReportViewMode(m){_expReportViewMode=m;try{if(DB.settings){DB.settings.expReportView=m;DB.settings.expViewV342=true;persist();}}catch(e){}renderExpensesReport();}
+function setExpReportViewMode(m){_expReportViewMode=m;try{if(DB.settings){DB.settings.expReportView=m;DB.settings.expViewV342=true;persist();}}catch(e){ window.__sw&&window.__sw(23,e); }renderExpensesReport();}
 function toggleExpTableType(type){_expTableOpenType=(_expTableOpenType===type)?'':type;renderExpensesReport();}
 function setExpSettledFilter(f){_expSettledFilter=f;renderExpensesReport();}
 // تبديل حالة الدفع لمصروف يدوياً — بيتحكم فيها المستخدم بغض النظر عن مصدر المصروف
@@ -23762,7 +23787,7 @@ function _anProducts(r){
   Object.keys(map).forEach(function(k){
     var m=map[k],p=m.p,qty=+p.qty||0,rate=m.units/r.days,cover=rate>0?qty/rate:Infinity;
     var since=m.last?(Date.parse(r.to)-Date.parse(m.last))/864e5:Infinity;
-    m.stock=qty*(p.buy_price||0);m.cover=cover;m.since=since;
+    m.stock=qty*(+p.buy_price||0);m.cover=cover;m.since=since;
     m.turns=m.stock>0?(m.cogs*365/r.days)/m.stock:null;
     var _si=_stockIdle(p)||{};m.idle=_si.idle;m.age=_si.age;m.approx=_si.approx;m.sinceSale=_si.sinceSale;m.thr=_si.thr;
     // ⚠️ v354 — راكد = حسب مدة الإعدادات (بيع/توريد/استخراج) بنفس دالة فلتر المخزن — كان أي صنف ما اتباعش بيبان راكد حتى لو لسه داخل المخزن
@@ -24929,7 +24954,7 @@ function convertOpeningInventoryToPurchase(){
     var items=DB.products.filter(function(p){return(p.qty||0)>0;}).map(function(p){
       return {productId:p.id,name:p.name,qty:p.qty,buyPrice:p.buy_price||0};
     });
-    var itemsTotal=money(items.reduce(function(s,i){return s+i.qty*i.buyPrice;},0));
+    var itemsTotal=money(items.reduce(function(s,i){return s+(+i.qty||0)*(+i.buyPrice||0);},0));
     // نضمن إن الكاش يفضل بالظبط زي ما هو: paid=val دايمًا (بغض النظر عن فرق بسيط في تقييم الأصناف)
     var extraCost=val-itemsTotal;
     var supObj=getOrCreateSupplier('رصيد افتتاحي');
@@ -25306,6 +25331,9 @@ function renderSettings(){
   // ===== قسم 2: عام =====
   var generalSection =
     __settingsSectionHeader('📱 عام')+
+    '<div class="card"><div style="font-weight:900;font-size:14px;color:#0f172a;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #e2e8f0">🎨 شكل قوائم المبيعات والمشتريات</div>'+
+    '<div style="display:flex;gap:6px">'+[['cards','🗂️ كروت كاملة'],['compact','📋 مدمج']].map(function(o){var a=getListStyle()===o[0];return '<button type="button" onclick="setListStyle(\''+o[0]+'\')" style="flex:1;padding:10px 4px;border-radius:10px;border:2px solid '+(a?'#2563eb':'#e2e8f0')+';background:'+(a?'#dbeafe':'#fff')+';color:#1e3a8a;font-family:inherit;font-size:13px;font-weight:800">'+o[1]+'</button>';}).join('')+'</div>'+
+    '<div style="font-size:11px;color:#64748b;margin-top:8px;line-height:1.7">الكروت الكاملة = الشكل المعتاد بكل التفاصيل. المدمج = سطر صغير لكل فاتورة (اسم + حالة + مبلغ)، واضغط على الكارت تفتح التفاصيل والأزرار.</div></div>'+
     '<div class="card">'+
     '<div style="font-weight:900;font-size:14px;color:#0f172a;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0">📱 التطبيق</div>'+
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'+
@@ -26477,7 +26505,7 @@ async function _quranDownloadAudio(number){
     var blob=await res.blob();
     var c=await caches.open('mc8-quran-audio');
     await c.put(url,new Response(blob,{headers:{'Content-Type':'audio/mpeg'}}));
-    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){ window.__sw&&window.__sw(24,e); }
     _qRebuildDlIndex();
     showToast('✅ اتنزّلت — هتشتغل من غير نت','#16a34a');
     if(b){b.textContent='✅ متنزّلة (بدون نت)';b.style.background='#dcfce7';}
@@ -26509,7 +26537,7 @@ async function _quranOfflineManager(){
     '<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">إغلاق</button></div>';
   openModal();
 }
-async function _quranDelCached(u){try{var c=await caches.open('mc8-quran-audio');await c.delete(u);}catch(e){}_quranOfflineManager();}
+async function _quranDelCached(u){try{var c=await caches.open('mc8-quran-audio');await c.delete(u);}catch(e){ window.__sw&&window.__sw(25,e); }_quranOfflineManager();}
 async function _quranDownloadAllText(){
   var el=document.getElementById('qdl-progress'),fail=0;
   for(var i=1;i<=114;i++){
@@ -26631,7 +26659,7 @@ function _quranPlayFrom(rid,n){
 }
 async function _quranDelCachedKey(key){
   var u=_qDlUrls[key];
-  try{if(u){var c=await caches.open('mc8-quran-audio');await c.delete(u);}}catch(e){}
+  try{if(u){var c=await caches.open('mc8-quran-audio');await c.delete(u);}}catch(e){ window.__sw&&window.__sw(26,e); }
   _quranOfflineManager();
 }
 
@@ -27159,7 +27187,7 @@ function __makeSafetyBackup(tag){
     Object.keys(localStorage).filter(function(k){return k.indexOf(prefix)===0;}).sort().slice(0,-1).forEach(function(k){localStorage.removeItem(k);}); // نسيب آخر نسخة بس قبل ما نكتب الجديدة
   }catch(e){}
   var key=prefix+Date.now();
-  try{ localStorage.setItem(key,json); return {ok:true,where:'local',key:key}; }catch(e1){}
+  try{ localStorage.setItem(key,json); return {ok:true,where:'local',key:key}; }catch(e1){ window.__sw&&window.__sw(27,e1); }
   try{
     var blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download='mc-PRE-'+tag.toUpperCase()+'-safety-'+today()+'-'+Date.now()+'.json';a.click();setTimeout(function(){URL.revokeObjectURL(url);},4000);
@@ -29109,8 +29137,8 @@ function renderExtractBody(m){
   var remEff=remaining>=1?remaining:0; // أقل من جنيه = فروق تقريب مش تكلفة حقيقية
   var avgRate=autoQty?money(remEff/autoQty):0; // ⚠️ v302 — كان Math.round فبيسيب جنيه متبقي (١٠٠٠÷٣ ← ٣٣٣×٣)
   _scrapExtractItems.forEach(function(it){if(!it._manualBuy)it.buy_price=avgRate;});
-  var totalCostAuto=money(_scrapExtractItems.reduce(function(s,i){return s+i.qty*(i.buy_price||0);},0));
-  var totalSellAuto=money(_scrapExtractItems.reduce(function(s,i){return s+i.qty*(i.sell_price||0);},0));
+  var totalCostAuto=money(_scrapExtractItems.reduce(function(s,i){return s+(+i.qty||0)*(+i.buy_price||0);},0));
+  var totalSellAuto=money(_scrapExtractItems.reduce(function(s,i){return s+(+i.qty||0)*(+i.sell_price||0);},0));
   listEl.innerHTML='<div style="background:#f8fafc;border-radius:10px;padding:9px 11px;margin-bottom:10px">'+
     '<div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:6px">✅ القطع المراد إضافتها ('+_scrapExtractItems.length+'):</div>'+
     _scrapExtractItems.map(function(it,i){
@@ -29408,7 +29436,7 @@ window.addEventListener('DOMContentLoaded',function(){
   var bsEl=document.getElementById('build-stamp');
   if(bsEl)bsEl.textContent=(typeof BUILD_STAMP!=='undefined'?BUILD_STAMP:'?');
   // حفظ عند الإغلاق
-  window.addEventListener('beforeunload',function(){try{persist();}catch(e){}});
+  window.addEventListener('beforeunload',function(){try{persist();}catch(e){ window.__sw&&window.__sw(28,e); }});
   // تحميل البيانات والانطلاق
   loadDB().then(function(){
     __migrateLegacyIds();__fixTwins();__repairSalaryLinks();__repairLandedCost();__wrStartupNudge();__glStartupNudge();ensureMonthlyInventorySnapshot();autoRolloverStale();autoMoveToStock();
@@ -30577,7 +30605,7 @@ function _ensureClientDates(){
     if(!d)return c;
     changed=true;return Object.assign({},c,{created_at:d,created_approx:true});
   });
-  if(changed){try{persist();}catch(_e){}}
+  if(changed){try{persist();}catch(_e){ window.__sw&&window.__sw(29,_e); }}
 }
 function _clientAddedTxt(c){
   var d=c&&c.created_at?String(c.created_at).slice(0,10):'';
@@ -31867,7 +31895,7 @@ async function _rmRefreshLive(force){
     _rmLive={usd:usd,oz:oz,gold:gold,eur:_eur,ag:_ag,silver:_sil,t:Date.now(),src:r.src,freshUsd:!!r.usd,freshGold:!!r.oz};
     DB.settings.refLive={usd:usd,oz:oz,gold:gold,eur:_eur,ag:_ag,silver:_sil,t:_rmLive.t,src:r.src};
     if(!_rmSess.lock||force){delete DB.settings.refNow;_rmSess.lock=false;} // السعر الجديد بيحل محل التعديل القديم (إلا لو عدّلت في نفس الجلسة)
-    try{persist();}catch(e){}
+    try{persist();}catch(e){ window.__sw&&window.__sw(30,e); }
   }
   if(document.getElementById('rm-res')){_rmRefresh();_rmStatus();}
 }
@@ -31961,12 +31989,12 @@ function _snapAuto(kind,invId,depId,amount,date,name,pct){
   var snap=_snapPricesAt(date);snap.other=[];
   var rec={id:genId(),kind:kind,invId:invId,depId:depId,name:name||'',date:date,amount:+amount,pct:+pct||0,snap:snap,auto:true,t:Date.now()};
   _snapList().push(rec);
-  try{persist();}catch(e){}
+  try{persist();}catch(e){ window.__sw&&window.__sw(31,e); }
   setTimeout(function(){try{showToast('📸 اتسجّلت بصمة الأسعار ('+(snap.src==='est'?'تقديرية':'دهب ٢١ = '+fmt(snap.gold)+' • دولار = '+snap.usd)+')','#0e7490');}catch(e){}},1900);
   // لو الأسعار مش حيّة دلوقتي (أوفلاين/قديمة) نحاول نجيبها ونحدّث البصمة
   if(snap.src==='saved'){
     _rmRefreshLive(false).then(function(){
-      if(_snapFresh()){var s2=_snapPricesAt(date);s2.other=rec.snap.other||[];rec.snap=s2;try{persist();}catch(e){}}
+      if(_snapFresh()){var s2=_snapPricesAt(date);s2.other=rec.snap.other||[];rec.snap=s2;try{persist();}catch(e){ window.__sw&&window.__sw(32,e); }}
     }).catch(function(){});
   }
   return rec;
@@ -35014,8 +35042,8 @@ function openAppearance(){
     '<button class="btn btn-outline btn-full" onclick="closeModal()">إغلاق</button>';
   openModal();
 }
-function setTheme(m){try{localStorage.setItem('ahTheme',m);}catch(e){}try{__applyTheme();}catch(e){}openAppearance();}
-function setSwipeNav(on){try{localStorage.setItem('ahSwipe',on?'on':'off');}catch(e){}openAppearance();}
+function setTheme(m){try{localStorage.setItem('ahTheme',m);}catch(e){ window.__sw&&window.__sw(33,e); }try{__applyTheme();}catch(e){}openAppearance();}
+function setSwipeNav(on){try{localStorage.setItem('ahSwipe',on?'on':'off');}catch(e){ window.__sw&&window.__sw(34,e); }openAppearance();}
 (function(){
   var sx=0,sy=0,st=0,ok=false;
   function blocked(el){
@@ -35566,7 +35594,7 @@ var __PDB=(function(){
         if(!window.indexedDB){ res(null); return; }
         var rq=indexedDB.open(NAME,3);
         rq.onupgradeneeded=function(){ var d=rq.result; STORES.forEach(function(s){ if(!d.objectStoreNames.contains(s)) d.createObjectStore(s,{keyPath:'id'}); }); };
-        rq.onsuccess=function(){ res(rq.result); try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){} };
+        rq.onsuccess=function(){ res(rq.result); try{ if(navigator.storage&&navigator.storage.persist) navigator.storage.persist(); }catch(e){ window.__sw&&window.__sw(35,e); } };
         rq.onerror=function(){ res(null); }; rq.onblocked=function(){ res(null); };
       }catch(e){ res(null); }
     });
@@ -35996,7 +36024,7 @@ async function renderPrintReports(){
 
 // ---------- نسخة احتياطية (المطبعة بتخزّن محليًا: النسخة الاحتياطية ضرورية) ----------
 async function __pbExport(){
-  try{ var o=await (window.__PDB_OVERRIDE||__PDB).exportAll(), blob=new Blob([JSON.stringify(o)],{type:'application/json'}), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='print-backup-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); try{ localStorage.setItem('mc_print_last_backup',today()); }catch(e){} showToast('✅ اتحفظت نسخة احتياطية','#16a34a'); }catch(e){ showToast('❌ '+__pjErrMsg(e),'#dc2626'); }
+  try{ var o=await (window.__PDB_OVERRIDE||__PDB).exportAll(), blob=new Blob([JSON.stringify(o)],{type:'application/json'}), a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='print-backup-'+today()+'.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); try{ localStorage.setItem('mc_print_last_backup',today()); }catch(e){ window.__sw&&window.__sw(36,e); } showToast('✅ اتحفظت نسخة احتياطية','#16a34a'); }catch(e){ showToast('❌ '+__pjErrMsg(e),'#dc2626'); }
 }
 function __pbImport(){ if(!window.__isOwner){ showToast('الاسترجاع للمالك بس','#dc2626'); return; } var inp=document.createElement('input'); inp.type='file'; inp.accept='application/json,.json'; inp.onchange=function(){ var f=inp.files[0]; if(!f) return; var fr=new FileReader(); fr.onload=function(){ var o; try{ o=JSON.parse(fr.result); }catch(e){ showToast('الملف مش سليم','#dc2626'); return; } confirmAction('الاسترجاع هيمسح بيانات المطبعة الحالية على الجهاز ويحط بدلها النسخة. متأكد؟',async function(){ try{ await __PDB.importAll(o); showToast('✅ اتسترجعت النسخة','#16a34a'); renderPrintHub(); }catch(e){ showToast('❌ '+__pjErrMsg(e),'#dc2626'); } }); }; fr.readAsText(f); }; inp.click(); }
 
@@ -36198,7 +36226,7 @@ async function __pfView(id){
 }
 async function __pfRemove(m,removeServer){
   await __PDB.del('print_blobs',m.id);
-  if(removeServer){ try{ if(m.path&&typeof sb!=='undefined'&&sb&&sb.storage) await sb.storage.from('print-files').remove([m.path]); }catch(e){} await __pdb('print_files').delete().eq('id',m.id); }
+  if(removeServer){ try{ if(m.path&&typeof sb!=='undefined'&&sb&&sb.storage) await sb.storage.from('print-files').remove([m.path]); }catch(e){ window.__sw&&window.__sw(37,e); } await __pdb('print_files').delete().eq('id',m.id); }
   else await __pdb('print_files').update({purged:true,updated_at:new Date().toISOString()}).eq('id',m.id);
 }
 function __pfDelete(id,jobId){ return __pGuard(async function(){ if(!__pjCan('can_update')){ __permDeny('jobs_print','can_update'); return; } var m=(await __pRows('print_files')).filter(function(x){return x.id===id;})[0]; if(!m) return; await __pfRemove(m,__pjCan('can_delete')); __pLog('update','jobs_print',jobId,{file_deleted:m.name}); __pfOpen(jobId); }); }
@@ -36722,7 +36750,7 @@ if('serviceWorker' in navigator){
     // ١٠ دقايق يعطّله). دلوقتي كل فتحة للتطبيق بتفحص sw.js فورًا (طلب صغير ~٥KB) فأي تحديث للكاش/الخطوط بيوصل بسرعة.
     navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(function(reg){
       // ⚠️ v298 — reg.update() بترفض (promise) لما النت مقطوع → خطأ في بنر الأخطاء كل فتحة أوفلاين. لازم .catch
-      try{ var _up=reg.update(); if(_up&&_up.catch)_up.catch(function(){}); }catch(_eU){}
+      try{ var _up=reg.update(); if(_up&&_up.catch)_up.catch(function(){}); }catch(_eU){ window.__sw&&window.__sw(38,_eU); }
     }).catch(function(e){
       console.warn('تسجيل Service Worker فشل (التطبيق هيشتغل عادي أونلاين، بس الأوفلاين الكامل مش هيتوفر):', e);
     });
@@ -36766,7 +36794,7 @@ if('serviceWorker' in navigator){
     });
     var f=mk('div','ps-foot');
     var tg=mk('button','ps-toggle','⇔ تصغير/توسيع القائمة');tg.type='button';tg.onclick=function(){
-      document.body.classList.toggle('pc-collapsed');try{localStorage.setItem('mc_pc_side',document.body.classList.contains('pc-collapsed')?'1':'0');}catch(e){}
+      document.body.classList.toggle('pc-collapsed');try{localStorage.setItem('mc_pc_side',document.body.classList.contains('pc-collapsed')?'1':'0');}catch(e){ window.__sw&&window.__sw(39,e); }
     };
     f.appendChild(tg);
     f.appendChild(mk('div','', 'اختصارات:'));
