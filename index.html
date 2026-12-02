@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v392</title>
+<title>مركز الصيانة v393</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v392 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v393 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -227,6 +227,7 @@ document.addEventListener('DOMContentLoaded',function(){
 v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v393: [👤 إعدادات ← الحساب: «✏️ تغيير الاسم» و«🔑 تغيير كلمة السر» لأي مستخدم مسجّل. الاسم عن طريق دالة السيرفر set_my_name (ملف add_set_my_name.sql — لازم يتشغّل مرة على كل سيرفر؛ لو ناقص والمستخدم مالك بيكمّل بتعديل مباشر، ولو موظف بيظهر له إن السيرفر محتاج تحديث). كلمة السر بتتحقق من الحالية الأول (signInWithPassword) وبعدين updateUser، حدّ أدنى ٦ حروف. السجلات القديمة بتفضل بالاسم القديم (created_by_name). ⚠️ لازم يفضل: الموظف العادي مش مسموح له يعدّل profiles مباشرة — أي تغيير في بياناته يعدّي على دالة سيرفر محدودة (مش سياسة UPDATE مفتوحة، عشان ميغيّرش دوره).]
 v392: [☁️ إعدادات ← «نسخة من السيرفر (للمالك)»: نسخة احتياطية من Supabase نفسه (٢١ جدول: العمليات + الموظفين والصلاحيات + سجل النشاط/التدقيق + المطبعة) بتتنزّل JSON، بخلاف «نسخة احتياطية» القديمة اللي بتاخد النسخة المحلية على الجهاز (ناقصة وممكن فيها تغييرات لسه ما اتبعتتش). بتقرا صفحات ١٠٠٠ صف، ولو جدول فشل بتنزّل نسخة معلَّم عليها complete=false وتقولك أنهي جداول. للمالك وأونلاين بس. ⚠️ مفيش زر استرجاع ليها (للطوارئ، الاسترجاع بسكريبت). الخطة المجانية في Supabase **مفيهاش نسخ احتياطية تلقائية** — الزر ده بديل يدوي.]
 v391: [🔐 رسالة خطأ 42501 (RLS) كانت بتقول «مش مشكلة جلسة دخول / الجلسة سليمة» وبعدين بتوجّه المستخدم لتشغيل SQL — وده اتسبب في حيرة فعلية بعد تفعيل RLS على business_state (الحل كان تسجيل خروج ودخول). الرسالة بقت بتقترح خروج/دخول الأول وبعدين rls_fix_v385.sql. من غير أي تغيير في منطق المزامنة. ⚠️ لازم يفضل: متتقالش «مش مشكلة جلسة» في رسالة RLS إلا بعد فحص جلسة فعلي من السيرفر (getUser).]
 v390: [🔀 دمج: مصدر المشروع المقسوم (mc_project_v385) كان فيه ميزة «شكل قوائم المبيعات والمشتريات» (v385 تكملة ٣: كروت/مدمج + فلتر مشتريات) مش موجودة في index.html اللي اشتغلت عليه v386–v389. v390 = المصدر المقسوم + كل إصلاحات v386 وv387 وv388 وv389 (حراسة ١٥ دالة، فلتر id السيرفر، حسابات الفلوس بـmoney/NaN، تسجيل الأخطاء المبلوعة)، ومن هنا فصاعدًا الشغل بيتم في src/ وبيتبني بـbuild.py. ⚠️ لازم يفضل: متتعدّلش index.html يدويًا — التعديل في src/ بس ثم build.py + run_tests.sh.]
@@ -6164,7 +6165,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=392;
+var APP_VERSION=393;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -25326,7 +25327,7 @@ function renderSettings(){
       '<div style="background:#fef2f2;border-radius:9px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#dc2626">⚠️ مش مسجل دخول حاليًا</div>'
     ))+
     ((window.__isOwner || __hasPerm('reports','can_select'))?'<button class="settings-btn" onclick="__openActivityLogPanel()" style="margin-bottom:8px">📜 سجل النشاط</button>':'')+
-    (window.__currentProfile?'<button class="settings-btn" onclick="__requestLogout()" style="background:#fee2e2;color:#dc2626">🔓 تسجيل خروج</button>':'')+
+    (window.__currentProfile?('<button class="settings-btn" onclick="__acctShow(\'name\')" style="margin-bottom:8px">✏️ تغيير الاسم</button><button class="settings-btn" onclick="__acctShow(\'pass\')" style="margin-bottom:8px">🔑 تغيير كلمة السر</button><div id="acct-edit"></div>'):'')+(window.__currentProfile?'<button class="settings-btn" onclick="__requestLogout()" style="background:#fee2e2;color:#dc2626">🔓 تسجيل خروج</button>':'')+
     '</div>';
 
   // ===== قسم 2: عام =====
@@ -27187,6 +27188,75 @@ async function exportServerBackup(){
   }catch(e){
     showToast('❌ فشل نسخ السيرفر: '+String((e&&e.message)||e).slice(0,80),'#dc2626');
   }finally{ __srvBkBusy=false; }
+}
+
+// 👤 v393 — «حسابي»: تغيير الاسم وكلمة السر من جوه التطبيق (الإعدادات ← الحساب).
+// الاسم: عن طريق دالة السيرفر set_my_name (ملف add_set_my_name.sql) لأن الموظف العادي مش مسموح له يعدّل جدول profiles مباشرة.
+// كلمة السر: sb.auth.updateUser بعد التحقق من الكلمة الحالية.
+function __acctInp(id,type,ph,val,ac){ return '<input id="'+id+'" type="'+type+'" placeholder="'+ph+'" value="'+(val||'')+'" autocomplete="'+(ac||'off')+'" style="width:100%;box-sizing:border-box;padding:10px;border:1.5px solid #e2e8f0;border-radius:9px;font-family:inherit;font-size:14px;margin-bottom:8px">'; }
+function __acctShow(kind){
+  var box=document.getElementById('acct-edit'); if(!box) return;
+  if(kind==='name'){
+    var cur=(window.__currentProfile&&window.__currentProfile.full_name)||'';
+    box.innerHTML='<div style="background:#f8fafc;border-radius:9px;padding:10px;margin-bottom:8px">'+
+      '<div style="font-size:12px;font-weight:800;color:#475569;margin-bottom:6px">الاسم الجديد</div>'+
+      __acctInp('acct-name','text','الاسم',esc(cur),'name')+
+      '<div style="display:flex;gap:8px"><button class="settings-btn success" id="acct-name-save" onclick="__acctSaveName()" style="margin:0">حفظ الاسم</button><button class="settings-btn" onclick="__acctShow(\'\')" style="margin:0">إلغاء</button></div>'+
+      '<div style="font-size:11px;color:#94a3b8;margin-top:6px">السجلات القديمة هتفضل بالاسم اللي اتسجّلت بيه.</div></div>';
+  }else if(kind==='pass'){
+    box.innerHTML='<div style="background:#f8fafc;border-radius:9px;padding:10px;margin-bottom:8px">'+
+      '<div style="font-size:12px;font-weight:800;color:#475569;margin-bottom:6px">تغيير كلمة السر</div>'+
+      __acctInp('acct-pass-cur','password','كلمة السر الحالية','','current-password')+
+      __acctInp('acct-pass-new','password','كلمة السر الجديدة (٦ حروف على الأقل)','','new-password')+
+      __acctInp('acct-pass-new2','password','أعد كتابة الجديدة','','new-password')+
+      '<div style="display:flex;gap:8px"><button class="settings-btn success" id="acct-pass-save" onclick="__acctSavePass()" style="margin:0">حفظ كلمة السر</button><button class="settings-btn" onclick="__acctShow(\'\')" style="margin:0">إلغاء</button></div></div>';
+  }else box.innerHTML='';
+}
+function __acctBusy(id,on,txt){ var b=document.getElementById(id); if(b){ b.disabled=!!on; if(txt) b.textContent=txt; } }
+async function __acctSaveName(){
+  try{
+    var inp=document.getElementById('acct-name'); var name=String((inp&&inp.value)||'').replace(/\s+/g,' ').trim();
+    var P=window.__currentProfile;
+    if(!P||!P.id){ showToast('⚠️ سجّل دخول الأول','#dc2626'); return; }
+    if(name.length<2||name.length>60){ showToast('⚠️ الاسم لازم يكون من ٢ لـ٦٠ حرف','#dc2626'); return; }
+    if(name===P.full_name){ showToast('الاسم زي ما هو','#64748b'); __acctShow(''); return; }
+    if(navigator.onLine===false||typeof sb==='undefined'||!sb){ showToast('📡 محتاج إنترنت عشان تغيّر الاسم','#dc2626'); return; }
+    __acctBusy('acct-name-save',true,'جاري الحفظ...');
+    var r=await sb.rpc('set_my_name',{p_name:name});
+    if(r&&r.error){
+      var msg=String(r.error.message||''), code=String(r.error.code||'');
+      var missing=(code==='PGRST202'||code==='42883'||/could not find the function|does not exist/i.test(msg));
+      if(missing&&window.__isOwner){
+        var u=await sb.from('profiles').update({full_name:name}).eq('id',P.id).select();
+        if(u&&u.error){ showToast('❌ فشل تغيير الاسم: '+String(u.error.message||'').slice(0,60),'#dc2626'); __acctBusy('acct-name-save',false,'حفظ الاسم'); return; }
+        if(!u||!u.data||!u.data.length){ showToast('❌ السيرفر رفض التعديل','#dc2626'); __acctBusy('acct-name-save',false,'حفظ الاسم'); return; }
+      }else if(missing){ showToast('⚠️ السيرفر محتاج تحديث (add_set_my_name.sql) — كلّم المالك','#d97706'); __acctBusy('acct-name-save',false,'حفظ الاسم'); return; }
+      else{ showToast('❌ فشل تغيير الاسم: '+msg.slice(0,60),'#dc2626'); __acctBusy('acct-name-save',false,'حفظ الاسم'); return; }
+    }
+    P.full_name=name;
+    try{ var ck='mc8_cached_profile_'+P.id; var cp=LS.get(ck,null); if(cp&&typeof cp==='object'){ cp.full_name=name; LS.set(ck,cp); } }catch(_e){ window.__sw&&window.__sw(93,_e); }
+    try{ __updateHomeHeader(); }catch(_e2){ window.__sw&&window.__sw(94,_e2); }
+    showToast('✅ اتغيّر الاسم','#16a34a'); renderSettings();
+  }catch(e){ showToast('❌ فشل تغيير الاسم','#dc2626'); __acctBusy('acct-name-save',false,'حفظ الاسم'); }
+}
+async function __acctSavePass(){
+  try{
+    var cur=(document.getElementById('acct-pass-cur')||{}).value||'', n1=(document.getElementById('acct-pass-new')||{}).value||'', n2=(document.getElementById('acct-pass-new2')||{}).value||'';
+    if(!cur){ showToast('⚠️ اكتب كلمة السر الحالية','#dc2626'); return; }
+    if(n1.length<6){ showToast('⚠️ كلمة السر الجديدة ٦ حروف على الأقل','#dc2626'); return; }
+    if(n1!==n2){ showToast('⚠️ كلمتين السر الجديدتين مش زي بعض','#dc2626'); return; }
+    if(n1===cur){ showToast('⚠️ الجديدة لازم تختلف عن الحالية','#dc2626'); return; }
+    if(navigator.onLine===false||typeof sb==='undefined'||!sb){ showToast('📡 محتاج إنترنت عشان تغيّر كلمة السر','#dc2626'); return; }
+    __acctBusy('acct-pass-save',true,'جاري التحقق...');
+    var ur=await sb.auth.getUser(); var email=ur&&ur.data&&ur.data.user&&ur.data.user.email;
+    if(!email){ showToast('⚠️ الجلسة منتهية — اعمل تسجيل خروج ودخول وجرّب تاني','#d97706'); __acctBusy('acct-pass-save',false,'حفظ كلمة السر'); return; }
+    var chk=await sb.auth.signInWithPassword({email:email,password:cur});
+    if(chk&&chk.error){ showToast('❌ كلمة السر الحالية غلط','#dc2626'); __acctBusy('acct-pass-save',false,'حفظ كلمة السر'); return; }
+    var up=await sb.auth.updateUser({password:n1});
+    if(up&&up.error){ showToast('❌ فشل تغيير كلمة السر: '+String(up.error.message||'').slice(0,70),'#dc2626'); __acctBusy('acct-pass-save',false,'حفظ كلمة السر'); return; }
+    ['acct-pass-cur','acct-pass-new','acct-pass-new2'].forEach(function(i){ var e=document.getElementById(i); if(e) e.value=''; });
+    showToast('✅ اتغيّرت كلمة السر — استخدم الجديدة المرة الجاية','#16a34a'); __acctShow('');
+  }catch(e){ showToast('❌ فشل تغيير كلمة السر','#dc2626'); __acctBusy('acct-pass-save',false,'حفظ كلمة السر'); }
 }
 
 // ⚠️ v308 — استيراد النسخ الاحتياطية بقى آمن: فحص كامل للملف قبل أي استبدال، رفض الملف بالكامل لو فيه خلل، نسخة أمان من البيانات الحالية قبل الاستبدال،
