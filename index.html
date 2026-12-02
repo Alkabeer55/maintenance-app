@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v393</title>
+<title>مركز الصيانة v394</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v393 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v394 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -227,6 +227,7 @@ document.addEventListener('DOMContentLoaded',function(){
 v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v394: [🔑 أول تشغيل بدون ما حد يعمل مستخدم من لوحة Supabase: لو السيرفر مفيهوش مالك (الدالة owner_exists بترجع false)، شاشة «حساب جديد» بتظهر خانة «رمز التفعيل»، والمشتري يكتب اسمه وإيميله وكلمة سره ويبقى هو المالك (الدالتين check_setup_code وclaim_first_owner — ملف setup_first_owner.sql). الرمز بيتتحقق منه **قبل** إنشاء الحساب، وبيتمسح من السيرفر بعد أول تفعيل، والتفعيل بيتقفل بقفل advisory عشان محدش ياخد المالك مرتين. السيرفر القديم اللي مفيهوش الدالة (أو فيه مالك) سلوكه زي ما هو بالظبط. ⚠️ لازم يفضل: التسجيل الذاتي العادي يفضل engineer+غير مفعّل (سياسة profiles_self_signup_pending)، والترقية لمالك تتم بدالة السيرفر بس.]
 v393: [👤 إعدادات ← الحساب: «✏️ تغيير الاسم» و«🔑 تغيير كلمة السر» لأي مستخدم مسجّل. الاسم عن طريق دالة السيرفر set_my_name (ملف add_set_my_name.sql — لازم يتشغّل مرة على كل سيرفر؛ لو ناقص والمستخدم مالك بيكمّل بتعديل مباشر، ولو موظف بيظهر له إن السيرفر محتاج تحديث). كلمة السر بتتحقق من الحالية الأول (signInWithPassword) وبعدين updateUser، حدّ أدنى ٦ حروف. السجلات القديمة بتفضل بالاسم القديم (created_by_name). ⚠️ لازم يفضل: الموظف العادي مش مسموح له يعدّل profiles مباشرة — أي تغيير في بياناته يعدّي على دالة سيرفر محدودة (مش سياسة UPDATE مفتوحة، عشان ميغيّرش دوره).]
 v392: [☁️ إعدادات ← «نسخة من السيرفر (للمالك)»: نسخة احتياطية من Supabase نفسه (٢١ جدول: العمليات + الموظفين والصلاحيات + سجل النشاط/التدقيق + المطبعة) بتتنزّل JSON، بخلاف «نسخة احتياطية» القديمة اللي بتاخد النسخة المحلية على الجهاز (ناقصة وممكن فيها تغييرات لسه ما اتبعتتش). بتقرا صفحات ١٠٠٠ صف، ولو جدول فشل بتنزّل نسخة معلَّم عليها complete=false وتقولك أنهي جداول. للمالك وأونلاين بس. ⚠️ مفيش زر استرجاع ليها (للطوارئ، الاسترجاع بسكريبت). الخطة المجانية في Supabase **مفيهاش نسخ احتياطية تلقائية** — الزر ده بديل يدوي.]
 v391: [🔐 رسالة خطأ 42501 (RLS) كانت بتقول «مش مشكلة جلسة دخول / الجلسة سليمة» وبعدين بتوجّه المستخدم لتشغيل SQL — وده اتسبب في حيرة فعلية بعد تفعيل RLS على business_state (الحل كان تسجيل خروج ودخول). الرسالة بقت بتقترح خروج/دخول الأول وبعدين rls_fix_v385.sql. من غير أي تغيير في منطق المزامنة. ⚠️ لازم يفضل: متتقالش «مش مشكلة جلسة» في رسالة RLS إلا بعد فحص جلسة فعلي من السيرفر (getUser).]
@@ -2410,6 +2411,7 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
     <h2>🔧 <span data-appname></span></h2>
     <p class="sub">سجّل دخولك للمتابعة</p>
     <input id="login-name" type="text" placeholder="الاسم بالكامل" style="display:none">
+    <input id="login-code" type="text" placeholder="رمز التفعيل (أول تشغيل بس)" autocomplete="off" style="display:none">
     <input id="login-email" type="email" placeholder="الإيميل" autocomplete="username">
     <input id="login-pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
     <button id="login-btn" onclick="__doLogin()">دخول</button>
@@ -4289,9 +4291,22 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
   }
 
   var __loginMode = 'signin';
+  // 🔑 v394 — أول تشغيل: لو السيرفر مفيهوش مالك لسه، شاشة «حساب جديد» بتطلب «رمز التفعيل» والمشتري بيبقى هو المالك.
+  // لو الدالة owner_exists مش موجودة على السيرفر (سيرفر قديم) بنفترض إن فيه مالك → السلوك القديم من غير أي تغيير.
+  async function __checkFirstOwner(){
+    try{
+      if(typeof sb==='undefined'||!sb||navigator.onLine===false) return;
+      var r=await sb.rpc('owner_exists');
+      window.__firstOwnerMode=!!(r&&!r.error&&r.data===false);
+      var cd=document.getElementById('login-code'); if(cd) cd.style.display=(__loginMode==='signup'&&window.__firstOwnerMode)?'block':'none';
+      if(window.__firstOwnerMode&&__loginMode==='signup') __showLoginMsg('🟢 أول تشغيل: التسجيل هنا هيخليك أنت «المالك». اكتب اسمك وإيميلك وكلمة سر، ورمز التفعيل اللي اتسلّمتلك.','ok');
+    }catch(e){ window.__firstOwnerMode=false; window.__sw&&window.__sw(96,e); }
+  }
   function __toggleLoginMode(){
     __loginMode = (__loginMode==='signin') ? 'signup' : 'signin';
     document.getElementById('login-name').style.display = (__loginMode==='signup') ? 'block' : 'none';
+    var __cd=document.getElementById('login-code'); if(__cd) __cd.style.display=(__loginMode==='signup'&&window.__firstOwnerMode)?'block':'none';
+    if(__loginMode==='signup') __checkFirstOwner();
     document.getElementById('login-btn').textContent = (__loginMode==='signup') ? 'إنشاء الحساب' : 'دخول';
     document.getElementById('login-toggle').textContent = (__loginMode==='signup') ? 'عندك حساب؟ سجّل دخول' : 'مفيش حساب؟ اعمل حساب جديد';
     __showLoginMsg('','');
@@ -4421,6 +4436,13 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
     var btn = document.getElementById('login-btn');
     if(!name || !email || !pass){ __showLoginMsg('اكتب الاسم والإيميل وكلمة السر', 'err'); return; }
     if(pass.length < 6){ __showLoginMsg('كلمة السر لازم 6 حروف على الأقل', 'err'); return; }
+    var __code=((document.getElementById('login-code')||{}).value||'').trim();
+    if(window.__firstOwnerMode){
+      btn.disabled = true;
+      try{ var __ck=await sb.rpc('check_setup_code',{p_code:__code}); }catch(_e){ var __ck={error:_e}; }
+      btn.disabled = false;
+      if(!__ck||__ck.error||__ck.data!==true){ __showLoginMsg('❌ رمز التفعيل غلط أو اتستخدم قبل كده. اتأكد منه مع اللي سلّمك التطبيق.','err'); return; }
+    }
     btn.disabled = true; btn.textContent = 'جاري الإنشاء...';
     __showLoginMsg('','');
     try{
@@ -4444,11 +4466,25 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
         return;
       }
       // is_active:false يمنعه من الدخول لحد ما المالك يفعّله ويحدد دوره فعليًا
+      if(window.__firstOwnerMode && !(res.data && res.data.session)){
+        __showLoginMsg('⚠️ السيرفر لسه بيطلب تأكيد الإيميل. لازم «Confirm email» يتقفل في Supabase قبل أول تفعيل — كلّم اللي سلّمك التطبيق.', 'err');
+        btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return;
+      }
       var profRes = await sb.from('profiles').insert({ id:userId, full_name:name, role_id:'engineer', is_active:false });
       if(profRes.error){
         __showLoginMsg('⚠️ اتعمل حساب الدخول، بس فشل ربطه بملف موظف: '+profRes.error.message+' — كلم المالك يضيفك يدويًا من Supabase.', 'err');
         btn.disabled = false; btn.textContent = 'إنشاء الحساب';
         return;
+      }
+      if(window.__firstOwnerMode){
+        var __cl=await sb.rpc('claim_first_owner',{p_name:name,p_code:__code});
+        if(__cl&&__cl.error){
+          __showLoginMsg('⚠️ اتعمل الحساب لكن تفعيل «المالك» فشل: '+String(__cl.error.message||'').slice(0,80)+' — كلّم اللي سلّمك التطبيق.', 'err');
+          btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return;
+        }
+        window.__firstOwnerMode=false; var __cd2=document.getElementById('login-code'); if(__cd2){ __cd2.value=''; __cd2.style.display='none'; }
+        __showLoginMsg('✅ اتفعّلت كمالك للتطبيق! سجّل دخول بالإيميل وكلمة السر.', 'ok');
+        document.getElementById('login-pass').value = ''; btn.disabled = false; btn.textContent = 'إنشاء الحساب'; return;
       }
       __showLoginMsg('✅ اتعمل حسابك! مستني المالك يفعّله ويحدد صلاحياتك من "طلبات انضمام الموظفين"، وبعدها سجّل دخول عادي.', 'ok');
       document.getElementById('login-pass').value = '';
@@ -6165,7 +6201,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=393;
+var APP_VERSION=394;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
