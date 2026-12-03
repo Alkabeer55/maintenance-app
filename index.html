@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v394</title>
+<title>مركز الصيانة v397</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -68,6 +68,8 @@ async function __netProbe(force){
   // ⚠️ v381 — آخر إعدادات سليمة بتتحفظ في الجهاز: لو config.js ما اتحملش (أوفلاين من غير كاش) التطبيق يفضل شغّال بنفس الهوية والاتصال
   try{ if(window.APP_CONFIG_OVERRIDE&&window.APP_CONFIG_OVERRIDE.sbUrl&&window.APP_CONFIG_OVERRIDE.sbKey){ localStorage.setItem('mc_cfg_cache',JSON.stringify(c)); } else { var cc=JSON.parse(localStorage.getItem('mc_cfg_cache')||'null'); if(cc&&cc.sbUrl&&cc.sbKey){ for(var kk in cc){ if(Object.prototype.hasOwnProperty.call(cc,kk)) c[kk]=cc[kk]; } } } }catch(e){ window.__sw&&window.__sw(0,e); }
   try{ if(!c.sbUrl||!c.sbKey){ var st=JSON.parse(localStorage.getItem('mc_sb_config')||'null'); if(st&&st.sbUrl&&st.sbKey){ c.sbUrl=st.sbUrl; c.sbKey=st.sbKey; } } }catch(e){}
+  // 🏢 v395 — كود العميل: لو الجهاز مفعّل بكود (mc_company) بياخد أولوية على config.js (رابط واحد لكل العملاء)
+  try{ var cm=JSON.parse(localStorage.getItem('mc_company')||'null'); if(cm&&cm.sbUrl&&cm.sbKey&&cm.code){ c.sbUrl=cm.sbUrl; c.sbKey=cm.sbKey; c.__company=cm.code; c.__companyName=cm.company_name||''; c.__modules=cm.modules||[]; if(cm.company_name) c.name=cm.company_name; } }catch(e){ window.__sw&&window.__sw(98,e); }
   return c;
 })();/*APP_CONFIG_END*/
 try{ document.title=APP_CONFIG.name+' v0'; var __mt=document.querySelector('meta[name="apple-mobile-web-app-title"]'); if(__mt) __mt.setAttribute('content',APP_CONFIG.short||APP_CONFIG.name); var __tc=document.querySelector('meta[name="theme-color"]'); if(__tc) __tc.setAttribute('content',APP_CONFIG.theme||'#0f172a'); }catch(_eCfg){}
@@ -84,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v394 — ١٩ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v397 — ٢٠ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -227,6 +229,9 @@ document.addEventListener('DOMContentLoaded',function(){
 v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v397: [🔐 خطأ 42501 على business_state (إعدادات/أرشيف/عداد التحركات/blobs/سكراب): الرسالة بقت دقيقة — بنسأل السيرفر فعليًا (getUser): لو الجلسة منتهية «سجّل خروج ودخول»، لو سليمة «مشكلة صلاحيات RLS بلّغ المالك»، لو النت ضعيف بتقول كده. من غير أي تغيير في منطق المزامنة أو الطابور. ⚠️ لازم يفضل: متتقالش «الجلسة سليمة» إلا بعد getUser فعلي (window.__bsFailMsg).]
+v396: [🔁 تنبيه «عمود ناقص في expenses: party_name، party_type»: العمودين ما كانوش موجودين على السيرفر فالتطبيق كان بيحذفهم من الإرسال ويحتفظ بيهم على الجهاز بس (يعني بيانات «الطرف» في المصاريف ما كانتش بتتزامن ولا بتتسجّل في أي نسخة من السيرفر). الإصلاح على السيرفر: add_expenses_party_columns.sql (عمودين text). والتطبيق دلوقتي بيعيد إرسالهم مرة واحدة لكل جهاز تلقائيًا بعد ما العمودين يتضافوا (بيفحص الأول بـselect، ولو لسه ناقصين بيستنى ويعيد المحاولة)، ويعلّم mc8_party_repush_v396. ⚠️ لازم يفضل: أي حقل جديد بيتضاف لصف في جدول متزامن لازم يتضاف كعمود في السيرفر (master_schema.sql + ملف add_*.sql) في نفس التحديث.]
+v395: [🏢 كود العميل (المرحلة ٣ من الخطة): رابط واحد لكل العملاء. في شاشة الدخول لينك «🔑 عندي كود عميل» (وفي شاشة إعداد الاتصال خانة كود) — الكود MC-0001-XXXXXX بيتسأل عنه مشروع التراخيص (get_license، مفتاح عام فقط) فيرجّع عنوان مشروع Supabase بتاع الشركة، ويتحفظ في mc_company ويأخد أولوية على config.js (الجهاز اللي مفيهوش كود بيشتغل زي ما كان بالظبط). حماية: لو الجهاز فيه بيانات شركة تانية (mc8_cached_profile_*) الكود الجديد بيتمنع عشان البيانات ما تتخلطش. أول مالك: لو السيرفر مفيهوش مالك، التسجيل بيستخدم كود الشركة تلقائيًا ويتحقق إن الإيميل هو owner_email (setup_first_owner.sql). خدمة الأكواد بتحتاج licSbUrl وlicSbKey في config.js. ⏭️ لسه: فرض الإيقاف من السيرفر، فترة سماح أوفلاين، عرض الأقسام حسب modules. ⚠️ لازم يفضل: الجهاز المفعّل بكود شركة ما يتحوّلش لشركة تانية من غير مسح بياناته.]
 v394: [🔑 أول تشغيل بدون ما حد يعمل مستخدم من لوحة Supabase: لو السيرفر مفيهوش مالك (الدالة owner_exists بترجع false)، شاشة «حساب جديد» بتظهر خانة «رمز التفعيل»، والمشتري يكتب اسمه وإيميله وكلمة سره ويبقى هو المالك (الدالتين check_setup_code وclaim_first_owner — ملف setup_first_owner.sql). الرمز بيتتحقق منه **قبل** إنشاء الحساب، وبيتمسح من السيرفر بعد أول تفعيل، والتفعيل بيتقفل بقفل advisory عشان محدش ياخد المالك مرتين. السيرفر القديم اللي مفيهوش الدالة (أو فيه مالك) سلوكه زي ما هو بالظبط. ⚠️ لازم يفضل: التسجيل الذاتي العادي يفضل engineer+غير مفعّل (سياسة profiles_self_signup_pending)، والترقية لمالك تتم بدالة السيرفر بس.]
 v393: [👤 إعدادات ← الحساب: «✏️ تغيير الاسم» و«🔑 تغيير كلمة السر» لأي مستخدم مسجّل. الاسم عن طريق دالة السيرفر set_my_name (ملف add_set_my_name.sql — لازم يتشغّل مرة على كل سيرفر؛ لو ناقص والمستخدم مالك بيكمّل بتعديل مباشر، ولو موظف بيظهر له إن السيرفر محتاج تحديث). كلمة السر بتتحقق من الحالية الأول (signInWithPassword) وبعدين updateUser، حدّ أدنى ٦ حروف. السجلات القديمة بتفضل بالاسم القديم (created_by_name). ⚠️ لازم يفضل: الموظف العادي مش مسموح له يعدّل profiles مباشرة — أي تغيير في بياناته يعدّي على دالة سيرفر محدودة (مش سياسة UPDATE مفتوحة، عشان ميغيّرش دوره).]
 v392: [☁️ إعدادات ← «نسخة من السيرفر (للمالك)»: نسخة احتياطية من Supabase نفسه (٢١ جدول: العمليات + الموظفين والصلاحيات + سجل النشاط/التدقيق + المطبعة) بتتنزّل JSON، بخلاف «نسخة احتياطية» القديمة اللي بتاخد النسخة المحلية على الجهاز (ناقصة وممكن فيها تغييرات لسه ما اتبعتتش). بتقرا صفحات ١٠٠٠ صف، ولو جدول فشل بتنزّل نسخة معلَّم عليها complete=false وتقولك أنهي جداول. للمالك وأونلاين بس. ⚠️ مفيش زر استرجاع ليها (للطوارئ، الاسترجاع بسكريبت). الخطة المجانية في Supabase **مفيهاش نسخ احتياطية تلقائية** — الزر ده بديل يدوي.]
@@ -2416,11 +2421,20 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
     <input id="login-pass" type="password" placeholder="كلمة السر" autocomplete="current-password">
     <button id="login-btn" onclick="__doLogin()">دخول</button>
     <div id="login-toggle" style="text-align:center;margin-top:12px;font-size:13px;color:#2563eb;cursor:pointer;font-weight:700" onclick="__toggleLoginMode()">مفيش حساب؟ اعمل حساب جديد</div>
+    <div id="company-badge" style="display:none;text-align:center;margin-top:10px;font-size:12px;color:#475569;font-weight:700"></div>
+    <div style="text-align:center;margin-top:8px;font-size:12px;color:#64748b;cursor:pointer;text-decoration:underline" onclick="__toggleCompanyPanel()">🔑 عندي كود عميل</div>
+    <div id="company-panel" style="display:none;margin-top:8px">
+      <input id="company-code" type="text" dir="ltr" placeholder="MC-0001-XXXXXX" autocomplete="off" style="text-transform:uppercase">
+      <button onclick="__applyCompanyCode('company-code','login-msg')">تفعيل الكود</button>
+    </div>
     <div id="login-msg"></div>
   </div>
   <div id="setup-box" style="display:none;background:#fff;border-radius:18px;padding:28px 24px;width:90%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.4)">
     <h2 style="margin:0 0 4px;font-size:20px;color:#0f172a;text-align:center">🔌 إعداد الاتصال</h2>
     <p style="margin:0 0 16px;font-size:13px;color:#64748b;text-align:center">أدخل بيانات مشروع Supabase الخاص بيك (مرة واحدة على الجهاز)</p>
+    <input id="setup-company-code" type="text" dir="ltr" placeholder="كود العميل (MC-0001-XXXXXX)" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;text-transform:uppercase">
+    <button onclick="__applyCompanyCode('setup-company-code','setup-msg')" style="width:100%;padding:13px;border:0;border-radius:10px;background:#0f172a;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:12px">تفعيل بالكود</button>
+    <div style="text-align:center;font-size:12px;color:#94a3b8;margin:4px 0 10px">— أو إدخال يدوي —</div>
     <input id="setup-url" type="url" dir="ltr" placeholder="https://xxxx.supabase.co" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px">
     <input id="setup-key" type="text" dir="ltr" placeholder="المفتاح العام (anon / publishable)" style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px">
     <button onclick="__saveSetup()" style="width:100%;padding:13px;border:0;border-radius:10px;background:#0f172a;color:#fff;font-weight:800;font-size:15px;cursor:pointer">حفظ وبدء</button>
@@ -4291,6 +4305,43 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
   }
 
   var __loginMode = 'signin';
+  // 🏢 v395 — كود العميل: الشركة بتتحدد بكود (MC-0001-XXXXXX) بيرجّع عنوان مشروع Supabase بتاعها من مشروع التراخيص (get_license).
+  function __hasOtherCompanyData(code){
+    try{
+      var cur=JSON.parse(localStorage.getItem('mc_company')||'null'); if(cur&&cur.code===code) return false;
+      for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k&&k.indexOf('mc8_cached_profile_')===0) return true; }
+    }catch(e){ window.__sw&&window.__sw(99,e); }
+    return false;
+  }
+  function __companyMsg(id,text,kind){
+    if(id==='login-msg'){ __showLoginMsg(text,kind==='ok'?'ok':'err'); return; }
+    var el=document.getElementById(id); if(el){ el.textContent=text; el.style.color=(kind==='ok')?'#16a34a':'#dc2626'; }
+  }
+  function __toggleCompanyPanel(){ var p=document.getElementById('company-panel'); if(p) p.style.display=(p.style.display==='block')?'none':'block'; }
+  async function __applyCompanyCode(inputId,msgId){
+    try{
+      var code=String((document.getElementById(inputId)||{}).value||'').trim().toUpperCase();
+      if(!/^MC-\d{4}-[A-Z0-9]{4,16}$/.test(code)){ __companyMsg(msgId,'❌ شكل الكود غلط. مثال: MC-0001-AB12CD','err'); return; }
+      var cfg=APP_CONFIG||{};
+      if(!cfg.licSbUrl||!cfg.licSbKey){ __companyMsg(msgId,'⚠️ خدمة أكواد العملاء مش متفعّلة على الرابط ده.','err'); return; }
+      if(navigator.onLine===false){ __companyMsg(msgId,'📡 محتاج إنترنت عشان تفعّل الكود.','err'); return; }
+      if(__hasOtherCompanyData(code)){ __companyMsg(msgId,'⛔ الجهاز/المتصفح ده فيه بيانات شركة تانية. افتح التطبيق في نافذة Incognito أو متصفح تاني، أو امسح بيانات الموقع الأول — عشان بيانات الشركتين ما تتخلطش.','err'); return; }
+      __companyMsg(msgId,'⏳ بنتحقق من الكود...','ok');
+      var lic=window.supabase.createClient(cfg.licSbUrl,cfg.licSbKey,{global:{fetch:__fetchWithTimeout}});
+      var r=await lic.rpc('get_license',{p_code:code});
+      if(r&&r.error){ __companyMsg(msgId,/too many/i.test(String(r.error.message||''))?'⛔ محاولات كتير غلط. استنى ١٠ دقايق وجرّب تاني.':'⚠️ مقدرناش نتحقق من الكود. جرّب تاني.','err'); return; }
+      var d=r&&r.data;
+      if(!d||!d.sb_url||!d.sb_key){ __companyMsg(msgId,'❌ الكود غلط أو مش موجود.','err'); return; }
+      if(d.status==='suspended'){ __companyMsg(msgId,'⛔ الاشتراك موقوف. كلّم اللي سلّمك التطبيق.','err'); return; }
+      if(d.status==='expired'){ __companyMsg(msgId,'⛔ الاشتراك منتهي. كلّم اللي سلّمك التطبيق.','err'); return; }
+      if(d.status && d.status!=='active'){ __companyMsg(msgId,'⛔ الكود مش شغّال حاليًا. كلّم اللي سلّمك التطبيق.','err'); return; }
+      localStorage.setItem('mc_company',JSON.stringify({code:code,sbUrl:d.sb_url,sbKey:d.sb_key,company_name:d.company_name||'',modules:d.modules||[],status:d.status||'active',expires_at:d.expires_at||null,savedAt:new Date().toISOString()}));
+      __companyMsg(msgId,'✅ اتفعّل: '+(d.company_name||'الشركة')+' — بنفتح التطبيق...','ok');
+      setTimeout(function(){ location.reload(); },900);
+    }catch(e){ window.__sw&&window.__sw(97,e); __companyMsg(msgId,'⚠️ حصل خطأ. جرّب تاني.','err'); }
+  }
+  function __applyCompanyBadge(){ try{ var c=APP_CONFIG.__company, b=document.getElementById('company-badge'); if(c&&b){ b.style.display='block'; b.textContent='🏢 '+(APP_CONFIG.__companyName||'')+' · '+c; } }catch(e){ window.__sw&&window.__sw(100,e); } }
+  __applyCompanyBadge();
   // 🔑 v394 — أول تشغيل: لو السيرفر مفيهوش مالك لسه، شاشة «حساب جديد» بتطلب «رمز التفعيل» والمشتري بيبقى هو المالك.
   // لو الدالة owner_exists مش موجودة على السيرفر (سيرفر قديم) بنفترض إن فيه مالك → السلوك القديم من غير أي تغيير.
   async function __checkFirstOwner(){
@@ -4298,14 +4349,14 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
       if(typeof sb==='undefined'||!sb||navigator.onLine===false) return;
       var r=await sb.rpc('owner_exists');
       window.__firstOwnerMode=!!(r&&!r.error&&r.data===false);
-      var cd=document.getElementById('login-code'); if(cd) cd.style.display=(__loginMode==='signup'&&window.__firstOwnerMode)?'block':'none';
-      if(window.__firstOwnerMode&&__loginMode==='signup') __showLoginMsg('🟢 أول تشغيل: التسجيل هنا هيخليك أنت «المالك». اكتب اسمك وإيميلك وكلمة سر، ورمز التفعيل اللي اتسلّمتلك.','ok');
+      var cd=document.getElementById('login-code'); if(cd) cd.style.display=(__loginMode==='signup'&&window.__firstOwnerMode&&!APP_CONFIG.__company)?'block':'none';
+      if(window.__firstOwnerMode&&__loginMode==='signup') __showLoginMsg(APP_CONFIG.__company?'🟢 أول تشغيل: سجّل بإيميلك (نفس اللي اتسجّل مع الاشتراك) وكلمة سر، وهتبقى «المالك».':'🟢 أول تشغيل: التسجيل هنا هيخليك أنت «المالك». اكتب اسمك وإيميلك وكلمة سر، ورمز التفعيل اللي اتسلّمتلك.','ok');
     }catch(e){ window.__firstOwnerMode=false; window.__sw&&window.__sw(96,e); }
   }
   function __toggleLoginMode(){
     __loginMode = (__loginMode==='signin') ? 'signup' : 'signin';
     document.getElementById('login-name').style.display = (__loginMode==='signup') ? 'block' : 'none';
-    var __cd=document.getElementById('login-code'); if(__cd) __cd.style.display=(__loginMode==='signup'&&window.__firstOwnerMode)?'block':'none';
+    var __cd=document.getElementById('login-code'); if(__cd) __cd.style.display=(__loginMode==='signup'&&window.__firstOwnerMode&&!APP_CONFIG.__company)?'block':'none';
     if(__loginMode==='signup') __checkFirstOwner();
     document.getElementById('login-btn').textContent = (__loginMode==='signup') ? 'إنشاء الحساب' : 'دخول';
     document.getElementById('login-toggle').textContent = (__loginMode==='signup') ? 'عندك حساب؟ سجّل دخول' : 'مفيش حساب؟ اعمل حساب جديد';
@@ -4436,7 +4487,7 @@ html.booting #login-box,html.booting #setup-box{display:none!important}
     var btn = document.getElementById('login-btn');
     if(!name || !email || !pass){ __showLoginMsg('اكتب الاسم والإيميل وكلمة السر', 'err'); return; }
     if(pass.length < 6){ __showLoginMsg('كلمة السر لازم 6 حروف على الأقل', 'err'); return; }
-    var __code=((document.getElementById('login-code')||{}).value||'').trim();
+    var __code=(APP_CONFIG.__company||((document.getElementById('login-code')||{}).value||'')).trim();
     if(window.__firstOwnerMode){
       btn.disabled = true;
       try{ var __ck=await sb.rpc('check_setup_code',{p_code:__code}); }catch(_e){ var __ck={error:_e}; }
@@ -5051,7 +5102,7 @@ async function __pullAllFromServer(){
         var res = await sb.from('business_state').upsert(payload);
         if(res.error){
           console.warn('فشل مزامنة '+b.key+':', res.error.message);
-          __reportError('فشل مزامنة "'+b.key+'"', res.error.message+(res.error.code?' (كود: '+res.error.code+')':''));
+          __bsReportFail('فشل مزامنة "'+b.key+'"', res.error);
           __queueForSync('__bizblob__', b.id, b.id);
         }else{
           __dequeueSync('__bizblob__', b.id);
@@ -5143,13 +5194,28 @@ async function __pullAllFromServer(){
     if(__settingsPushTimer) clearTimeout(__settingsPushTimer);
     __settingsPushTimer = setTimeout(__pushSettingsToServer, 1200);
   }
+  // ⚠️ v397 — رسالة خطأ 42501 على business_state كانت غامضة. دلوقتي لما السيرفر يرفض بـ42501 بنسأله فعليًا (getUser) هل الجلسة سليمة:
+  // مش سليمة → «سجّل خروج ودخول»، سليمة → «مشكلة صلاحيات RLS». ⚠️ لازم يفضل: متتقالش «الجلسة سليمة» إلا بعد getUser فعلي.
+  async function __bsFailMsg(err){
+    var code=err&&err.code, m=(err&&err.message)||'';
+    var base=m+(code?' (كود: '+code+')':'');
+    if(code!=='42501' && !/row-level security|permission denied/i.test(m)) return base;
+    try{
+      var u=await __raceTimeout(sb.auth.getUser(),3000);
+      if(u===__TIMED_OUT) return 'السيرفر رفض الكتابة ومقدرتش أتأكد من الجلسة (النت ضعيف) — التغييرات محفوظة عندك. '+base;
+      if(!(u&&u.data&&u.data.user)) return 'جلسة الدخول انتهت — سجّل خروج ثم ادخل تاني (التغييرات محفوظة عندك وهتتزامن). '+base;
+      return 'السيرفر رفض الكتابة رغم إن جلستك سليمة — غالبًا صلاحيات (RLS) على جدول business_state، بلّغ المالك. '+base;
+    }catch(e){ return base; }
+  }
+  window.__bsFailMsg=__bsFailMsg;
+  async function __bsReportFail(ctx, err){ __reportError(ctx, await __bsFailMsg(err)); }
   async function __pushSettingsToServer(){
     if(__bsWriteBlocked()) return; // ⚠️ v377
     if(!window.__currentProfile || typeof sb === 'undefined') return;
     if(__navOffline()){ __queueForSync('__settings__','settings','settings'); return; }
     try{
       var res = await sb.from('business_state').upsert({id:'settings', data:DB.settings||{}, updated_by:window.__currentProfile.id, updated_at:new Date().toISOString()});
-      if(res.error){ __reportError('فشل مزامنة الإعدادات', res.error.message); __queueForSync('__settings__','settings','settings'); }
+      if(res.error){ __bsReportFail('فشل مزامنة الإعدادات', res.error); __queueForSync('__settings__','settings','settings'); }
       else __dequeueSync('__settings__','settings');
     }catch(e){ __reportError('خطأ اتصال أثناء مزامنة الإعدادات', (e&&e.message)?e.message:String(e)); __queueForSync('__settings__','settings','settings'); }
   }
@@ -5165,7 +5231,7 @@ async function __pullAllFromServer(){
     if(__navOffline()){ __queueForSync('__archive__','archive','archive'); return; }
     try{
       var res = await sb.from('business_state').upsert({id:'archive', data:DB.archive||{}, updated_by:window.__currentProfile.id, updated_at:new Date().toISOString()});
-      if(res.error){ __reportError('فشل مزامنة الأرشيف', res.error.message); __queueForSync('__archive__','archive','archive'); }
+      if(res.error){ __bsReportFail('فشل مزامنة الأرشيف', res.error); __queueForSync('__archive__','archive','archive'); }
       else __dequeueSync('__archive__','archive');
     }catch(e){ __reportError('خطأ اتصال أثناء مزامنة الأرشيف', (e&&e.message)?e.message:String(e)); __queueForSync('__archive__','archive','archive'); }
   }
@@ -5181,7 +5247,7 @@ async function __pullAllFromServer(){
     if(__navOffline()){ __queueForSync('__mov_counter__','mov_counter','mov_counter'); return; }
     try{
       var res = await sb.from('business_state').upsert({id:'mov_counter', data:{value:DB.movCounter||0}, updated_by:window.__currentProfile.id, updated_at:new Date().toISOString()});
-      if(res.error){ __reportError('فشل مزامنة عداد التحركات', res.error.message); __queueForSync('__mov_counter__','mov_counter','mov_counter'); }
+      if(res.error){ __bsReportFail('فشل مزامنة عداد التحركات', res.error); __queueForSync('__mov_counter__','mov_counter','mov_counter'); }
       else __dequeueSync('__mov_counter__','mov_counter');
     }catch(e){ __reportError('خطأ اتصال أثناء مزامنة عداد التحركات', (e&&e.message)?e.message:String(e)); __queueForSync('__mov_counter__','mov_counter','mov_counter'); }
   }
@@ -5483,7 +5549,7 @@ async function __pushBlobSafe(id){
       if(res.error){
         console.warn('فشل مزامنة السكراب مع السيرفر:', res.error.message);
         setSyncStatus('⚠️ فشل مزامنة السكراب','#dc2626');
-        __reportError('فشل مزامنة السكراب', res.error.message+(res.error.code?' (كود: '+res.error.code+')':''));
+        __bsReportFail('فشل مزامنة السكراب', res.error);
         __queueForSync('__scrap__', 'scrap_machines', 'scrap_machines');
         return;
       }
@@ -6201,7 +6267,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=394;
+var APP_VERSION=397;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -27294,6 +27360,32 @@ async function __acctSavePass(){
     showToast('✅ اتغيّرت كلمة السر — استخدم الجديدة المرة الجاية','#16a34a'); __acctShow('');
   }catch(e){ showToast('❌ فشل تغيير كلمة السر','#dc2626'); __acctBusy('acct-pass-save',false,'حفظ كلمة السر'); }
 }
+
+// 🔁 v396 — إعادة إرسال «الطرف» (party_type/party_name) في المصاريف مرة واحدة بعد ما العمودين يتضافوا على السيرفر.
+// المشكلة: الأعمدة دي كانت ناقصة على السيرفر فالتطبيق كان بيحذفها من الإرسال ويحتفظ بيها على الجهاز بس.
+// بعد تشغيل add_expenses_party_columns.sql بيبعتها تلقائيًا مرة واحدة لكل جهاز. لو العمود لسه ناقص بيستنى ويعيد المحاولة (٦ دقايق بالكتير).
+var __partyTries=0;
+async function __repushPartyTick(){
+  try{
+    if(LS.get('mc8_party_repush_v396',false)) return;
+    if(++__partyTries>12) return;
+    var ready=(typeof sb!=='undefined'&&sb&&window.__currentProfile&&navigator.onLine!==false&&typeof DB!=='undefined'&&Array.isArray(DB.expenses));
+    if(!ready){ setTimeout(__repushPartyTick,30000); return; }
+    var rows=DB.expenses.filter(function(x){ return x&&(x.party_type||x.party_name); });
+    if(!rows.length){ LS.set('mc8_party_repush_v396',true); return; }
+    var pr=await sb.from('expenses').select('party_name').limit(1);
+    if(pr&&pr.error){ setTimeout(__repushPartyTick,30000); return; }
+    if(!__hasPerm('expenses','can_update')){ return; }
+    var ok=0,fail=0;
+    for(var i=0;i<rows.length;i++){
+      var x=rows[i];
+      try{ var r=await __pushRowToServer('expenses',{id:x.id,party_type:x.party_type||null,party_name:x.party_name||null},{full:x}); if(r) ok++; else fail++; }catch(e){ fail++; window.__sw&&window.__sw(102,e); }
+    }
+    if(!fail){ LS.set('mc8_party_repush_v396',true); if(ok) showToast('✅ اتبعتت بيانات «الطرف» في المصاريف للسيرفر ('+ok+')','#16a34a'); }
+    else setTimeout(__repushPartyTick,30000);
+  }catch(e){ window.__sw&&window.__sw(101,e); }
+}
+setTimeout(__repushPartyTick,25000);
 
 // ⚠️ v308 — استيراد النسخ الاحتياطية بقى آمن: فحص كامل للملف قبل أي استبدال، رفض الملف بالكامل لو فيه خلل، نسخة أمان من البيانات الحالية قبل الاستبدال،
 // استعادة كل أقسام DB اللي بيصدّرها exportBackup (كانت ناقصة: part_withdrawals / schedule / suppliers...)، تراجع تلقائي لو الحفظ المحلي ما اتأكدش، ومفيش نجاح قبل التحقق.
