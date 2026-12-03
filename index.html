@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v397</title>
+<title>مركز الصيانة v398</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v397 — ٢٠ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v398 — ٢٠ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -229,6 +229,7 @@ document.addEventListener('DOMContentLoaded',function(){
 v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v398: [💸 شاشة «تسجيل مصروف مدفوع» اتعمل لها ترتيب جديد (الشكل والترتيب بس): مبلغ كبير فوق • كل حقل في صف واحد (الاسم يمين والقيمة شمال) بدل العناوين الطويلة • «عنوان رئيسي جديد» اتخبّى ورا زرار ＋ • الملاحظات سطر واحد • الجهة والتاريخ في صفوف مضغوطة • أزرار الحفظ ثابتة تحت الشاشة. ⚠️ لازم يفضل: الـids (exp-amount/exp-type/exp-new-type/exp-employee/exp-pay-kind/exp-sub/exp-sub-chips/exp-party-type/exp-party/exp-note/exp-by/exp-date) زي ما هي لأن saveExpense وonExpCatChange بيقروها، ومنطق الحفظ ما اتغيّرش.]
 v397: [🔐 خطأ 42501 على business_state (إعدادات/أرشيف/عداد التحركات/blobs/سكراب): الرسالة بقت دقيقة — بنسأل السيرفر فعليًا (getUser): لو الجلسة منتهية «سجّل خروج ودخول»، لو سليمة «مشكلة صلاحيات RLS بلّغ المالك»، لو النت ضعيف بتقول كده. من غير أي تغيير في منطق المزامنة أو الطابور. ⚠️ لازم يفضل: متتقالش «الجلسة سليمة» إلا بعد getUser فعلي (window.__bsFailMsg).]
 v396: [🔁 تنبيه «عمود ناقص في expenses: party_name، party_type»: العمودين ما كانوش موجودين على السيرفر فالتطبيق كان بيحذفهم من الإرسال ويحتفظ بيهم على الجهاز بس (يعني بيانات «الطرف» في المصاريف ما كانتش بتتزامن ولا بتتسجّل في أي نسخة من السيرفر). الإصلاح على السيرفر: add_expenses_party_columns.sql (عمودين text). والتطبيق دلوقتي بيعيد إرسالهم مرة واحدة لكل جهاز تلقائيًا بعد ما العمودين يتضافوا (بيفحص الأول بـselect، ولو لسه ناقصين بيستنى ويعيد المحاولة)، ويعلّم mc8_party_repush_v396. ⚠️ لازم يفضل: أي حقل جديد بيتضاف لصف في جدول متزامن لازم يتضاف كعمود في السيرفر (master_schema.sql + ملف add_*.sql) في نفس التحديث.]
 v395: [🏢 كود العميل (المرحلة ٣ من الخطة): رابط واحد لكل العملاء. في شاشة الدخول لينك «🔑 عندي كود عميل» (وفي شاشة إعداد الاتصال خانة كود) — الكود MC-0001-XXXXXX بيتسأل عنه مشروع التراخيص (get_license، مفتاح عام فقط) فيرجّع عنوان مشروع Supabase بتاع الشركة، ويتحفظ في mc_company ويأخد أولوية على config.js (الجهاز اللي مفيهوش كود بيشتغل زي ما كان بالظبط). حماية: لو الجهاز فيه بيانات شركة تانية (mc8_cached_profile_*) الكود الجديد بيتمنع عشان البيانات ما تتخلطش. أول مالك: لو السيرفر مفيهوش مالك، التسجيل بيستخدم كود الشركة تلقائيًا ويتحقق إن الإيميل هو owner_email (setup_first_owner.sql). خدمة الأكواد بتحتاج licSbUrl وlicSbKey في config.js. ⏭️ لسه: فرض الإيقاف من السيرفر، فترة سماح أوفلاين، عرض الأقسام حسب modules. ⚠️ لازم يفضل: الجهاز المفعّل بكود شركة ما يتحوّلش لشركة تانية من غير مسح بياناته.]
@@ -2136,6 +2137,30 @@ body.ls-compact #sales-list .card.lc-open .lc-x.lc-f{display:flex!important}
 .modal-title{font-size:17px;font-weight:800;color:#0f172a}
 .modal-close{background:#f1f5f9;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:15px}
 .modal-actions{display:flex;gap:8px;margin-top:8px}
+/* v398 — شاشة المصروف المضغوطة */
+.xf-hint{font-size:11.5px;color:#ea580c;background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:6px 10px;margin-bottom:8px}
+.xf-amt{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0 10px;border-bottom:2px solid #e2e8f0;margin-bottom:2px}
+.xf-amt input{width:60%;max-width:220px;text-align:center;font-size:30px;font-weight:800;border:none;background:transparent;outline:none;font-family:inherit;color:#0f172a;padding:4px}
+.xf-amt span{font-size:14px;font-weight:800;color:#64748b}
+.xf-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f7}
+.xf-row.xf-blk{align-items:flex-start}
+.xf-l{flex:0 0 74px;font-size:12px;font-weight:800;color:#64748b;line-height:1.3}
+.xf-c{flex:1;min-width:0}
+.xf-c input,.xf-c select,.xf-c textarea{width:100%;box-sizing:border-box;padding:9px 10px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;font-family:inherit;background:#f8fafc;outline:none;direction:rtl;margin:0}
+.xf-c textarea{resize:none;min-height:38px}
+.xf-two{display:flex;gap:6px;align-items:center}
+.xf-two select{flex:1;min-width:0}
+.xf-plus{flex:0 0 38px;height:38px;border:none;border-radius:10px;background:#64748b;color:#fff;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit}
+.xf-newrow{gap:6px;margin:6px 0}
+.xf-newrow input{flex:1;min-width:0;padding:9px 10px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:13px;font-family:inherit;background:#f8fafc;direction:rtl}
+.xf-newrow button{background:#64748b;color:#fff;border:none;border-radius:10px;padding:0 12px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.xf-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.xf-chips:empty{display:none}
+.xf-box{background:#f8fafc;border-radius:10px;padding:0 8px;margin:4px 0}
+.xf-date .field{margin:0}
+.xf-date .field label{display:none}
+.xf-bar{position:sticky;bottom:0;background:#fff;padding:8px 0 calc(6px + env(safe-area-inset-bottom));margin-top:10px;z-index:3;box-shadow:0 -6px 12px rgba(15,23,42,.06)}
+.xf-bar .btn{flex:1;min-width:0}
 #confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;display:none;align-items:center;justify-content:center;padding:24px}
 #confirm-overlay.open{display:flex}
 #confirm-box{background:#fff;border-radius:18px;padding:22px;width:100%;max-width:300px;direction:rtl;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
@@ -6267,7 +6292,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=397;
+var APP_VERSION=398;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -16511,45 +16536,41 @@ function openExpenseModal(prefill){
   var catNames=Object.keys(cats);
   var defaultCat=(prefill&&prefill.type&&catNames.indexOf(prefill.type)!==-1)?prefill.type:(catNames.indexOf('انتقالات')!==-1?'انتقالات':catNames[0]);
   document.getElementById('modal-body').innerHTML=
-    '<div style="background:#fff7ed;border-radius:10px;padding:9px 12px;margin-bottom:12px;font-size:12px;color:#ea580c;border:1.5px solid #fed7aa">'+
-    '💡 سجّل هنا المبالغ المدفوعة فعلاً — الرواتب والمصاريف الدورية تجدها في الحسابات</div>'+
+    '<div class="xf-hint">💡 سجّل المبالغ المدفوعة فعلاً — الرواتب والمصاريف الدورية في الحسابات</div>'+
+    // ⚠️ v398 — شاشة المصروف: صفوف مضغوطة (الاسم يمين / القيمة شمال) + مبلغ كبير فوق + شريط حفظ ثابت تحت. كل الـids والدوال زي ما هي (saveExpense بيقراها) — ممنوع تتغيّر الـids.
+    '<div class="xf-amt"><input id="exp-amount" type="number" step="any" inputmode="decimal" placeholder="0" value="'+esc(prefill&&prefill.amount!=null?prefill.amount:'')+'"><span>ج.م</span></div>'+
 
-    fld('exp-amount','المبلغ المدفوع (ج)','number',prefill?prefill.amount:'','',true)+
+    '<div class="xf-row"><div class="xf-l">العنوان<span class="required">*</span></div><div class="xf-c xf-two">'+
+    '<select id="exp-type" onchange="onExpCatChange()">'+_expTitleOptionsHtml(defaultCat)+'</select>'+ // ⚠️ v341 — مجموعات: مفضلة / الأكثر استخدامًا / الباقي
+    '<button type="button" class="xf-plus" title="عنوان جديد" onclick="var x=document.getElementById(\'xf-newrow\');x.style.display=(x.style.display===\'none\')?\'flex\':\'none\'">＋</button></div></div>'+
+    '<div id="xf-newrow" class="xf-newrow" style="display:none">'+
+    '<input id="exp-new-type" type="text" placeholder="عنوان رئيسي جديد..." autocomplete="off">'+
+    '<button type="button" onclick="addExpType()">حفظ العنوان</button></div>'+
+    (window.__isOwner?'<div style="text-align:left;margin:2px 0 4px"><a href="#" onclick="closeModal();openExpCatManager();return false" style="font-size:11.5px;color:#1d4ed8;font-weight:800">🗂️ إدارة العناوين والفروع</a></div>':'')+
 
-    '<div class="field"><label>العنوان الرئيسي<span class="required">*</span></label>'+
-    '<select id="exp-type" onchange="onExpCatChange()" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit">'+
-    _expTitleOptionsHtml(defaultCat)+ // ⚠️ v341 — مجموعات: مفضلة / الأكثر استخدامًا / الباقي
-    '</select></div>'+
-
-    '<div style="display:flex;gap:6px;margin-bottom:12px">'+
-    '<input id="exp-new-type" type="text" placeholder="عنوان رئيسي جديد..." style="flex:1;padding:9px 12px;border:2px solid #e2e8f0;border-radius:9px;font-size:13px;font-family:inherit;background:#f8fafc;outline:none;direction:rtl">'+
-    '<button onclick="addExpType()" style="background:#64748b;color:#fff;border:none;border-radius:9px;padding:9px 13px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">+ عنوان</button>'+
-    '</div>'+
-    (window.__isOwner?'<div style="margin:-6px 0 12px;text-align:left"><a href="#" onclick="closeModal();openExpCatManager();return false" style="font-size:11.5px;color:#1d4ed8;font-weight:800">🗂️ إدارة العناوين والفروع (تعديل / دمج / حذف)</a></div>':'')+
-
-    '<div id="exp-employee-wrap" style="display:none;margin-bottom:12px">'+
-    '<div class="field" style="margin:0"><label>👤 الموظف</label>'+
-    '<select id="exp-employee" onchange="onExpEmployeeChange()" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit">'+
+    '<div id="exp-employee-wrap" class="xf-box" style="display:none">'+
+    '<div class="xf-row"><div class="xf-l">👤 الموظف</div><div class="xf-c"><select id="exp-employee" onchange="onExpEmployeeChange()">'+
     '<option value="">— اختر موظف —</option>'+
     (DB.accounts.employees||[]).filter(function(e){return e.active!==false;}).map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+' ('+fmt(e.salary)+'/شهر)</option>';}).join('')+
-    '</select></div>'+
-    // ⚠️ v244 — الراتب من فورم المصروفات كان بيتسجل مصروف عادي منفصل ومش بيتخصم من الراتب الأساسي.
-    // دلوقتي لازم تختار: سلفة (تتخصم أوتوماتيك من صرفة الراتب — الافتراضي) أو مكافأة (فوق الراتب).
-    '<div class="field" style="margin:10px 0 0"><label>نوع الصرف للموظف</label>'+
-    '<select id="exp-pay-kind" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit">'+
-    '<option value="advance">💵 سلفة — تتخصم من راتبه الأساسي آخر الشهر</option>'+
-    '<option value="bonus">🎁 مكافأة / حافز — بتتضاف فوق الراتب</option></select></div></div>'+
+    '</select></div></div>'+
+    // ⚠️ v244 — لازم تختار: سلفة (تتخصم من صرفة الراتب — الافتراضي) أو مكافأة (فوق الراتب).
+    '<div class="xf-row"><div class="xf-l">نوع الصرف</div><div class="xf-c"><select id="exp-pay-kind">'+
+    '<option value="advance">💵 سلفة — تتخصم من الراتب</option>'+
+    '<option value="bonus">🎁 مكافأة — فوق الراتب</option></select></div></div></div>'+
 
-    '<div class="field"><label>الفرع (تفصيل اختياري)</label>'+
-    '<div id="exp-sub-chips" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px"></div>'+
-    '<input id="exp-sub" type="text" placeholder="مثال: مكافآت، كهرباء..." autocomplete="off" value="'+esc(prefill?prefill.sub||'':'')+'" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit;background:#f8fafc;outline:none;direction:rtl"></div>'+
+    '<div class="xf-row xf-blk"><div class="xf-l">الفرع</div><div class="xf-c">'+
+    '<div id="exp-sub-chips" class="xf-chips"></div>'+
+    '<input id="exp-sub" type="text" placeholder="تفصيل اختياري: مكافآت، كهرباء..." autocomplete="off" value="'+esc(prefill?prefill.sub||'':'')+'"></div></div>'+
 
-    '<div class="field"><label>🏷️ الجهة (اختياري) — الموظف / المورد / العميل اللي المصروف بخصوصه</label><div style="display:flex;gap:6px"><select id="exp-party-type" onchange="_expPartyChange()" style="flex:0 0 36%;padding:10px 8px;border:2px solid #e2e8f0;border-radius:11px;font-size:13px;font-family:inherit"><option value="">من غير</option><option value="employee">👷 موظف</option><option value="supplier">🏭 مورد</option><option value="customer">👤 عميل</option></select><input id="exp-party" list="exp-party-list" type="text" placeholder="اكتب أو اختار الاسم" autocomplete="off" style="display:none;flex:1;min-width:0;padding:10px 12px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit;direction:rtl"><datalist id="exp-party-list"></datalist></div></div>'+
-    '<div class="field"><label>ملاحظات</label>'+
-    '<textarea id="exp-note" rows="2" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit;direction:rtl;resize:none;background:#f8fafc;outline:none">'+esc(prefill?prefill.note||'':'')+'</textarea></div>'+
-    (window.__isOwner?'<div class="field"><label>👤 المصروف ده على حساب موظف (اختياري)</label><select id="exp-by" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit"><option value="">أنا (على حسابي)</option>'+(DB.accounts.employees||[]).filter(function(e){return e.linked_profile_id;}).map(function(e){return '<option value="'+e.linked_profile_id+'">'+esc(e.name)+'</option>';}).join('')+'</select></div>':'')+
-    dateField('exp-date','📅 التاريخ',(prefill&&prefill.date)?prefill.date:null)+
-    '<div class="modal-actions">'+
+    '<div class="xf-row"><div class="xf-l">🏷️ الجهة</div><div class="xf-c xf-two">'+
+    '<select id="exp-party-type" onchange="_expPartyChange()" style="flex:0 0 38%"><option value="">من غير</option><option value="employee">👷 موظف</option><option value="supplier">🏭 مورد</option><option value="customer">👤 عميل</option></select>'+
+    '<input id="exp-party" list="exp-party-list" type="text" placeholder="اكتب أو اختار الاسم" autocomplete="off" style="display:none;flex:1;min-width:0"><datalist id="exp-party-list"></datalist></div></div>'+
+
+    '<div class="xf-row"><div class="xf-l">📅 التاريخ</div><div class="xf-c xf-date">'+dateField('exp-date','',(prefill&&prefill.date)?prefill.date:null)+'</div></div>'+
+
+    '<div class="xf-row"><div class="xf-l">ملاحظات</div><div class="xf-c"><textarea id="exp-note" rows="1" placeholder="اختياري">'+esc(prefill?prefill.note||'':'')+'</textarea></div></div>'+
+    (window.__isOwner?'<div class="xf-row"><div class="xf-l">👤 على حساب</div><div class="xf-c"><select id="exp-by"><option value="">أنا (على حسابي)</option>'+(DB.accounts.employees||[]).filter(function(e){return e.linked_profile_id;}).map(function(e){return '<option value="'+e.linked_profile_id+'">'+esc(e.name)+'</option>';}).join('')+'</select></div></div>':'')+
+    '<div class="modal-actions xf-bar">'+
     ((prefill&&prefill.editId)?
       '<button class="btn btn-orange btn-full" onclick="__runOnce(this,function(){return saveExpense(true,'+jsStr(prefill.editId)+')})">💾 حفظ التعديل</button>'+
       '<button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>'
