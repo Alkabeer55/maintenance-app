@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v398</title>
+<title>مركز الصيانة v401</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v398 — ٢٠ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v401 — ٢١ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -217,6 +217,15 @@ document.addEventListener('DOMContentLoaded',function(){
         ط) ⚠️ v348 — دمج الأصناف (execMergeProducts): إعادة الربط بتعدّي على __mergeCollect (أي productId/product_id في الجداول المذكورة في __MERGE_REF_COLS + settings.bundles) — ممنوع ترجع لحلقات يدوية لكل جدول.
            أي جدول/بلوب جديد بيخزّن مرجع لصنف لازم يتضاف في __MERGE_REF_COLS. الدمج ممنوع لو صنف أمانة أو مربوط بدفعة مستثمر. «تراجع آخر دمج» (undoLastMerge) نقطته في localStorage على نفس الجهاز بس.
            البحث في الفاتورة بيدوّر في aliases كمان (الأسماء اللي اتحفظت من الدمج).
+    45) ⚠️ v398–v401 — قرارات المصروفات والسبحة (من صاحب المشروع، وبتسبق بند 37-ج في المصروفات بس):
+        أ) فورم «تسجيل مصروف» = صفوف مضغوطة (الاسم يمين/القيمة شمال) + شريط حفظ ثابت. الـids ثابتة ومحدش يغيّرها: exp-amount/exp-type/exp-new-type/exp-employee/exp-pay-kind/exp-sub/exp-sub-chips/exp-party-type/exp-party/exp-note/exp-by/exp-date.
+        ب) «الجهة» اتشالت من الشاشة بس حقولها مخفية وبتتحفظ (بند 43) — ممنوع تتمسح من الحفظ عشان المصاريف القديمة.
+        ج) زرار ＋ في المصروفات: ضغطة = فورم مصروف، ضغطة ٥ ثواني = فورم التزام شهري (بدل القايمة الصغيرة في 37-ج). ممنوع نرجّع القايمة من غير طلبه.
+        د) الالتزام الثابت = نفس فورم المصروف، بيتسجّل في DB.accounts.fixed_expenses بنفس شكل saveFixedExp (name=العنوان، category=الفرع، note) — saveFixedFromForm للمالك بس.
+        هـ) الملاحظة الجاهزة لكل (عنوان+فرع) = DB.settings.expSubNotes (بتتزامن). عنوان «رواتب»: الفروع = أسماء الموظفين + كارت الراتب (_expSalInfo).
+        و) إدارة العناوين لما تتفتح من فورم المصروف بتنادي openExpCatManager(true) عشان تقفل وترجع للفورم (window.__onModalClose).
+        ز) السبحة (part_54.js) محلية عمدًا (LS mc8_tasbih) — عدّاد كل ضغطة مش لازم يتزامن ولا يكتب في DB.
+        ح) ⚠️ تذكير بند 38-٢: أي شاشة هتتعاد تصميمها لازم بديلين مرسومين + أسئلة قرار + اتفاق قبل التعديل. (شاشة المصروف v398 اتعملت من صورة مرجعية من صاحب المشروع من غير بديلين — لو عايز نعدّلها نرجع لبند 38.)
     44) ⚠️ v356 — المرتجع = سجل في DB.sales بسالب (is_return/total<0، دالة _isReturnSale): ممنوع تحسب عدد/آخر بيع/حالة من غير ما تستثنيه، وممنوع تعدّله (بيتلغى بس _deleteReturn). خصم الدين بمرتجع = payment فيه non_cash:true ولازم أي قارئ كاش من payments يستثنيه. تعديل سعر شراء قديم = لقدّام بس مع إنذار (_purchPriceChanges). «معاك» لمستثمر بضاعة حقيقي = _rmWithUsActual (بضاعته المسجّلة بس).
     43) ⚠️ v355 — الجهة في المصروف (party_type/party_name) تتحفظ في كل مسارات الحفظ (إضافة/تعديل/راتب). الوضع الليلي = فلتر على <html> (class dark) — ممنوع تحط لون ثابت على position:fixed بدون اختبار الوضع الليلي. السحب بين الأقسام بيتجاهل الحقول والجداول والنوافذ. تقرير المهندسين قراءة بس.
     42) ⚠️ v354 — الراكد = _stockIdle/isDeadStock بس (مدة القطع deadStockDays والماكينات deadMachineDays، آخر نشاط = بيع أو توريد). ممنوع تحسب راكد من آخر بيع لوحده. نصيب مستثمر البضاعة = ربح القطع الفعلي × (رأس ماله ÷ المخزون) × نسبته — ممنوع دوران سنوي ÷ ١٢. أي عرض لنصيب الشريك لازم يعدّي على _pcPartnerShare.
@@ -229,6 +238,9 @@ document.addEventListener('DOMContentLoaded',function(){
 v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v401: [📿 السبحة جوه التطبيق (قسم «إيماني» ← «السبحة (عدّاد التسبيح)»، على فكرة موقع tasbih.org): دوس في أي مكان على الدايرة فالعدّ يزيد واحد • هدف جاهز (٣٣/٩٩/١٠٠/١٠٠٠) أو رقم حر، وحلقة تقدّم، واهتزاز مختلف لما تكمّل الهدف وعدّاد دورات • ٧ أذكار جاهزة + «＋ ذكر» تضيف ذكرك، ولكل ذكر عدّه وهدفه وإجماليه • عدّاد «النهارده» بيتصفّر مع كل يوم جديد • تراجع −١ وتصفير بتأكيد (الإجمالي بيفضل) • اهتزاز/صامت • العدّ بيتحفظ لوحده على الجهاز (LS: mc8_tasbih) ومفيش أي كتابة في قاعدة البيانات ولا طلبات للسيرفر مع كل ضغطة. ملف جديد part_54.js. ⚠️ لازم يفضل: السبحة محلية بس ومتبقاش تكتب في DB. • (إضافة) قايمة «المصاريف الثابتة» (دفع سريع) بقت بتعرض الفرع جنب العنوان (‹ كهرباء) عشان ٤ التزامات بنفس الاسم يتفرقوا. • الدستور: بند ٤٥ جديد بقرارات المصروفات.]
+v400: [📌 المصروف الثابت: (١) زرار ＋ في المصروفات: ضغطة عادية = فورم مصروف جديد على طول (اتشالت القايمة)، وضغطة مطوّلة ٥ ثواني (الدايرة بتتملي) = فورم «التزام شهري» • (٢) فورم الالتزام هو نفس فورم المصروف بالظبط (عنوان/فرع/ملاحظة جاهزة) من غير تاريخ ولا «على حساب» + اختيار ثابت/متغير، وبيتسجّل في DB.accounts.fixed_expenses بنفس الشكل القديم (name=العنوان وcategory=الفرع) فالدفع والتقارير والزيادة الدورية شغالة زي ما هي • (٣) المتبقي من الالتزامات موجود في الحسابات (كارت «لسه معلّق من التزام الشهر»). ⚠️ لازم يفضل: saveFixedFromForm بتكتب نفس حقول saveFixedExp القديمة، وزرار ＋ ما يرجعش قايمة.]
+v399: [💸 شاشة المصروف — الدفعة التانية: (١) «إدارة العناوين والفروع» لما تقفلها (إغلاق أو ✕) ترجع لفورم المصروف بدل ما تطلّعك بره الشاشة (closeModal بقى فيه window.__onModalClose) • (٢) الملحوظة اللي فوق اتحوّلت لزرار ⓘ صغير بيفتح الشرح • (٣) «الجهة» اتشالت من الشاشة (الحقول مخفية والبيانات القديمة بتتحفظ زي ما هي عند التعديل) • (٤) ملاحظة جاهزة لكل (عنوان + فرع): آخر ملاحظة اتكتبت بتتقترح لما تختار الفرع (DB.settings.expSubNotes) • (٥) عنوان «رواتب»: الفروع هي أسماء الموظفين، وبيظهر كارت: الأساسي / اتسحب / باقي من الأساسي / مكافآت للشهر الهجري الحالي. ⚠️ لازم يفضل: الـids القديمة (exp-party-type وexp-party) تفضل موجودة مخفية، وكل مكان يفتح إدارة العناوين من فورم يمرّر true. لسه: المصروف الثابت + زرار ＋ بالضغطة الطويلة + الصفحة الأساسية للمصروفات.]
 v398: [💸 شاشة «تسجيل مصروف مدفوع» اتعمل لها ترتيب جديد (الشكل والترتيب بس): مبلغ كبير فوق • كل حقل في صف واحد (الاسم يمين والقيمة شمال) بدل العناوين الطويلة • «عنوان رئيسي جديد» اتخبّى ورا زرار ＋ • الملاحظات سطر واحد • الجهة والتاريخ في صفوف مضغوطة • أزرار الحفظ ثابتة تحت الشاشة. ⚠️ لازم يفضل: الـids (exp-amount/exp-type/exp-new-type/exp-employee/exp-pay-kind/exp-sub/exp-sub-chips/exp-party-type/exp-party/exp-note/exp-by/exp-date) زي ما هي لأن saveExpense وonExpCatChange بيقروها، ومنطق الحفظ ما اتغيّرش.]
 v397: [🔐 خطأ 42501 على business_state (إعدادات/أرشيف/عداد التحركات/blobs/سكراب): الرسالة بقت دقيقة — بنسأل السيرفر فعليًا (getUser): لو الجلسة منتهية «سجّل خروج ودخول»، لو سليمة «مشكلة صلاحيات RLS بلّغ المالك»، لو النت ضعيف بتقول كده. من غير أي تغيير في منطق المزامنة أو الطابور. ⚠️ لازم يفضل: متتقالش «الجلسة سليمة» إلا بعد getUser فعلي (window.__bsFailMsg).]
 v396: [🔁 تنبيه «عمود ناقص في expenses: party_name، party_type»: العمودين ما كانوش موجودين على السيرفر فالتطبيق كان بيحذفهم من الإرسال ويحتفظ بيهم على الجهاز بس (يعني بيانات «الطرف» في المصاريف ما كانتش بتتزامن ولا بتتسجّل في أي نسخة من السيرفر). الإصلاح على السيرفر: add_expenses_party_columns.sql (عمودين text). والتطبيق دلوقتي بيعيد إرسالهم مرة واحدة لكل جهاز تلقائيًا بعد ما العمودين يتضافوا (بيفحص الأول بـselect، ولو لسه ناقصين بيستنى ويعيد المحاولة)، ويعلّم mc8_party_repush_v396. ⚠️ لازم يفضل: أي حقل جديد بيتضاف لصف في جدول متزامن لازم يتضاف كعمود في السيرفر (master_schema.sql + ملف add_*.sql) في نفس التحديث.]
@@ -2142,6 +2154,8 @@ body.ls-compact #sales-list .card.lc-open .lc-x.lc-f{display:flex!important}
 .xf-amt{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 0 10px;border-bottom:2px solid #e2e8f0;margin-bottom:2px}
 .xf-amt input{width:60%;max-width:220px;text-align:center;font-size:30px;font-weight:800;border:none;background:transparent;outline:none;font-family:inherit;color:#0f172a;padding:4px}
 .xf-amt span{font-size:14px;font-weight:800;color:#64748b}
+.xf-amt{position:relative}
+.xf-i{position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;color:#64748b;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1;padding:0}
 .xf-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f7}
 .xf-row.xf-blk{align-items:flex-start}
 .xf-l{flex:0 0 74px;font-size:12px;font-weight:800;color:#64748b;line-height:1.3}
@@ -6292,7 +6306,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=398;
+var APP_VERSION=401;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -8074,6 +8088,7 @@ function __overlayTap(){
 function openModal(){
   try{var _ov0=document.getElementById('modal-overlay');if(_ov0&&!_ov0.classList.contains('open'))__modalDirty=false;}catch(e){}document.getElementById('modal-overlay').classList.add('open');setTimeout(__fitModalToViewport,50);}
 function closeModal(){
+  var __oc=window.__onModalClose;window.__onModalClose=null; // ⚠️ v399 — كول-باك بعد القفل (الرجوع لفورم المصروف من إدارة العناوين)
   __modalDirty=false;
   __modalStack=[];__modalCur=null;try{window.__formGuardReset&&window.__formGuardReset();}catch(e){} // v252/v255
   document.getElementById('modal-overlay').classList.remove('open');
@@ -8083,6 +8098,7 @@ function closeModal(){
   // بدل ما يحفظ، المتغير ده كان بيفضل عالق. لو فتح أي فاتورة تانية غير مرتبطة بعد
   // كده وحفظها، كان هيقفل العطل القديم غلط بالغلط. تنظيفه هنا آمن مع كل المودالات.
   _saleFromMovementId=null;
+  if(typeof __oc==='function'){ setTimeout(__oc,30); }
 }
 // ⚠️ v206 — إصلاح مركزي واحد بيغطي عشرات الأزرار دفعة واحدة: confirmAction (المستخدمة في
 // كل تأكيدات الحذف/الإغلاق/الدمج تقريبًا في التطبيق) مكنش فيها أي حماية من ضغطتين سريعتين
@@ -16531,14 +16547,15 @@ function addExpSubcategory(cat,sub){
 
 // ===== مصروف سريع (مدفوع فعلاً) =====
 function openExpenseModal(prefill){
-  document.getElementById('modal-title').textContent=(prefill&&prefill.editId)?'✏️ تعديل مصروف':(prefill?'💸 نسخ مصروف سابق':'💸 تسجيل مصروف مدفوع');
+  var __fx=!!(prefill&&prefill.fixedMode); // ⚠️ v400 — وضع «التزام شهري»: نفس فورم المصروف بالظبط، بس بيتسجّل كالتزام بدل مصروف مدفوع
+  document.getElementById('modal-title').textContent=__fx?'📌 التزام شهري ثابت':((prefill&&prefill.editId)?'✏️ تعديل مصروف':(prefill?'💸 نسخ مصروف سابق':'💸 تسجيل مصروف مدفوع'));
   var cats=getExpCategories();
   var catNames=Object.keys(cats);
   var defaultCat=(prefill&&prefill.type&&catNames.indexOf(prefill.type)!==-1)?prefill.type:(catNames.indexOf('انتقالات')!==-1?'انتقالات':catNames[0]);
   document.getElementById('modal-body').innerHTML=
-    '<div class="xf-hint">💡 سجّل المبالغ المدفوعة فعلاً — الرواتب والمصاريف الدورية في الحسابات</div>'+
+    '<div id="xf-help" class="xf-hint" style="display:none">💡 سجّل هنا المبالغ المدفوعة فعلاً. الرواتب والمصاريف الدورية تجدها في الحسابات.</div>'+
     // ⚠️ v398 — شاشة المصروف: صفوف مضغوطة (الاسم يمين / القيمة شمال) + مبلغ كبير فوق + شريط حفظ ثابت تحت. كل الـids والدوال زي ما هي (saveExpense بيقراها) — ممنوع تتغيّر الـids.
-    '<div class="xf-amt"><input id="exp-amount" type="number" step="any" inputmode="decimal" placeholder="0" value="'+esc(prefill&&prefill.amount!=null?prefill.amount:'')+'"><span>ج.م</span></div>'+
+    '<div class="xf-amt"><button type="button" class="xf-i" title="شرح" onclick="var e=document.getElementById(\'xf-help\');e.style.display=(e.style.display===\'none\')?\'block\':\'none\'">ⓘ</button><input id="exp-amount" type="number" step="any" inputmode="decimal" placeholder="0" value="'+esc(prefill&&prefill.amount!=null?prefill.amount:'')+'"><span>ج.م</span></div>'+
 
     '<div class="xf-row"><div class="xf-l">العنوان<span class="required">*</span></div><div class="xf-c xf-two">'+
     '<select id="exp-type" onchange="onExpCatChange()">'+_expTitleOptionsHtml(defaultCat)+'</select>'+ // ⚠️ v341 — مجموعات: مفضلة / الأكثر استخدامًا / الباقي
@@ -16546,43 +16563,55 @@ function openExpenseModal(prefill){
     '<div id="xf-newrow" class="xf-newrow" style="display:none">'+
     '<input id="exp-new-type" type="text" placeholder="عنوان رئيسي جديد..." autocomplete="off">'+
     '<button type="button" onclick="addExpType()">حفظ العنوان</button></div>'+
-    (window.__isOwner?'<div style="text-align:left;margin:2px 0 4px"><a href="#" onclick="closeModal();openExpCatManager();return false" style="font-size:11.5px;color:#1d4ed8;font-weight:800">🗂️ إدارة العناوين والفروع</a></div>':'')+
+    (window.__isOwner?'<div style="text-align:left;margin:2px 0 4px"><a href="#" onclick="closeModal();openExpCatManager(true);return false" style="font-size:11.5px;color:#1d4ed8;font-weight:800">🗂️ إدارة العناوين والفروع</a></div>':'')+
+
+    '<div class="xf-row xf-blk"><div class="xf-l" id="xf-sub-l">الفرع</div><div class="xf-c">'+
+    '<div id="exp-sub-chips" class="xf-chips"></div>'+
+    '<input id="exp-sub" type="text" placeholder="تفصيل اختياري: مكافآت، كهرباء..." autocomplete="off" value="'+esc(prefill?prefill.sub||'':'')+'"></div></div>'+
 
     '<div id="exp-employee-wrap" class="xf-box" style="display:none">'+
-    '<div class="xf-row"><div class="xf-l">👤 الموظف</div><div class="xf-c"><select id="exp-employee" onchange="onExpEmployeeChange()">'+
+    '<div id="xf-emp-row" class="xf-row" style="display:none"><div class="xf-l">👤 الموظف</div><div class="xf-c"><select id="exp-employee" onchange="onExpEmployeeChange();_expSalInfo()">'+
     '<option value="">— اختر موظف —</option>'+
     (DB.accounts.employees||[]).filter(function(e){return e.active!==false;}).map(function(e){return '<option value="'+e.id+'">'+esc(e.name)+' ('+fmt(e.salary)+'/شهر)</option>';}).join('')+
     '</select></div></div>'+
     // ⚠️ v244 — لازم تختار: سلفة (تتخصم من صرفة الراتب — الافتراضي) أو مكافأة (فوق الراتب).
     '<div class="xf-row"><div class="xf-l">نوع الصرف</div><div class="xf-c"><select id="exp-pay-kind">'+
     '<option value="advance">💵 سلفة — تتخصم من الراتب</option>'+
-    '<option value="bonus">🎁 مكافأة — فوق الراتب</option></select></div></div></div>'+
+    '<option value="bonus">🎁 مكافأة — فوق الراتب</option></select></div></div>'+
+    '<div id="xf-sal"></div></div>'+
 
-    '<div class="xf-row xf-blk"><div class="xf-l">الفرع</div><div class="xf-c">'+
-    '<div id="exp-sub-chips" class="xf-chips"></div>'+
-    '<input id="exp-sub" type="text" placeholder="تفصيل اختياري: مكافآت، كهرباء..." autocomplete="off" value="'+esc(prefill?prefill.sub||'':'')+'"></div></div>'+
 
-    '<div class="xf-row"><div class="xf-l">🏷️ الجهة</div><div class="xf-c xf-two">'+
-    '<select id="exp-party-type" onchange="_expPartyChange()" style="flex:0 0 38%"><option value="">من غير</option><option value="employee">👷 موظف</option><option value="supplier">🏭 مورد</option><option value="customer">👤 عميل</option></select>'+
-    '<input id="exp-party" list="exp-party-list" type="text" placeholder="اكتب أو اختار الاسم" autocomplete="off" style="display:none;flex:1;min-width:0"><datalist id="exp-party-list"></datalist></div></div>'+
+    // ⚠️ v399 — «الجهة» اتشالت من الشاشة (بس الحقول موجودة مخفية عشان المصاريف القديمة اللي فيها جهة ما تتمسحش لما تتعدّل)
+    '<div style="display:none"><select id="exp-party-type" onchange="_expPartyChange()"><option value="">من غير</option><option value="employee">👷 موظف</option><option value="supplier">🏭 مورد</option><option value="customer">👤 عميل</option></select>'+
+    '<input id="exp-party" list="exp-party-list" type="text" autocomplete="off"><datalist id="exp-party-list"></datalist></div>'+
 
-    '<div class="xf-row"><div class="xf-l">📅 التاريخ</div><div class="xf-c xf-date">'+dateField('exp-date','',(prefill&&prefill.date)?prefill.date:null)+'</div></div>'+
+    '<div class="xf-row xf-r-date"><div class="xf-l">📅 التاريخ</div><div class="xf-c xf-date">'+dateField('exp-date','',(prefill&&prefill.date)?prefill.date:null)+'</div></div>'+
 
     '<div class="xf-row"><div class="xf-l">ملاحظات</div><div class="xf-c"><textarea id="exp-note" rows="1" placeholder="اختياري">'+esc(prefill?prefill.note||'':'')+'</textarea></div></div>'+
-    (window.__isOwner?'<div class="xf-row"><div class="xf-l">👤 على حساب</div><div class="xf-c"><select id="exp-by"><option value="">أنا (على حسابي)</option>'+(DB.accounts.employees||[]).filter(function(e){return e.linked_profile_id;}).map(function(e){return '<option value="'+e.linked_profile_id+'">'+esc(e.name)+'</option>';}).join('')+'</select></div></div>':'')+
+    (window.__isOwner?'<div class="xf-row xf-r-by"><div class="xf-l">👤 على حساب</div><div class="xf-c"><select id="exp-by"><option value="">أنا (على حسابي)</option>'+(DB.accounts.employees||[]).filter(function(e){return e.linked_profile_id;}).map(function(e){return '<option value="'+e.linked_profile_id+'">'+esc(e.name)+'</option>';}).join('')+'</select></div></div>':'')+
     '<div class="modal-actions xf-bar">'+
-    ((prefill&&prefill.editId)?
+    (__fx?
+      '<button class="btn btn-orange btn-full" onclick="__runOnce(this,function(){return saveFixedFromForm()})">📌 حفظ كالتزام شهري</button>'+
+      '<button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>'
+    :((prefill&&prefill.editId)?
       '<button class="btn btn-orange btn-full" onclick="__runOnce(this,function(){return saveExpense(true,'+jsStr(prefill.editId)+')})">💾 حفظ التعديل</button>'+
       '<button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>'
     :
       '<button class="btn btn-orange btn-full" onclick="__runOnce(this,function(){saveExpense(false)})">💾 حفظ وإضافة تاني</button>'+
-      '<button class="btn btn-outline btn-full" onclick="__runOnce(this,function(){saveExpense(true)})">💾 حفظ وإغلاق</button></div>');
+      '<button class="btn btn-outline btn-full" onclick="__runOnce(this,function(){saveExpense(true)})">💾 حفظ وإغلاق</button></div>'));
   openModal();
   setTimeout(function(){
     onExpCatChange();
+    if(__fx){ // ⚠️ v400 — الالتزام ملوش تاريخ دفع ولا «على حساب»؛ والنوع: ثابت / متغير
+      ['.xf-r-date','.xf-r-by'].forEach(function(q){var r=document.querySelector(q);if(r)r.style.display='none';});
+      var hp=document.getElementById('xf-help');if(hp)hp.textContent='💡 ده التزام بيتكرر كل شهر. هيظهر في الحسابات تحت «المصاريف الدورية» مع المتبقي منه، ولما تدفعه بيتسجّل مصروف عادي.';
+      var nt=document.getElementById('exp-note');
+      var nr=nt&&nt.closest('.xf-row');
+      if(nr&&!document.getElementById('xf-fx-type'))nr.insertAdjacentHTML('afterend','<div class="xf-row"><div class="xf-l">النوع</div><div class="xf-c"><select id="xf-fx-type"><option value="fixed">🔴 ثابت — نفس المبلغ كل شهر</option><option value="variable">🟡 متغير — بيختلف كل شهر</option></select></div></div>');
+    }
     // ⚠️ v252 — في وضع التعديل: نرجّع الموظف ونوع الصرف وصاحب المصروف
     if(prefill&&prefill.editId){
-      var eEl=document.getElementById('exp-employee');if(eEl&&prefill.employee_id)eEl.value=prefill.employee_id;
+      var eEl=document.getElementById('exp-employee');if(eEl&&prefill.employee_id){eEl.value=prefill.employee_id;try{_expPickEmp(prefill.employee_id);}catch(_e){}}
       var ptEl=document.getElementById('exp-party-type');if(ptEl&&prefill.party_type){ptEl.value=prefill.party_type;_expPartyChange();var pnEl=document.getElementById('exp-party');if(pnEl)pnEl.value=prefill.party_name||'';} // ⚠️ v355 — الجهة
       var kEl=document.getElementById('exp-pay-kind');
       if(kEl){
@@ -16592,6 +16621,27 @@ function openExpenseModal(prefill){
       var bEl=document.getElementById('exp-by');if(bEl&&prefill.created_by)bEl.value=prefill.created_by;
     }
   },60);
+}
+
+// ⚠️ v400 — حفظ التزام شهري من نفس فورم المصروف. بنفس شكل سجل fixed_expenses القديم بالظبط (name=العنوان، category=الفرع)، فالدفع والتقارير والزيادة الدورية بتشتغل زي ما هي.
+async function saveFixedFromForm(){
+  if(!window.__isOwner){showToast('🚫 الالتزامات الشهرية للمالك بس. كلم المالك.','#dc2626');return;} // ⚠️ v400 — نفس صلاحية شاشة المصاريف الدورية في الحسابات
+  var amount=+v('exp-amount'),name=v('exp-type'),sub=(v('exp-sub')||'').trim(),note=(v('exp-note')||'').trim();
+  if(!amount||amount<=0)return showToast('⚠️ المبلغ مطلوب','#dc2626');
+  if(!name||name==='رواتب')return showToast(name==='رواتب'?'⚠️ الرواتب بتتسجّل من تبويب الموظفين':'⚠️ اختار العنوان','#dc2626');
+  if(!DB.accounts.fixed_expenses)DB.accounts.fixed_expenses=[];
+  var dup=DB.accounts.fixed_expenses.some(function(e){return e.active!==false&&e.name===name&&String(e.category||'')===sub;});
+  if(dup&&!confirm('⚠️ فيه التزام شهري بنفس العنوان والفرع.\nتضيفه تاني؟'))return;
+  if(sub)addExpSubcategory(name,sub);
+  _expNoteRemember(name,sub,note);
+  var rec={id:genId(),name:name,amount:amount,type:(v('xf-fx-type')==='variable'?'variable':'fixed'),category:sub,active:true};
+  if(note)rec.note=note;
+  DB.accounts.fixed_expenses.push(rec);
+  await persist();
+  closeModal();
+  try{renderAccounting();}catch(e){}
+  try{_refreshExpensesView();}catch(e){}
+  showToast('✅ اتسجّل التزام شهري','#16a34a');
 }
 
 // ⚠️ v118 — نسخ مصروف سابق مع إمكانية التعديل قبل الحفظ (بيفتح نفس فورم الإضافة معبّى بقيمه)
@@ -16658,9 +16708,63 @@ function onExpCatChange(){
   var cat=v('exp-type');
   var chipsEl=document.getElementById('exp-sub-chips');
   var empWrap=document.getElementById('exp-employee-wrap');
-  if(empWrap)empWrap.style.display=(cat==='رواتب')?'block':'none';
+  var isSal=(cat==='رواتب');
+  if(empWrap)empWrap.style.display=isSal?'block':'none';
+  var subEl=document.getElementById('exp-sub'),subL=document.getElementById('xf-sub-l');
+  if(subL)subL.textContent=isSal?'الموظف':'الفرع';
   if(!chipsEl)return;
+  if(isSal){ // ⚠️ v399 — في عنوان «رواتب» الفروع هي الموظفين نفسهم
+    var emps=(DB.accounts.employees||[]).filter(function(e){return e.active!==false;});
+    if(subEl){subEl.value='';subEl.style.display='none';}
+    chipsEl.innerHTML=emps.map(function(e){return '<button type="button" data-emp="'+e.id+'" onclick="_expPickEmp(\''+e.id+'\')" style="padding:6px 12px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:8px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#1d4ed8">'+esc(e.name)+'</button>';}).join('')||'<span style="font-size:11px;color:#94a3b8">مفيش موظفين مسجّلين</span>';
+    var sel=document.getElementById('exp-employee');if(sel&&sel.value)_expPickEmp(sel.value);else _expSalInfo();
+    return;
+  }
+  if(subEl)subEl.style.display='';
+  var se=document.getElementById('exp-employee');if(se)se.value='';
+  var si=document.getElementById('xf-sal');if(si)si.innerHTML='';
   chipsEl.innerHTML=_expSubChipsHtml(cat,'exp-sub'); // ⚠️ v341 — الأكتر استخدامًا أول، والباقي «⋯ كمان»
+  _expFillNote(cat,'');
+}
+// ⚠️ v399 — ملاحظة جاهزة لكل فرع: آخر ملاحظة اتكتبت مع (العنوان + الفرع) بتتقترح تلقائيًا (بس لو خانة الملاحظات فاضية أو لسه فيها اقتراح قديم)
+function _expNoteKey(t,sb){return String(t||'')+_ECM_SEP+String(sb||'');}
+function _expFillNote(t,sb){
+  var n=document.getElementById('exp-note');if(!n)return;
+  var saved=((DB.settings&&DB.settings.expSubNotes)||{})[_expNoteKey(t,sb)]||'';
+  if(!n.value||n.value===window.__xfAutoNote){n.value=saved;window.__xfAutoNote=saved;}
+}
+function _expSubPicked(sb){_expFillNote(v('exp-type'),sb);}
+function _expNoteRemember(t,sb,note){
+  try{
+    if(!t||t==='رواتب')return;
+    note=String(note||'').trim();var k=_expNoteKey(t,sb);
+    DB.settings=DB.settings||{};var m=DB.settings.expSubNotes=DB.settings.expSubNotes||{};
+    if(note&&m[k]!==note)m[k]=note;
+  }catch(e){ window.__sw&&window.__sw(19,e); }
+}
+function _expPickEmp(id){
+  var sel=document.getElementById('exp-employee');if(!sel)return;
+  sel.value=id;onExpEmployeeChange();
+  document.querySelectorAll('#exp-sub-chips [data-emp]').forEach(function(b){var on=b.getAttribute('data-emp')===id;b.style.background=on?'#1d4ed8':'#eff6ff';b.style.color=on?'#fff':'#1d4ed8';});
+  _expSalInfo();
+}
+// ⚠️ v399 — كارت الراتب: الأساسي / اللي اتسحب (سلف) / الباقي من الأساسي / المكافآت — لشهر هجري الحالي
+function _expSalInfo(){
+  var box=document.getElementById('xf-sal');if(!box)return;
+  var id=v('exp-employee');
+  var emp=id?(DB.accounts.employees||[]).find(function(e){return e.id===id;}):null;
+  if(!emp){box.innerHTML='';return;}
+  var adv=0,bon=0,off=0;
+  (DB.expenses||[]).forEach(function(x){
+    if(x.employee_id!==id||x.source!=='salary'||!isInCurrentHijriMonth(x.date))return;
+    var a=+x.amount||0;
+    if(x.official_pay===true)off+=a;else if(x.is_advance)adv+=a;else bon+=a;
+  });
+  var base=+emp.salary||0,rem=base-adv-off;
+  var cell=function(l,val,c){return '<div style="flex:1;text-align:center;background:#fff;border-radius:9px;padding:6px 2px"><div style="font-size:10px;color:#64748b;font-weight:700">'+l+'</div><div style="font-size:13px;font-weight:900;color:'+c+'">'+fmt(val)+'</div></div>';};
+  box.innerHTML='<div style="display:flex;gap:5px;margin:6px 0 4px;background:#eff6ff;border-radius:11px;padding:6px">'+
+    cell('الأساسي',base,'#1e40af')+cell('اتسحب',adv+off,'#dc2626')+cell('باقي من الأساسي',rem,rem<0?'#dc2626':'#15803d')+cell('مكافآت',bon,'#7c3aed')+'</div>'+
+    '<div style="font-size:10px;color:#94a3b8;margin-bottom:4px">عن الشهر الهجري الحالي</div>';
 }
 // لما يختار موظف — نقترح راتبه الأساسي في خانة المبلغ لو لسه فاضية
 function onExpEmployeeChange(){
@@ -16756,7 +16860,7 @@ function _expSubChipsHtml(cat,inputId){
   var o=_expOrdered(false).filter(function(x){return x.t===cat;})[0],subs=o?o.subs:(getExpCategories()[cat]||[]);
   if(!subs.length)return '';
   var LIM=8;
-  var chip=function(sb,hid){return '<button type="button"'+(hid?' data-more="1"':'')+' onclick="document.getElementById(\''+inputId+'\').value='+jsStr(sb)+'" style="'+(hid?'display:none;':'')+'padding:5px 11px;background:#fff7ed;border:1.5px solid #fed7aa;border-radius:8px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;color:#ea580c">'+esc(sb)+'</button>';};
+  var chip=function(sb,hid){return '<button type="button"'+(hid?' data-more="1"':'')+' onclick="document.getElementById(\''+inputId+'\').value='+jsStr(sb)+(inputId==='exp-sub'?';_expSubPicked('+jsStr(sb)+')':'')+'" style="'+(hid?'display:none;':'')+'padding:5px 11px;background:#fff7ed;border:1.5px solid #fed7aa;border-radius:8px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;color:#ea580c">'+esc(sb)+'</button>';};
   return subs.map(function(sb,i){return chip(sb,i>=LIM);}).join('')+
     (subs.length>LIM?'<button type="button" onclick="var p=this.parentNode;p.querySelectorAll(\'[data-more]\').forEach(function(x){x.style.display=\'\';});this.remove()" style="padding:5px 11px;background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;color:#475569">⋯ كمان '+(subs.length-LIM)+'</button>':'');
 }
@@ -16886,8 +16990,10 @@ function _ecmDeleteDo(t,sb){
   return {ok:true};
 }
 function _ecmFmt(u){if(!u||!u.n)return '';return u.n+' مصروف • '+fmt(Math.round(u.total));}
-function openExpCatManager(){
+function openExpCatManager(backToForm){
   if(!window.__isOwner)return showToast('⚠️ إدارة العناوين للمالك بس','#dc2626');
+  // ⚠️ v399 — لما تفتح الإدارة من فورم المصروف وتقفلها (إغلاق أو ✕) ترجع لنفس الفورم بدل ما تتقفل الشاشة كلها. ⚠️ لازم يفضل.
+  if(backToForm===true)window.__onModalClose=function(){ try{openExpenseModal();}catch(e){} };
   document.getElementById('modal-title').textContent='🗂️ العناوين والفروع';
   document.getElementById('modal-body').innerHTML=
     '<div style="display:flex;gap:6px;margin-bottom:8px"><input id="ecm-q" type="search" placeholder="🔍 دوّر على عنوان أو فرع..." value="'+esc(_ecmQ)+'" oninput="_ecmQ=this.value;_ecmRender()" style="flex:1;min-width:0;padding:9px 12px;border:2px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:13px"><button class="btn btn-orange" style="padding:0 14px;border-radius:10px;font-size:12px" onclick="_ecmAct(this,\'at\')">+ عنوان</button></div>'+
@@ -17047,6 +17153,7 @@ async function saveExpense(closeAfter,editId){
   var type=v('exp-type'),sub=v('exp-sub').trim(),note=v('exp-note')||'';
   // حفظ الفرع الجديد لو مكتوب لأول مرة
   if(sub)addExpSubcategory(type,sub);
+  _expNoteRemember(type,sub,note); // ⚠️ v399
   var empId=v('exp-employee');
   var pType=v('exp-party-type'),pName=(v('exp-party')||'').trim(); // ⚠️ v355 — الجهة (موظف/مورد/عميل)
   if(pType&&!pName)return showToast('⚠️ اكتب اسم الجهة أو اختار «من غير»','#dc2626');
@@ -17126,7 +17233,8 @@ async function saveExpense(closeAfter,editId){
 function _resetExpenseFormForNext(){
   var amt=document.getElementById('exp-amount');if(amt)amt.value='';
   var sub=document.getElementById('exp-sub');if(sub)sub.value='';
-  var note=document.getElementById('exp-note');if(note)note.value='';
+  var note=document.getElementById('exp-note');if(note)note.value='';window.__xfAutoNote='';
+  try{_expSalInfo();}catch(e){}
   document.getElementById('modal-title').textContent='💸 تسجيل مصروف مدفوع';
   if(amt)amt.focus();
 }
@@ -17303,7 +17411,7 @@ function applyIncrement(fexp){
 // ===== قائمة المصاريف الثابتة (دفع سريع من شاشة المصاريف) =====
 function openFixedExpensesQuickModal(){
   var fexpItems=(DB.accounts.fixed_expenses||[]).filter(function(e){return e.active!==false;}).map(function(e){
-    return {name:e.name,amount:e.amount,fexpId:e.id,paid:_wasPaidThisMonth(function(ex){return ex.source==='fixed_exp'&&ex.fixed_exp_id===e.id;})};
+    return {name:e.name,sub:(e.category||''),amount:e.amount,fexpId:e.id,paid:_wasPaidThisMonth(function(ex){return ex.source==='fixed_exp'&&ex.fixed_exp_id===e.id;})};
   });
   var empItems=(DB.accounts.employees||[]).filter(function(e){return e.active!==false;}).map(function(e){
     return {name:'راتب '+e.name,amount:e.salary,empId:e.id,paid:_salaryPaidThisMonth(e.id)};
@@ -17321,7 +17429,7 @@ function openFixedExpensesQuickModal(){
       var payAction=p.fexpId?'openPayFixedExpModal(\''+p.fexpId+'\')':'openPaySalaryModal(\''+p.empId+'\')';
       return '<button onclick="'+payAction+'" style="display:flex;justify-content:space-between;align-items:center;background:'+(p.paid?'#f0fdf4':'#fff7ed')+';border:1.5px solid '+(p.paid?'#86efac':'#fed7aa')+';border-radius:11px;padding:11px 13px;font-family:inherit;cursor:pointer;width:100%;margin-bottom:8px">'+
         '<div style="text-align:right">'+
-        '<div style="font-size:13px;font-weight:800;color:#374151">'+esc(p.name)+'</div>'+
+        '<div style="font-size:13px;font-weight:800;color:#374151">'+esc(p.name)+(p.sub?' <span style="color:#64748b;font-weight:700">‹ '+esc(p.sub)+'</span>':'')+'</div>'+ // ⚠️ v401 — الفرع يظهر جنب العنوان (كان ٤ التزامات اسمها «فواتير» ومش باين الفرق)
         '<div style="font-size:11px;color:'+(p.paid?'#15803d':'#ea580c')+';font-weight:700;margin-top:2px">'+(p.paid?'✅ مدفوع هذا الشهر':'⏳ لسه لم يُدفع')+'</div>'+
         '</div>'+
         '<b style="font-size:15px;color:#0f172a">'+fmt(p.amount)+'</b></button>';
@@ -22711,16 +22819,29 @@ function _expSearchToggle(){
   if(_expSearchOpen){var q=document.getElementById('exp-q');if(q)q.focus();}
 }
 function _expFabHtml(){
-  var b='border:none;border-radius:22px;padding:10px 16px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25);white-space:nowrap';
-  return '<div id="exp-fab-wrap" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:8px">'+
-    '<div id="exp-fab-menu" style="display:none;flex-direction:column;align-items:flex-start;gap:7px"><button type="button" onclick="_expFabToggle(false);openExpenseModal()" style="'+b+';background:#2563eb">＋ مصروف جديد</button><button type="button" onclick="_expFabToggle(false);openFixedExpensesQuickModal()" style="'+b+';background:#ca8a04">📌 مصروف ثابت</button></div>'+
-    '<button type="button" id="exp-fab" onclick="_expFabToggle()" title="إضافة" style="width:56px;height:56px;border-radius:50%;border:none;background:#ea580c;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(234,88,12,.45)">＋</button></div>';
+  // ⚠️ v400 — ＋ ضغطة عادية = مصروف جديد، ضغطة مطوّلة ٥ ثواني = التزام شهري ثابت (الدايرة بتتملي وهو ماسك). ⚠️ لازم يفضل: متتحولش لقايمة تاني.
+  return '<div id="exp-fab-wrap" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40">'+
+    '<button type="button" id="exp-fab" title="ضغطة = مصروف • اضغط مطولًا ٥ ثواني = التزام شهري" oncontextmenu="return false" onpointerdown="_expFabDown(event)" onpointerup="_expFabUp()" onpointerleave="_expFabUp(true)" onpointercancel="_expFabUp(true)" onclick="_expFabClick()" style="width:56px;height:56px;border-radius:50%;border:none;background-color:#ea580c;background-image:linear-gradient(#7c2d12,#7c2d12);background-repeat:no-repeat;background-position:bottom;background-size:100% 0;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(234,88,12,.45);touch-action:manipulation;-webkit-user-select:none;user-select:none">＋</button></div>';
 }
-function _expFabToggle(force){
-  var m=document.getElementById('exp-fab-menu'),b=document.getElementById('exp-fab');if(!m)return;
-  var open=(force===undefined)?(m.style.display==='none'):force;
-  m.style.display=open?'flex':'none';if(b)b.textContent=open?'✕':'＋';
+var _expFabT=null,_expFabFired=false;
+function _expFabDown(ev){
+  var b=document.getElementById('exp-fab');if(!b)return;
+  _expFabFired=false;clearTimeout(_expFabT);
+  b.style.transition='background-size 5s linear';b.style.backgroundSize='100% 100%';
+  _expFabT=setTimeout(function(){
+    _expFabFired=true;_expFabReset();
+    try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}
+    if(!window.__isOwner){showToast('🚫 الالتزامات الشهرية للمالك بس','#dc2626');return;}
+    openExpenseModal({fixedMode:true});
+  },5000);
 }
+function _expFabReset(){var b=document.getElementById('exp-fab');if(b){b.style.transition='none';b.style.backgroundSize='100% 0';}}
+function _expFabUp(){clearTimeout(_expFabT);_expFabT=null;_expFabReset();}
+function _expFabClick(){
+  if(_expFabFired){_expFabFired=false;return;} // الضغطة المطوّلة فتحت الالتزام خلاص
+  openExpenseModal();
+}
+function _expFabToggle(){} // متروكة فاضية عشان أي استدعاء قديم ما يكسرش
 function _expMenu(){
   var chip=function(on,l,act){return '<button type="button" onclick="'+act+'" style="padding:7px 11px;border:none;border-radius:9px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;background:'+(on?'#0f172a':'#f1f5f9')+';color:'+(on?'#fff':'#475569')+'">'+l+'</button>';};
   var sec=function(t,body){return '<div style="margin-bottom:12px"><div style="font-size:11px;color:#94a3b8;font-weight:800;margin-bottom:6px">'+t+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+body+'</div></div>';};
@@ -24465,11 +24586,15 @@ function renderFixedExpenses(){
   var paidSoFar=items.filter(function(e){return e.active!==false&&_wasPaidThisMonth(function(ex){return ex.source==='fixed_exp'&&ex.fixed_exp_id===e.id;});}).reduce(function(s,e){return s+e.amount;},0)+
     employees.filter(function(e){return _salaryPaidThisMonth(e.id);}).reduce(function(s,e){return s+e.salary;},0);
   var pendingCommitment=totalMonthly-paidSoFar;
+  // ⚠️ v400 — عدّاد: باقي كام التزام من كام (الثابتة + الرواتب)
+  var _cmTotal=items.filter(function(e){return e.active!==false;}).length+employees.length;
+  var _cmPaid=items.filter(function(e){return e.active!==false&&_wasPaidThisMonth(function(ex){return ex.source==='fixed_exp'&&ex.fixed_exp_id===e.id;});}).length+employees.filter(function(e){return _salaryPaidThisMonth(e.id);}).length;
+  var _cmLeft=_cmTotal-_cmPaid;
 
   el.innerHTML=
     // ملخص
     (pendingCommitment>0?'<div style="background:#fef3c7;border-radius:12px;padding:11px 13px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center">'+
-      '<div><div style="font-size:11px;color:#92400e">⏳ لسه معلّق من التزام الشهر</div><b style="font-size:16px;color:#92400e">'+fmt(pendingCommitment)+'</b></div>'+
+      '<div><div style="font-size:11px;color:#92400e">⏳ لسه معلّق من التزام الشهر — باقي '+_cmLeft+' من '+_cmTotal+'</div><b style="font-size:16px;color:#92400e">'+fmt(pendingCommitment)+'</b></div>'+
       '<div style="text-align:left"><div style="font-size:11px;color:#64748b">اتدفع فعلاً</div><b style="font-size:14px;color:#15803d">'+fmt(paidSoFar)+'</b></div>'+
       '</div>':'<div style="background:#dcfce7;border-radius:12px;padding:10px 13px;margin-bottom:10px;font-size:12px;color:#15803d;font-weight:700">✅ كل الالتزامات الثابتة والرواتب اتدفعت الشهر ده</div>')+
     '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">'+
@@ -34984,7 +35109,8 @@ function __moreSections(){
       // ⚠️ v220 — القرآن الكريم (قراءة + استماع)، متاح للكل بدون قيود صلاحيات
       items:[
         {icon:'📖',label:'القرآن الكريم',screen:'quran',color:'#f0fdfa',tc:'#0f766e'},
-        {icon:'📿',label:'أرشيف الأدعية',action:'openDuaArchive()',color:'#f0fdfa',tc:'#0f766e'}
+        {icon:'📿',label:'أرشيف الأدعية',action:'openDuaArchive()',color:'#f0fdfa',tc:'#0f766e'},
+        {icon:'🔢',label:'السبحة (عدّاد التسبيح)',action:'openTasbih()',color:'#ecfdf5',tc:'#047857'} // ⚠️ v401
       ]
     },
     ops:{
@@ -36739,7 +36865,7 @@ function _minChip(){
   window[x[0]]=function(){if(_minModal&&_minModal.kind===x[1]){showToast('فيه '+_MIN_LABEL[x[1]].slice(2)+' متصغّرة — كمّل عليها أو امسحها الأول','#b45309');restoreMinimized();return;}return orig.apply(this,arguments);};
 });
 
-var __ONCE_GUARDED=["_snapSave", "_snapBackfillAll", "_snapBackfillOne", "markSaleNoStockReviewed", "_saleSaveBundle", "_ocSave", "_ocApproveSave", "_invDeleteGoods", "_oiActivate", "_oiSaveContribution", "_oiDelContribution", "_invEmpApply", "_empMergeExec", "_pcPayInv", "_oiDelWithdrawal", "_oiDeactivate", "saveNewCompany", "saveGoalTask", "saveGoalResult", "saveGoal", "saveWorkRule", "confirmWorkRule", "__giveEmpCashAdvance", "__settleEmpCashBalance", "__undoLastCashAdvance", "_applyLinkRepair", "_duaSave", "_invBatchDel", "_invBatchSave", "_invCreateGoodsAcc", "_invMoneySave", "_invPaySave", "_invSave", "_invBaselineSnapshots", "_invRestoreBackup", "_invBatchClose", "_invArchive", "saveEditInvestor", "_mfUnify", "_movTodoAdd", "_wsSaveSettings", "addExpenseTemplate", "delPurchaseExec", "addMovAdvancePayment", "approveStocktake", "confirmAutoBalanceDiff", "confirmCloseMovement", "confirmContinueMovement", "confirmExtractParts", "confirmMarkLeave", "confirmMyAttendance", "confirmPayAdvance", "confirmPayDailyWage", "confirmPayFixedExp", "confirmPaySalary", "confirmSchedDone", "convertOpeningInventoryToPurchase", "delScrapMachine", "deleteAllArchivedDebts", "deleteKnowledge", "deleteVisitLog", "duplicateTask", "endVisit", "execMergeProducts", "finishExtractForSale", "importBaseClients", "markSaleItemDamaged", "mergeModelFamily", "openDeleteSaleModal", "payDebt", "payGroupDebts", "quickLogExpense", "removeMovAdvancePayment", "saveAddCapital", "saveAsset", "saveBalanceSnapshot", "saveBatchExpenses", "saveBundleDraft", "saveCapital", "saveConsignmentOutSale", "saveDebt", "saveEditCapital", "saveEditDebt", "saveEditExpense", "saveEditFixedExp", "saveEditReceivable", "saveEmpIncrement", "saveEmployee", "saveExpense", "saveFixedExp", "saveGiveConsignment", "saveIncrement", "saveInventorySnapshot", "saveInvestorWithdraw", "saveKnowledge", "saveLog", "saveMachine", "saveMovement", "saveNewClient", "saveNewInvestor", "saveProduct", "saveProfitCycle", "savePurchase", "saveReceivable", "saveReceiveConsignment", "saveReturnConsignment", "saveSale", "saveScrapMachine", "confirmScrapPurchaseMigration", "markScrapNoPurchase", "saveSupplier", "saveTask", "setExtraIncome", "startStocktake", "startVisit", "syncSalesWithDebts", "withdrawPartForMovement", "withdrawPickedParts", "undoLastMerge", "kitOpExec", "reopenScrapMachine", "_invLedDel", "_invLedEditSave", "scrapWriteOffPast", "scrapAuditFix", "delScrapPart", "saveScrapPartDetail", "markScrapDepleted", "saveOwnerWithdraw", "delOwnerWithdraw", "deleteProfitCycle", "saveReturn", "__pjSave"];
+var __ONCE_GUARDED=["_snapSave", "_snapBackfillAll", "_snapBackfillOne", "markSaleNoStockReviewed", "_saleSaveBundle", "_ocSave", "_ocApproveSave", "_invDeleteGoods", "_oiActivate", "_oiSaveContribution", "_oiDelContribution", "_invEmpApply", "_empMergeExec", "_pcPayInv", "_oiDelWithdrawal", "_oiDeactivate", "saveNewCompany", "saveGoalTask", "saveGoalResult", "saveGoal", "saveWorkRule", "confirmWorkRule", "__giveEmpCashAdvance", "__settleEmpCashBalance", "__undoLastCashAdvance", "_applyLinkRepair", "_duaSave", "_invBatchDel", "_invBatchSave", "_invCreateGoodsAcc", "_invMoneySave", "_invPaySave", "_invSave", "_invBaselineSnapshots", "_invRestoreBackup", "_invBatchClose", "_invArchive", "saveEditInvestor", "_mfUnify", "_movTodoAdd", "_wsSaveSettings", "addExpenseTemplate", "delPurchaseExec", "addMovAdvancePayment", "approveStocktake", "confirmAutoBalanceDiff", "confirmCloseMovement", "confirmContinueMovement", "confirmExtractParts", "confirmMarkLeave", "confirmMyAttendance", "confirmPayAdvance", "confirmPayDailyWage", "confirmPayFixedExp", "confirmPaySalary", "confirmSchedDone", "convertOpeningInventoryToPurchase", "delScrapMachine", "deleteAllArchivedDebts", "deleteKnowledge", "deleteVisitLog", "duplicateTask", "endVisit", "execMergeProducts", "finishExtractForSale", "importBaseClients", "markSaleItemDamaged", "mergeModelFamily", "openDeleteSaleModal", "payDebt", "payGroupDebts", "quickLogExpense", "removeMovAdvancePayment", "saveAddCapital", "saveAsset", "saveBalanceSnapshot", "saveBatchExpenses", "saveBundleDraft", "saveCapital", "saveConsignmentOutSale", "saveDebt", "saveEditCapital", "saveEditDebt", "saveEditExpense", "saveEditFixedExp", "saveEditReceivable", "saveEmpIncrement", "saveEmployee", "saveExpense", "saveFixedExp", "saveGiveConsignment", "saveIncrement", "saveInventorySnapshot", "saveInvestorWithdraw", "saveKnowledge", "saveLog", "saveMachine", "saveMovement", "saveNewClient", "saveNewInvestor", "saveProduct", "saveProfitCycle", "savePurchase", "saveReceivable", "saveReceiveConsignment", "saveReturnConsignment", "saveSale", "saveScrapMachine", "confirmScrapPurchaseMigration", "markScrapNoPurchase", "saveSupplier", "saveTask", "setExtraIncome", "startStocktake", "startVisit", "syncSalesWithDebts", "withdrawPartForMovement", "withdrawPickedParts", "undoLastMerge", "kitOpExec", "reopenScrapMachine", "_invLedDel", "_invLedEditSave", "scrapWriteOffPast", "scrapAuditFix", "delScrapPart", "saveScrapPartDetail", "markScrapDepleted", "saveOwnerWithdraw", "delOwnerWithdraw", "deleteProfitCycle", "saveReturn", "__pjSave", "saveFixedFromForm"];
 (function(){
   var busy={};
   function wrap(name){
@@ -36924,6 +37050,132 @@ var __OWNER_ONLY_FUNCS=['_invRestoreBackup','__approveJoin','__resetRoleToDefaul
     w.__silentGuarded=true;w.__orig=orig;window[name]=w;
   });
 })();
+// ===== ⚠️ v401 — 📿 السبحة (عدّاد تسبيح جوه التطبيق، قسم «إيماني») =====
+// فكرتها: دوس في أي مكان على الشاشة → العدّ يزيد واحد، هدف قابل للتغيير، والعدّ بيتحفظ لوحده على الجهاز (LS، مش بيتزامن مع السيرفر عشان كل ضغطة ماتعملش طلب).
+// ⚠️ لازم يفضل: مفيش أي كتابة في DB من هنا — العدّاد محلي بس (mc8_tasbih).
+var _TB_DHIKR=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','اللهم صلِّ على محمد','سبحان الله وبحمده'];
+var _TB_TARGETS=[33,99,100,1000];
+function _tbState(){
+  var s=LS.get('mc8_tasbih',null);
+  if(!s||typeof s!=='object')s={};
+  if(!s.items||typeof s.items!=='object')s.items={};
+  if(!s.sel||_TB_DHIKR.indexOf(s.sel)<0&&!s.items[s.sel])s.sel=_TB_DHIKR[0];
+  if(s.vib===undefined)s.vib=true;
+  var d=new Date().toISOString().slice(0,10);
+  if(s.day!==d){s.day=d;s.today=0;}
+  return s;
+}
+function _tbItem(s){
+  var it=s.items[s.sel];
+  if(!it||typeof it!=='object')it=s.items[s.sel]={c:0,r:0,t:33,all:0};
+  if(!(it.t>0))it.t=33;
+  return it;
+}
+function _tbSave(s){LS.set('mc8_tasbih',s);}
+function openTasbih(){
+  document.getElementById('modal-title').textContent='📿 السبحة';
+  document.getElementById('modal-body').innerHTML=
+    '<div id="tb-chips" style="display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none"></div>'+
+    '<div id="tb-pad" style="position:relative;min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;background:linear-gradient(160deg,#ecfdf5,#d1fae5);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;padding:14px 8px">'+
+      '<div id="tb-ring" style="position:relative;width:min(64vw,260px);height:min(64vw,260px)">'+
+        '<svg viewBox="0 0 100 100" style="width:100%;height:100%;transform:rotate(-90deg)"><circle cx="50" cy="50" r="45" fill="none" stroke="#a7f3d0" stroke-width="6"/><circle id="tb-arc" cx="50" cy="50" r="45" fill="none" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-dasharray="282.74" stroke-dashoffset="282.74" style="transition:stroke-dashoffset .15s"/></svg>'+
+        '<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">'+
+          '<div id="tb-count" style="font-size:64px;font-weight:900;color:#065f46;line-height:1">0</div>'+
+          '<div id="tb-target" style="font-size:13px;font-weight:800;color:#047857;margin-top:6px"></div>'+
+        '</div></div>'+
+      '<div id="tb-name" style="font-size:19px;font-weight:900;color:#065f46;margin-top:12px;text-align:center"></div>'+
+      '<div style="font-size:11px;color:#059669;margin-top:6px">اضغط في أي مكان للعدّ</div>'+
+    '</div>'+
+    '<div id="tb-stats" style="display:flex;gap:6px;margin:10px 0 6px"></div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+      '<button class="btn btn-outline" style="flex:1;min-width:0" onclick="_tbUndo()">↩️ تراجع</button>'+
+      '<button class="btn btn-outline" style="flex:1;min-width:0" onclick="_tbTargetPick()">🎯 الهدف</button>'+
+      '<button class="btn btn-outline" id="tb-vib" style="flex:1;min-width:0" onclick="_tbVibToggle()">📳</button>'+
+      '<button class="btn btn-outline" style="flex:1;min-width:0;color:#dc2626" onclick="_tbClear()">🔄 تصفير</button></div>'+
+    '<div id="tb-tg" style="display:none;margin-top:8px"></div>'+
+    '<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">إغلاق</button></div>';
+  openModal();
+  var pad=document.getElementById('tb-pad');
+  pad.addEventListener('pointerdown',function(ev){ev.preventDefault();_tbTap();});
+  pad.addEventListener('contextmenu',function(ev){ev.preventDefault();});
+  _tbRender();
+}
+function _tbRender(){
+  var s=_tbState(),it=_tbItem(s);
+  var ch=document.getElementById('tb-chips');if(!ch)return;
+  var names=_TB_DHIKR.slice();Object.keys(s.items).forEach(function(k){if(names.indexOf(k)<0)names.push(k);});
+  ch.innerHTML=names.map(function(n){
+    var on=n===s.sel;var c=(s.items[n]&&s.items[n].c)||0;
+    return '<button type="button" data-n="'+esc(n)+'" onclick="_tbSelect(this.getAttribute(\'data-n\'))" style="flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1.5px solid '+(on?'#059669':'#d1fae5')+';background:'+(on?'#059669':'#fff')+';color:'+(on?'#fff':'#065f46')+';font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap">'+esc(n)+(c?' • '+c:'')+'</button>';
+  }).join('')+'<button type="button" onclick="_tbCustom()" style="flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1.5px dashed #059669;background:#fff;color:#059669;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer">＋ ذكر</button>';
+  document.getElementById('tb-count').textContent=it.c;
+  document.getElementById('tb-name').textContent=s.sel;
+  document.getElementById('tb-target').textContent='الهدف '+it.t+(it.r?'  •  دورات: '+it.r:'');
+  var frac=Math.min(1,(it.c%it.t===0&&it.c>0?it.t:it.c%it.t)/it.t);
+  document.getElementById('tb-arc').style.strokeDashoffset=String(282.74*(1-frac));
+  document.getElementById('tb-stats').innerHTML=
+    '<div style="flex:1;text-align:center;background:#f0fdf4;border-radius:10px;padding:7px 2px"><div style="font-size:10px;color:#64748b;font-weight:700">النهارده</div><div style="font-size:15px;font-weight:900;color:#065f46">'+s.today+'</div></div>'+
+    '<div style="flex:1;text-align:center;background:#f0fdf4;border-radius:10px;padding:7px 2px"><div style="font-size:10px;color:#64748b;font-weight:700">إجمالي «'+esc(s.sel)+'»</div><div style="font-size:15px;font-weight:900;color:#065f46">'+(it.all||0)+'</div></div>';
+  var vb=document.getElementById('tb-vib');if(vb)vb.textContent=s.vib?'📳 اهتزاز':'🔇 صامت';
+}
+function _tbBuzz(ms){try{var s=_tbState();if(s.vib&&navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
+function _tbTap(){
+  var s=_tbState(),it=_tbItem(s);
+  it.c++;it.all=(it.all||0)+1;s.today=(s.today||0)+1;
+  var hit=(it.c%it.t===0);
+  if(hit){it.r=(it.r||0)+1;_tbBuzz([120,60,120]);try{showToast('✅ ما شاء الله — كمّلت '+it.t,'#059669');}catch(e){}}
+  else _tbBuzz(12);
+  _tbSave(s);_tbRender();
+}
+function _tbUndo(){
+  var s=_tbState(),it=_tbItem(s);
+  if(it.c<=0)return;
+  if(it.c%it.t===0&&it.r>0)it.r--;
+  it.c--;it.all=Math.max(0,(it.all||0)-1);s.today=Math.max(0,(s.today||0)-1);
+  _tbSave(s);_tbRender();
+}
+function _tbSelect(n){var s=_tbState();s.sel=n;_tbSave(s);_tbRender();}
+function _tbVibToggle(){var s=_tbState();s.vib=!s.vib;_tbSave(s);_tbRender();if(s.vib)_tbBuzz(30);}
+function _tbClear(){
+  var s=_tbState();
+  confirmAction('تصفّر عدّاد «'+s.sel+'»؟ (إجمالي الذكر ده هيفضل محفوظ)',function(){
+    var s2=_tbState(),it=_tbItem(s2);it.c=0;it.r=0;_tbSave(s2);
+    try{if(!document.getElementById('tb-pad'))openTasbih();else _tbRender();}catch(e){}
+  });
+}
+// اختيار الهدف: أزرار جاهزة + رقم حر
+function _tbTargetPick(){
+  var s=_tbState(),it=_tbItem(s),box=document.getElementById('tb-tg');if(!box)return;
+  box.style.display='block';
+  box.innerHTML='<div style="background:#f0fdf4;border-radius:12px;padding:10px"><div style="font-size:12px;font-weight:800;color:#065f46;margin-bottom:6px">🎯 هدف «'+esc(s.sel)+'»</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+
+    _TB_TARGETS.map(function(n){return '<button type="button" onclick="_tbSetTarget('+n+')" style="padding:7px 14px;border-radius:9px;border:1.5px solid '+(it.t===n?'#059669':'#bbf7d0')+';background:'+(it.t===n?'#059669':'#fff')+';color:'+(it.t===n?'#fff':'#065f46')+';font-family:inherit;font-weight:800;cursor:pointer">'+n+'</button>';}).join('')+
+    '</div><div style="display:flex;gap:6px"><input id="tb-tin" type="number" inputmode="numeric" min="1" max="100000" placeholder="رقم تاني" style="flex:1;min-width:0;padding:8px 10px;border:1.5px solid #bbf7d0;border-radius:9px;font-family:inherit;font-size:14px;direction:rtl">'+
+    '<button type="button" onclick="_tbSetTarget(+document.getElementById(\'tb-tin\').value)" style="padding:0 16px;border:none;border-radius:9px;background:#059669;color:#fff;font-family:inherit;font-weight:800;cursor:pointer">تم</button></div></div>';
+}
+function _tbSetTarget(n){
+  n=Math.floor(+n);
+  if(!(n>=1&&n<=100000))return showToast('⚠️ الهدف رقم من ١ لـ ١٠٠٬٠٠٠','#dc2626');
+  var s=_tbState(),it=_tbItem(s);it.t=n;_tbSave(s);
+  var box=document.getElementById('tb-tg');if(box){box.style.display='none';box.innerHTML='';}
+  _tbRender();
+}
+function _tbCustom(){
+  var box=document.getElementById('tb-tg');if(!box)return;
+  box.style.display='block';
+  box.innerHTML='<div style="background:#f0fdf4;border-radius:12px;padding:10px"><div style="font-size:12px;font-weight:800;color:#065f46;margin-bottom:6px">＋ ذكر جديد</div><div style="display:flex;gap:6px">'+
+    '<input id="tb-nin" type="text" maxlength="40" placeholder="اكتب الذكر" style="flex:1;min-width:0;padding:8px 10px;border:1.5px solid #bbf7d0;border-radius:9px;font-family:inherit;font-size:14px;direction:rtl">'+
+    '<button type="button" onclick="_tbAddCustom()" style="padding:0 16px;border:none;border-radius:9px;background:#059669;color:#fff;font-family:inherit;font-weight:800;cursor:pointer">إضافة</button></div></div>';
+  setTimeout(function(){var i=document.getElementById('tb-nin');if(i)i.focus();},50);
+}
+function _tbAddCustom(){
+  var n=(document.getElementById('tb-nin').value||'').trim();
+  if(!n)return showToast('⚠️ اكتب الذكر','#dc2626');
+  var s=_tbState();
+  if(!s.items[n])s.items[n]={c:0,r:0,t:33,all:0};
+  s.sel=n;_tbSave(s);
+  var box=document.getElementById('tb-tg');if(box){box.style.display='none';box.innerHTML='';}
+  _tbRender();
+}
 </script>
 
 <script>
