@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v406</title>
+<title>مركز الصيانة v409</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v406 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v409 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -220,7 +220,7 @@ document.addEventListener('DOMContentLoaded',function(){
     45) ⚠️ v398–v401 — قرارات المصروفات والسبحة (من صاحب المشروع، وبتسبق بند 37-ج في المصروفات بس):
         أ) فورم «تسجيل مصروف» = صفوف مضغوطة (الاسم يمين/القيمة شمال) + شريط حفظ ثابت. الـids ثابتة ومحدش يغيّرها: exp-amount/exp-type/exp-new-type/exp-employee/exp-pay-kind/exp-sub/exp-sub-chips/exp-party-type/exp-party/exp-note/exp-by/exp-date.
         ب) «الجهة» اتشالت من الشاشة بس حقولها مخفية وبتتحفظ (بند 43) — ممنوع تتمسح من الحفظ عشان المصاريف القديمة.
-        ج) زرار ＋ في المصروفات: ضغطة = فورم مصروف، ضغطة ٥ ثواني = فورم التزام شهري (بدل القايمة الصغيرة في 37-ج). ممنوع نرجّع القايمة من غير طلبه.
+        ج) (اتعدّل في v407) زرار ＋ في المصروفات: ضغطة واحدة بتفتح فورم المصروف فورًا، بدون قايمة وبدون ضغط مطوّل. نوع المصروف جوه الفورم من تحت: «💸 متغير» (مدفوع دلوقتي) / «📌 ثابت» (التزام شهري) — _xfSetKind. وخانة صغيرة «📌 ثابتة» بتفتح قايمة الثابتة المسجّلة للدفع السريع. ممنوع نرجّع القايمة أو الضغط المطوّل من غير طلبه.
         د) الالتزام الثابت = نفس فورم المصروف، بيتسجّل في DB.accounts.fixed_expenses بنفس شكل saveFixedExp (name=العنوان، category=الفرع، note) — saveFixedFromForm للمالك بس.
         هـ) الملاحظة الجاهزة لكل (عنوان+فرع) = DB.settings.expSubNotes (بتتزامن). عنوان «رواتب»: الفروع = أسماء الموظفين + كارت الراتب (_expSalInfo).
         و) إدارة العناوين لما تتفتح من فورم المصروف بتنادي openExpCatManager(true) عشان تقفل وترجع للفورم (window.__onModalClose).
@@ -238,6 +238,8 @@ document.addEventListener('DOMContentLoaded',function(){
 v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
+v407: [💸 المصروفات (طلب صاحب المشروع): (١) زرار ＋ بقى بيفتح فورم المصروف بضغطة واحدة بس (اتشال «الضغط ٥ ثواني» لأنه كان بيحسّسه إن الفتح بطيء؛ قِست الفتح فعليًا ٤١ms بـ١٥٠٠ مصروف) • (٢) نوع المصروف جوه الفورم من تحت: «💸 متغير — مدفوع دلوقتي» / «📌 ثابت — التزام كل شهر»، الاختيار بيبدّل الفورم والأزرار من غير ما تقفل (الثابت: من غير تاريخ ولا «على حساب» + اختيار «ثابت كل شهر / بيختلف») • (٣) خانة صغيرة «📌 ثابتة» فوق بتفتح قايمة المصاريف الثابتة المسجّلة للاختيار والدفع السريع • (٤) إدارة العناوين: زرار «ⓘ إيه معنى العلامات؟» بيشرح ☆ ✏️ ⤵️ ↗️ 📥 🗑️ 🔒 ➕ وكلمات «N فرع/قالب/دوري». ⚠️ لازم يفضل: ＋ ضغطة واحدة بدون مؤقتات، والتبديل متغير/ثابت جوه الفورم (_xfSetKind)، وفورم التعديل من غير زرار النوع.]
+v408: [🛡️ فحص استباقي (من غير شاشات جديدة): (١) إدارة العناوين ⤵️ «حوّل عنوان لفرع»: لو الفرع الجديد عنده ملاحظة جاهزة قبل كده، ملاحظة العنوان القديم كانت بتتمسح وتضيع — دلوقتي بتتدمج معاها (٢) «↩️ تراجع آخر تحويل» كان بيمسح ملاحظة فرع موجود أصلًا تحت العنوان الهدف ومبيرجّعهاش — دلوقتي بيرجّعها زي ما كانت بالظبط. ⚠️ لازم يفضلوا: دمج الملاحظات في _ecmTitleToSubDo + استرجاع ملاحظات الهدف في _ecmUndoConvDo. اختبار: tests/t_v408.py]
 v406: [🔩 الاسكراب: (١) استخراج القطع بخانة واحدة زي المشتريات: بتكتب الاسم فيظهر اللي في المخزن (مع الرصيد والسعر)، ولو مش موجود بيظهر «➕ إضافة «الاسم» كقطعة جديدة»؛ والكمية والسعر في نفس السطر وزرار ＋. لو كتبت اسم موجود بالظبط وداست ＋ بيتضاف على نفس المنتج مش منتج جديد. (٢) قايمة الاسكراب ملمومة: كل ماكينة اسم + الباقي من ثمنها + عدّاد القطع + آخر استخراج + زرار «استخراج قطع»، والقطع وباقي الأزرار بتتفتح بالضغط على الاسم (من غير ما الشاشة تتعاد رسمها، وفاكرة المفتوح). (٣) ترتيب «🕒 آخر استخدام» (آخر استخراج وإلا تاريخ الشراء) فوق كإفتراضي، أو «🔤 الاسم». ⚠️ لازم يفضل: الـids extract-new-name/extract-new-qty/extract-new-price/extract-prod-results، وتكلفة القطعة = نص سعر البيع (v404) ما اتغيّرتش.]
 v405: [💸 الحسابات ← «مصاريف» بقت الأصل بكل التفاصيل (بديل ١ اللي اتفقنا عليه): كل المصروفات (نوع › فرع، ملاحظة، المصدر يدوي/راتب/سلفة/مكافأة/التزام دوري، مين سجّلها، معلّق) مجمّعة باليوم بإجمالي كل يوم + إجمالي الفترة + بحث + فلتر الفترة (مشترك مع التقرير)، وجنبها زرار «📌 الالتزامات الشهرية» (الشاشة القديمة زي ما هي). تقرير المصروفات (الشجرة) فضل مختصر زي ما هو. زرار «📊 التقرير ⇄» في الأصل و«📒 التفاصيل ⇄» في التقرير بينقلوك بين الصفحتين. وأي حفظ/تعديل/حذف بيحدّث الصفحتين. ملف جديد part_55.js. ⚠️ لازم يفضل: الصفحتين بيقروا من نفس DB.expenses ونفس الفترة والصلاحيات (_whoApply)، والتعديل/الحذف من _expLogMenu بس، ومفيش اختيار متعدد في الأصل.]
 v404: [🔩 تكلفة القطعة المستخرجة من الاسكراب = نص سعر البيع اللي بتكتبه للقطعة دي بس (بدل ما كانت بتاخد كل المتبقي من ثمن الماكينة). المتبقي من ثمن الماكينة بيقل بتكلفة القطع (نفس معادلة _scrapRemainingCost)، ولو المتبقي مش كفاية بتاخد اللي فاضل بس، ولما يخلص القطع الجاية تكلفتها ٠. تغيير سعر البيع بيحدّث التكلفة. ⚠️ لازم يفضل: مفيش توزيع للمتبقي على القطع، ومفيش تحويل تلقائي لخسارة (الخسارة بس لما تسجّلها «مستنفدة» بإيدك زي ما كانت)، وتكلفة منتج الماكينة = _scrapRemainingCost (دستور ٢٤). والتكلفة اللي بتكتبها بإيدك بتفضل زي ما هي.]
@@ -2082,6 +2084,7 @@ v110: [إصلاحات وإضافات] 1) نقل بيانات الفاتورة م
 v109: [كود مركزي] كل عميل وكل مورد بياخد كود ثابت غير قابل للتكرار (C-0001 / S-0001) — العملاء والموردين القدامى اتاخدلهم أكواد تلقائي أول ما التطبيق يفتح من غير ما يتغير فيهم أي حاجة تانية، وأي عميل/مورد جديد أو مشترى بياخد كوده مباشرة. الكود ده هيبقى الأساس اللي هنبني عليه لاحقًا (تتبع المخزون حسب المورد، عمر القطع). الاسم لسه هو الأساس في العرض والبحث زي ما هو، الكود إضافة للتوثيق والدقة بس.
 v108: [إصلاح شامل] 1) ترتيب "الأحدث" في 15 شاشة كان بيقارن بمعرف عشوائي (UUID) بدل التاريخ — اتصلح ليعتمد على تاريخ السجل. 2) تعديل مشترى موجود كان مابيحدّثش دين المورد المرتبط — دلوقتي بيتزامن تلقائي. 3) اسم ملف النسخة الاحتياطية كان بيتكرر لو صدّرت أكتر من مرة في نفس اليوم فيبان "بيتمسح" — اتضاف الوقت للاسم. 4) إضافة قطعة من الاسكراب لفاتورة شغالة كانت بتمسح اسم العميل والحقول المكتوبة — اتصلح بحفظ القيم الحقيقية قبل فتح شاشة الاسكراب بدل نسخة HTML ثابتة. 5) أُضيفت خانة بحث داخل شاشة "التحركات" (تبويب الكل). 6) عند توزيع الأرباح: خيار جديد "وزّع على المستثمرين في الدورة دي؟" يقدر يلغيه لو مش عايز. 7) شاشة العملاء: كارت جديد قابل للضغط "عميل مسجّل بس ملوش ولا تحرك ولا فاتورة".
 v107: [تحسين] "مش فاكر قيمة المخزون اليدوي" — بدل ما نطلب من صاحب المحل يفتكر رقم قديم،
+v409: [⚙️🛡️ (١) إصدار أوتوماتيك: release.py بيزوّد APP_VERSION و<title> و BUILD_STAMP والـChangelog والحزم لوحده، و run_tests.sh بقى بيكتشف ملفات الاختبار لوحده ويفشل فعلًا لو أي اختبار فشل (قبل كده كان بيطبع بس) • (٢) ☁️ تذكير نسخة احتياطية أسبوعي للمالك (part_56.js): شريط مرة في اليوم لو عدّى ٧ أيام على آخر «نسخة من السيرفر» — المالك بس، ومفيش كتابة في DB. ⚠️ لازم يفضل: النسخة الفاشلة/الناقصة ما بتتحسبش. اختبار: tests/t_v409.py]
      كارت "📦 قيمة مخزون مُدخل يدويًا" (من v106) بقى بيوريه تلقائيًا: قيمة المخزون الحالي
      بالكامل، وعدد عمليات "مشترى" المسجّلة عنده (لو صفر، معناها كل المخزون الحالي دخل
      يدويًا شبه أكيد)، وزرار "🧮 احسب تلقائيًا من المخزون الحالي" بيملي الرقم المقترح
@@ -2160,6 +2163,9 @@ body.ls-compact #sales-list .card.lc-open .lc-x.lc-f{display:flex!important}
 .xf-amt input{width:60%;max-width:220px;text-align:center;font-size:30px;font-weight:800;border:none;background:transparent;outline:none;font-family:inherit;color:#0f172a;padding:4px}
 .xf-amt span{font-size:14px;font-weight:800;color:#64748b}
 .xf-amt{position:relative}
+.xf-fx{position:absolute;right:0;top:6px;border:1.5px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.2}
+.xf-kind{flex:1;border:2px solid #e2e8f0;background:#f1f5f9;color:#64748b;border-radius:11px;padding:7px 4px;font-family:inherit;font-size:13px;font-weight:900;cursor:pointer;line-height:1.35}
+.xf-kind small{font-size:10px;font-weight:700;opacity:.85}
 .xf-i{position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;border:1.5px solid #cbd5e1;background:#fff;color:#64748b;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1;padding:0}
 .xf-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef2f7}
 .xf-row.xf-blk{align-items:flex-start}
@@ -6311,7 +6317,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=406;
+var APP_VERSION=409;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -16565,7 +16571,7 @@ function openExpenseModal(prefill){
   document.getElementById('modal-body').innerHTML=
     '<div id="xf-help" class="xf-hint" style="display:none">💡 سجّل هنا المبالغ المدفوعة فعلاً. الرواتب والمصاريف الدورية تجدها في الحسابات.</div>'+
     // ⚠️ v398 — شاشة المصروف: صفوف مضغوطة (الاسم يمين / القيمة شمال) + مبلغ كبير فوق + شريط حفظ ثابت تحت. كل الـids والدوال زي ما هي (saveExpense بيقراها) — ممنوع تتغيّر الـids.
-    '<div class="xf-amt"><button type="button" class="xf-i" title="شرح" onclick="var e=document.getElementById(\'xf-help\');e.style.display=(e.style.display===\'none\')?\'block\':\'none\'">ⓘ</button><input id="exp-amount" type="number" step="any" inputmode="decimal" placeholder="0" value="'+esc(prefill&&prefill.amount!=null?prefill.amount:'')+'"><span>ج.م</span></div>'+
+    '<div class="xf-amt">'+((prefill&&prefill.editId)?'':'<button type="button" class="xf-fx" title="اختار من المصاريف الثابتة" onclick="_xfOpenFixedList()">📌 ثابتة</button>')+'<button type="button" class="xf-i" title="شرح" onclick="var e=document.getElementById(\'xf-help\');e.style.display=(e.style.display===\'none\')?\'block\':\'none\'">ⓘ</button><input id="exp-amount" type="number" step="any" inputmode="decimal" placeholder="0" value="'+esc(prefill&&prefill.amount!=null?prefill.amount:'')+'"><span>ج.م</span></div>'+
 
     '<div class="xf-row"><div class="xf-l">العنوان<span class="required">*</span></div><div class="xf-c xf-two">'+
     '<select id="exp-type" onchange="onExpCatChange()">'+_expTitleOptionsHtml(defaultCat)+'</select>'+ // ⚠️ v341 — مجموعات: مفضلة / الأكثر استخدامًا / الباقي
@@ -16599,26 +16605,26 @@ function openExpenseModal(prefill){
 
     '<div class="xf-row"><div class="xf-l">ملاحظات</div><div class="xf-c"><textarea id="exp-note" rows="1" placeholder="اختياري">'+esc(prefill?prefill.note||'':'')+'</textarea></div></div>'+
     (window.__isOwner?'<div class="xf-row xf-r-by"><div class="xf-l">👤 على حساب</div><div class="xf-c"><select id="exp-by"><option value="">أنا (على حسابي)</option>'+(DB.accounts.employees||[]).filter(function(e){return e.linked_profile_id;}).map(function(e){return '<option value="'+e.linked_profile_id+'">'+esc(e.name)+'</option>';}).join('')+'</select></div></div>':'')+
+    // ⚠️ v407 — نوع المصروف جوه الفورم: 💸 متغير (مدفوع دلوقتي) / 📌 ثابت (التزام شهري). الاختيار بيبدّل الفورم والأزرار من غير ما تقفل (زرار ＋ بقى ضغطة واحدة بس). لازم يفضل.
+    ((prefill&&prefill.editId)?'':'<div class="xf-row"><div class="xf-l">نوع المصروف</div><div class="xf-c" style="display:flex;gap:6px">'+
+      '<button type="button" id="xf-k-var" onclick="_xfSetKind(false)" class="xf-kind">💸 متغير<br><small>مدفوع دلوقتي</small></button>'+
+      '<button type="button" id="xf-k-fix" onclick="_xfSetKind(true)" class="xf-kind">📌 ثابت<br><small>التزام كل شهر</small></button></div></div>')+
     '<div class="modal-actions xf-bar">'+
-    (__fx?
-      '<button class="btn btn-orange btn-full" onclick="__runOnce(this,function(){return saveFixedFromForm()})">📌 حفظ كالتزام شهري</button>'+
-      '<button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>'
-    :((prefill&&prefill.editId)?
+    '<div id="xf-act-var" style="display:flex;gap:8px;width:100%">'+
+    ((prefill&&prefill.editId)?
       '<button class="btn btn-orange btn-full" onclick="__runOnce(this,function(){return saveExpense(true,'+jsStr(prefill.editId)+')})">💾 حفظ التعديل</button>'+
-      '<button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>'
+      '<button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button>'
     :
       '<button class="btn btn-orange btn-full" onclick="__runOnce(this,function(){saveExpense(false)})">💾 حفظ وإضافة تاني</button>'+
-      '<button class="btn btn-outline btn-full" onclick="__runOnce(this,function(){saveExpense(true)})">💾 حفظ وإغلاق</button></div>'));
+      '<button class="btn btn-outline btn-full" onclick="__runOnce(this,function(){saveExpense(true)})">💾 حفظ وإغلاق</button>')+'</div>'+
+    '<div id="xf-act-fix" style="display:none;gap:8px;width:100%">'+
+      '<button class="btn btn-orange btn-full" onclick="__runOnce(this,function(){return saveFixedFromForm()})">📌 حفظ كالتزام شهري</button>'+
+      '<button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div></div>';
+
   openModal();
   setTimeout(function(){
     onExpCatChange();
-    if(__fx){ // ⚠️ v400 — الالتزام ملوش تاريخ دفع ولا «على حساب»؛ والنوع: ثابت / متغير
-      ['.xf-r-date','.xf-r-by'].forEach(function(q){var r=document.querySelector(q);if(r)r.style.display='none';});
-      var hp=document.getElementById('xf-help');if(hp)hp.textContent='💡 ده التزام بيتكرر كل شهر. هيظهر في الحسابات تحت «المصاريف الدورية» مع المتبقي منه، ولما تدفعه بيتسجّل مصروف عادي.';
-      var nt=document.getElementById('exp-note');
-      var nr=nt&&nt.closest('.xf-row');
-      if(nr&&!document.getElementById('xf-fx-type'))nr.insertAdjacentHTML('afterend','<div class="xf-row"><div class="xf-l">النوع</div><div class="xf-c"><select id="xf-fx-type"><option value="fixed">🔴 ثابت — نفس المبلغ كل شهر</option><option value="variable">🟡 متغير — بيختلف كل شهر</option></select></div></div>');
-    }
+    _xfSetKind(!!__fx); // ⚠️ v407 — الوضع الابتدائي (متغير غالبًا)
     // ⚠️ v252 — في وضع التعديل: نرجّع الموظف ونوع الصرف وصاحب المصروف
     if(prefill&&prefill.editId){
       var eEl=document.getElementById('exp-employee');if(eEl&&prefill.employee_id){eEl.value=prefill.employee_id;try{_expPickEmp(prefill.employee_id);}catch(_e){}}
@@ -16633,6 +16639,32 @@ function openExpenseModal(prefill){
   },60);
 }
 
+// ⚠️ v407 — تبديل الفورم بين «متغير» (مصروف مدفوع) و«ثابت» (التزام شهري) من جوه الفورم.
+var _XF_HELP_VAR='💡 سجّل هنا المبالغ المدفوعة فعلاً. الرواتب والمصاريف الدورية تجدها في الحسابات.';
+function _xfSetKind(fx){
+  window.__xfFixed=!!fx;
+  var k1=document.getElementById('xf-k-var'),k2=document.getElementById('xf-k-fix');
+  var paint=function(b,on,c){if(!b)return;b.style.background=on?c:'#f1f5f9';b.style.color=on?'#fff':'#64748b';b.style.borderColor=on?c:'#e2e8f0';};
+  paint(k1,!fx,'#ea580c');paint(k2,!!fx,'#7c3aed');
+  ['.xf-r-date','.xf-r-by'].forEach(function(q){var r=document.querySelector(q);if(r)r.style.display=fx?'none':'';});
+  var av=document.getElementById('xf-act-var'),af=document.getElementById('xf-act-fix');
+  if(av)av.style.display=fx?'none':'flex';if(af)af.style.display=fx?'flex':'none';
+  var hp=document.getElementById('xf-help');
+  if(hp)hp.textContent=fx?'💡 ده التزام بيتكرر كل شهر. هيظهر في الحسابات تحت «المصاريف الدورية» مع المتبقي منه، ولما تدفعه بيتسجّل مصروف عادي.':_XF_HELP_VAR;
+  var t=document.getElementById('modal-title');
+  if(t&&document.getElementById('xf-k-var'))t.textContent=fx?'📌 التزام شهري ثابت':'💸 تسجيل مصروف مدفوع';
+  var row=document.getElementById('xf-fx-row');
+  if(fx&&!row){
+    var nt=document.getElementById('exp-note'),nr=nt&&nt.closest('.xf-row');
+    if(nr)nr.insertAdjacentHTML('afterend','<div id="xf-fx-row" class="xf-row"><div class="xf-l">المبلغ</div><div class="xf-c"><select id="xf-fx-type"><option value="fixed">🔴 ثابت — نفس المبلغ كل شهر</option><option value="variable">🟡 بيختلف — كل شهر برقم</option></select></div></div>');
+  }else if(row){row.style.display=fx?'':'none';}
+}
+// ⚠️ v407 — خانة «📌 ثابتة» الصغيرة: بتفتح قايمة المصاريف الثابتة المسجّلة للاختيار (دفع سريع بنفس شاشة الدفع القديمة)
+function _xfOpenFixedList(){
+  var n=((DB.accounts&&DB.accounts.fixed_expenses)||[]).filter(function(e){return e.active!==false;}).length;
+  if(!n)return showToast('⚠️ مفيش مصاريف ثابتة مسجّلة — اختار «📌 ثابت» من تحت عشان تسجّل واحد','#d97706');
+  closeModal();openFixedExpensesQuickModal();
+}
 // ⚠️ v400 — حفظ التزام شهري من نفس فورم المصروف. بنفس شكل سجل fixed_expenses القديم بالظبط (name=العنوان، category=الفرع)، فالدفع والتقارير والزيادة الدورية بتشتغل زي ما هي.
 async function saveFixedFromForm(){
   if(!window.__isOwner){showToast('🚫 الالتزامات الشهرية للمالك بس. كلم المالك.','#dc2626');return;} // ⚠️ v400 — نفس صلاحية شاشة المصاريف الدورية في الحسابات
@@ -17032,7 +17064,10 @@ function _ecmTitleToSubDo(x,y){
   if(st.expSubNotes){Object.keys(st.expSubNotes).forEach(function(k){
     if(k.indexOf(x+_ECM_SEP)!==0)return;
     var old=k.slice(x.length+1),nk=y+_ECM_SEP+_ecmConvName(x,old);
-    if(!st.expSubNotes[nk])st.expSubNotes[nk]=st.expSubNotes[k];delete st.expSubNotes[k];
+    // ⚠️ v408 — لو الفرع الجديد عنده ملاحظة قبل كده: ندمج الاتنين بدل ما ملاحظة العنوان القديم تضيع. ⚠️ لازم يفضل.
+    var __o=st.expSubNotes[k],__d=st.expSubNotes[nk];
+    if(!__d)st.expSubNotes[nk]=__o;else if(__o&&__d.indexOf(__o)===-1)st.expSubNotes[nk]=__d+'\n— '+__o;
+    delete st.expSubNotes[k];
   });}
   // المفضلة/المخفي
   var wasPin=!!m.pins[x];_expMetaDrop(x);if(wasPin)m.pins[y+_ECM_SEP+x]=true;
@@ -17057,7 +17092,12 @@ function _ecmUndoConvDo(){
   // الملاحظات
   st.expSubNotes=st.expSubNotes||{};
   snap.newSubs.forEach(function(n){delete st.expSubNotes[y+_ECM_SEP+n];});
-  Object.keys(snap.notes||{}).forEach(function(k){if(k.indexOf(x+_ECM_SEP)===0||k===x+_ECM_SEP)st.expSubNotes[k]=snap.notes[k];});
+  // ⚠️ v408 — نرجّع كمان ملاحظات الفروع اللي كانت موجودة أصلًا تحت العنوان الهدف (كانت بتتمسح مع التراجع). ⚠️ لازم يفضل.
+  Object.keys(snap.notes||{}).forEach(function(k){
+    var isX=(k.indexOf(x+_ECM_SEP)===0||k===x+_ECM_SEP);
+    var isY=snap.newSubs.some(function(n){return k===y+_ECM_SEP+n;});
+    if(isX||isY)st.expSubNotes[k]=snap.notes[k];
+  });
   // المفضلة/المخفي
   delete m.pins[y+_ECM_SEP+x];
   Object.keys(snap.meta.pins||{}).forEach(function(k){if(k===x||k.indexOf(x+_ECM_SEP)===0)m.pins[k]=true;});
@@ -17079,6 +17119,10 @@ function openExpCatManager(backToForm){
   document.getElementById('modal-title').textContent='🗂️ العناوين والفروع';
   document.getElementById('modal-body').innerHTML=
     '<div style="display:flex;gap:6px;margin-bottom:8px"><input id="ecm-q" type="search" placeholder="🔍 دوّر على عنوان أو فرع..." value="'+esc(_ecmQ)+'" oninput="_ecmQ=this.value;_ecmRender()" style="flex:1;min-width:0;padding:9px 12px;border:2px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:13px"><button class="btn btn-orange" style="padding:0 14px;border-radius:10px;font-size:12px" onclick="_ecmAct(this,\'at\')">+ عنوان</button></div>'+
+    // ⚠️ v407 — شرح العلامات (ⓘ)
+    '<div style="display:flex;justify-content:flex-end;margin:-2px 0 6px"><button type="button" onclick="var e=document.getElementById(\'ecm-legend\');e.style.display=(e.style.display===\'none\')?\'block\':\'none\'" style="border:1.5px solid #cbd5e1;background:#fff;color:#64748b;border-radius:9px;padding:4px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer">ⓘ إيه معنى العلامات؟</button></div>'+
+    '<div id="ecm-legend" style="display:none;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:11px;padding:9px 11px;margin-bottom:8px;font-size:12px;line-height:2;color:#334155">'+
+      '<b>☆</b> مفضّل — يظهر أول في الاختيار<br><b>✏️</b> غيّر الاسم، أو ادمجه في عنوان/فرع تاني<br><b>⤵️</b> حوّل العنوان لفرع تحت عنوان تاني<br><b>↗️</b> انقل الفرع لعنوان تاني<br><b>📥</b> إخفاء من القايمة من غير مسح (بيرجع بزرار ↩️)<br><b>🗑️</b> حذف — بيظهر بس لو مش مستخدم في أي مصروف<br><b>🔒</b> مقفول (الرواتب)<br><b>➕ فرع</b> ضيف فرع جديد للعنوان<br><b>◂</b> دوس على اسم العنوان تشوف فروعه<br><b>🧹 إخفاءهم</b> يخفي كل اللي عمره ما اتستخدم مرة واحدة (مش بيمسح، تقدر ترجّعهم)<br><span style="color:#94a3b8">«N فرع» = عدد الفروع • «N قالب» = قوالب محفوظة • «N دوري» = التزامات شهرية على العنوان ده</span></div>'+
     '<div id="ecm-sort"></div><div id="ecm-flags"></div><div id="ecm-list"></div>'+
     '<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">إغلاق</button></div>';
   _ecmRender();
@@ -22914,27 +22958,9 @@ function _expSearchToggle(){
   if(_expSearchOpen){var q=document.getElementById('exp-q');if(q)q.focus();}
 }
 function _expFabHtml(){
-  // ⚠️ v400 — ＋ ضغطة عادية = مصروف جديد، ضغطة مطوّلة ٥ ثواني = التزام شهري ثابت (الدايرة بتتملي وهو ماسك). ⚠️ لازم يفضل: متتحولش لقايمة تاني.
+  // ⚠️ v407 — ＋ بيفتح فورم المصروف بضغطة واحدة وبس (اتشال «الضغط المطوّل ٥ ثواني» لأنه كان بيحسّسك إنه بطيء). اختيار متغير/ثابت جوه الفورم نفسه. لازم يفضل.
   return '<div id="exp-fab-wrap" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40">'+
-    '<button type="button" id="exp-fab" title="ضغطة = مصروف • اضغط مطولًا ٥ ثواني = التزام شهري" oncontextmenu="return false" onpointerdown="_expFabDown(event)" onpointerup="_expFabUp()" onpointerleave="_expFabUp(true)" onpointercancel="_expFabUp(true)" onclick="_expFabClick()" style="width:56px;height:56px;border-radius:50%;border:none;background-color:#ea580c;background-image:linear-gradient(#7c2d12,#7c2d12);background-repeat:no-repeat;background-position:bottom;background-size:100% 0;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(234,88,12,.45);touch-action:manipulation;-webkit-user-select:none;user-select:none">＋</button></div>';
-}
-var _expFabT=null,_expFabFired=false;
-function _expFabDown(ev){
-  var b=document.getElementById('exp-fab');if(!b)return;
-  _expFabFired=false;clearTimeout(_expFabT);
-  b.style.transition='background-size 5s linear';b.style.backgroundSize='100% 100%';
-  _expFabT=setTimeout(function(){
-    _expFabFired=true;_expFabReset();
-    try{navigator.vibrate&&navigator.vibrate(60);}catch(e){}
-    if(!window.__isOwner){showToast('🚫 الالتزامات الشهرية للمالك بس','#dc2626');return;}
-    openExpenseModal({fixedMode:true});
-  },5000);
-}
-function _expFabReset(){var b=document.getElementById('exp-fab');if(b){b.style.transition='none';b.style.backgroundSize='100% 0';}}
-function _expFabUp(){clearTimeout(_expFabT);_expFabT=null;_expFabReset();}
-function _expFabClick(){
-  if(_expFabFired){_expFabFired=false;return;} // الضغطة المطوّلة فتحت الالتزام خلاص
-  openExpenseModal();
+    '<button type="button" id="exp-fab" title="مصروف جديد" onclick="openExpenseModal()" style="width:56px;height:56px;border-radius:50%;border:none;background:#ea580c;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(234,88,12,.45);touch-action:manipulation;-webkit-tap-highlight-color:transparent">＋</button></div>';
 }
 function _expFabToggle(){} // متروكة فاضية عشان أي استدعاء قديم ما يكسرش
 function _expMenu(){
@@ -37387,6 +37413,49 @@ function _goAccExpenses(){
   navigate('accounting');
   setTimeout(function(){document.querySelectorAll('#screen-accounting .acc-tab').forEach(function(t){t.classList.remove('active');});var b=document.getElementById('acc-tab-fixed_exp');if(b)b.classList.add('active');renderAccounting();},60);
 }
+// ===== ⚠️ v409 — تذكير النسخة الاحتياطية الأسبوعية (مهمة ٣٥) =====
+// الخطة المجانية في Supabase مفيهاش نسخ تلقائي، فالمالك بس بيتنبّه (مرة واحدة في اليوم كحد أقصى) لو عدّى ٧ أيام (أو عمره ما خد نسخة) على آخر «نسخة من السيرفر».
+// مفيش حفظ ولا كتابة في DB: بس شريط تنبيه + زرار بينادي exportServerBackup الموجودة. ⚠️ لازم يفضل: المالك بس، مرة في اليوم، والنسخة الفاشلة/الناقصة ما بتتحسبش (mc8_last_server_backup بتتكتب بس لما النسخة تكتمل).
+(function(){
+  var DAYS=7, DAY_MS=86400000;
+  function daysSince(iso){ var t=Date.parse(iso||''); return isNaN(t)?Infinity:Math.floor((Date.now()-t)/DAY_MS); }
+  function shouldRemind(){
+    try{
+      if(!window.__isOwner) return false;
+      if(typeof sb==='undefined'||!sb) return false;
+      if(typeof navigator!=='undefined'&&navigator.onLine===false) return false;
+      var last=localStorage.getItem('mc8_last_server_backup'); try{ last=JSON.parse(last); }catch(e){}
+      if(daysSince(last)<DAYS) return false;
+      var snooze=localStorage.getItem('mc8_bk_remind_day');
+      if(snooze===new Date().toISOString().slice(0,10)) return false;
+      return true;
+    }catch(e){ return false; }
+  }
+  window.__bkRemindShould=shouldRemind;
+  window.__bkRemindHide=function(snooze){
+    var el=document.getElementById('bk-remind'); if(el) el.remove();
+    if(snooze){ try{ localStorage.setItem('mc8_bk_remind_day',new Date().toISOString().slice(0,10)); }catch(e){} }
+  };
+  window.__bkRemindNow=function(){ window.__bkRemindHide(true); try{ exportServerBackup(); }catch(e){} };
+  window.__bkRemindShow=function(){
+    if(document.getElementById('bk-remind')) return;
+    var last=null; try{ last=JSON.parse(localStorage.getItem('mc8_last_server_backup')||'null'); }catch(e){}
+    var d=daysSince(last), msg=(d===Infinity)?'عمرك ما خدت نسخة من السيرفر':'عدّى '+d+' يوم على آخر نسخة من السيرفر';
+    var el=document.createElement('div'); el.id='bk-remind';
+    el.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:9000;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-family:inherit;direction:rtl;max-width:520px;margin:0 auto';
+    el.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#92400e;margin-bottom:8px">☁️ '+msg+' — خُد نسخة احتياطية عشان بياناتك تفضل في أمان</div>'+
+      '<div style="display:flex;gap:8px"><button type="button" onclick="__bkRemindNow()" style="flex:1;border:none;background:#16a34a;color:#fff;border-radius:10px;padding:8px;font-family:inherit;font-weight:800;font-size:12.5px">خُد نسخة دلوقتي</button>'+
+      '<button type="button" onclick="__bkRemindHide(true)" style="border:1.5px solid #e2e8f0;background:#fff;color:#64748b;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:12.5px">بعدين</button></div>';
+    document.body.appendChild(el);
+  };
+  // نفحص بعد الدخول بشوية (مش في أول لحظة عشان ما نزاحمش شاشة «جاري فتح التطبيق»)
+  var tries=0, iv=setInterval(function(){
+    tries++; if(tries>40){ clearInterval(iv); return; }          // نحاول لحد ~٢ دقيقة
+    if(!window.__isOwner) return;
+    clearInterval(iv);
+    setTimeout(function(){ try{ if(shouldRemind()) window.__bkRemindShow(); }catch(e){} },6000);
+  },3000);
+})();
 </script>
 
 <script>
