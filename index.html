@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v411</title>
+<title>مركز الصيانة v413</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v411 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v413 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -2087,6 +2087,8 @@ v107: [تحسين] "مش فاكر قيمة المخزون اليدوي" — بد
 v409: [⚙️🛡️ (١) إصدار أوتوماتيك: release.py بيزوّد APP_VERSION و<title> و BUILD_STAMP والـChangelog والحزم لوحده، و run_tests.sh بقى بيكتشف ملفات الاختبار لوحده ويفشل فعلًا لو أي اختبار فشل (قبل كده كان بيطبع بس) • (٢) ☁️ تذكير نسخة احتياطية أسبوعي للمالك (part_56.js): شريط مرة في اليوم لو عدّى ٧ أيام على آخر «نسخة من السيرفر» — المالك بس، ومفيش كتابة في DB. ⚠️ لازم يفضل: النسخة الفاشلة/الناقصة ما بتتحسبش. اختبار: tests/t_v409.py]
 v410: [🧱 v410: (١) 🛡️ شرايط «مفيش نت/أخطاء» كانت بتغطي عنوان الصفحة والزراير — دلوقتي بتحجز مساحة وبتختفي لوحدها (الهادئ) وشريط المزامنة اتقصّر. ⚠️ لازم يفضل: __errReserve (٢) 📦 مكتبة Supabase متثبّتة 2.109.0 + نسخة unpkg احتياطية + sw.js v22 (٣) 🛒 المشتريات بقت زي المبيعات (كروت مدمجة + 🎚️ فلتر + 📌 افتراضي + تحديد متعدد + تجميع بالمورد اختياري) وخيار شكل القوائم اتشال (المدمج ثابت) و«أرشيف الموردين» اتدمج فيها (٤) 🤝 المستثمرين: نفذ←مستخدم + مقارنة الاستثمار بتكلفة البضاعة الحقيقية (٥) 💸 المصروفات الجماعية 3 أشكال بتبديل + منع مبلغ من غير عنوان ومنع «رواتب» (٦) 🧱 قالب_المخزن.md (ق.م) + sql/rls_fix_v385.sql. اختبار: tests/t_v410.py و t_v410_batch.py]
 v411: [🎨🧩 v411: (١) 🎨 شكل الشاشات في الإعدادات: رجوع للقديم لكل شكل جديد — قوائم المبيعات/المشتريات (مدمج↔كروت)، صفحة المشتريات (جديد↔القديم المجمّع بالمورد بإحصائياته)، المصروفات الجماعية. ⚠️ لازم يفضل: أي شكل جديد ليه صف رجوع هناك (٢) 🧩 أطقم وقت الشراء: تعريف طقم من بنود المشترى (اسم + عدد أطقم) يتسجّل بعد نجاح الحفظ فقط، والاسم ما يتكررش؛ وفي البيع ✂️ لاختيار قطع من الطقم أو الطقم كله بضغطة (٣) 🛡️ شريط تذكير النسخة تحت النوافذ ويستنى لحد ما تتقفل. اختبار: tests/t_v411.py]
+v412: [💳🛡️ v412: (١) 💳 الديون بنمط ق.م: بحث + 🎚️ فلتر (النوع/الفترة/مين سجّل/المصدر/الترتيب) + 📌 افتراضي + سطر فلاتر + سطر ملخص بدل ٣ كروت كبيرة، والقديم من الإعدادات ← شكل الشاشات (getDebtsLayout). ⚠️ لازم يفضل: كروت الأشخاص والتجميع والأرشيف والمصدر اليدوي زي ما هم (٢) 🗄️ sql/schema_fingerprint.sql + ledger.sql + README لمزامنة مشروعي Supabase. اختبار: tests/t_v412.py]
+v413: [📋🔧 v413: (١) 📋 المهام بنمط ق.م: بحث (حتى الفرعية) + 🎚️ فلتر الحالة/الأولوية/الفترة للمنجزة/المهندس/الترتيب + 📌 افتراضي + سطر ملخص (getTasksLayout). ⚠️ لازم يفضل: المعلّقة تظهر دايمًا بغض النظر عن الفترة، والمؤقّت والفرعية زي ما هم (٢) 🔧 التحركات (تاب الكل) بنمط ق.م: بحث + 🎚️ فلتر الحالة/الفترة/المهندس/الترتيب + 📌 افتراضي + سطر ملخص قابل للضغط بدل ٥ كروت (getMovLayout). ⚠️ لازم يفضل: الطباعة والأرشيف والكروت ومنطق sortedMovements (٣) 🗄️ sql/schema_diff_drilldown.sql. اختبار: tests/t_v413.py و t_v413_mov.py]
      كارت "📦 قيمة مخزون مُدخل يدويًا" (من v106) بقى بيوريه تلقائيًا: قيمة المخزون الحالي
      بالكامل، وعدد عمليات "مشترى" المسجّلة عنده (لو صفر، معناها كل المخزون الحالي دخل
      يدويًا شبه أكيد)، وزرار "🧮 احسب تلقائيًا من المخزون الحالي" بيملي الرقم المقترح
@@ -2117,6 +2119,8 @@ input[type=number]{direction:ltr;text-align:center}
 .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:10px}
 /* ⚠️ v385 — شكل القوائم «مدمج» (إعدادات ← عام): كروت أصغر والتفاصيل مخفية وبتفتح بلمسة على الكارت */
 body.pl-old #purch-fbtn{display:none}
+body.dl-old #debts-bar{display:none}
+body.tl-old #tasks-bar{display:none}
 body.ls-compact #sales-list .card,body.ls-compact #purchases-list .card{padding:7px 10px;margin-bottom:5px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 body.ls-compact #sales-list .lc-x,body.ls-compact #purchases-list .lc-x{display:none!important}
 body.ls-compact #sales-list .card.lc-open .lc-x{display:block!important}
@@ -6167,6 +6171,10 @@ async function __pushBlobSafe(id){
           <button class="btn-add" style="background:#dc2626" onclick="openDebtModal('supplier')">+ دين لمورد</button>
         </div>
       </div>
+      <!-- ⚠️ v412 — الديون بنمط ق.م: بحث + 🎚️ فلتر + سطر فلاتر + سطر ملخص (والشكل القديم من الإعدادات ← شكل الشاشات). ⚠️ لازم يفضل. -->
+      <div id="debts-bar" style="position:sticky;top:0;z-index:5;background:#f1f5f9;padding-top:2px;margin-top:-2px">
+        <div class="inv-bar"><input type="text" class="search-input" placeholder="🔍 دوّر بالاسم أو الوصف..." id="debt-search-bar" oninput="onDebtSearchInput(this.value)"><button class="inv-fbtn" id="debt-fbtn" onclick="openDebtFilter()">🎚️ فلتر</button></div>
+      </div>
       <div id="debts-period-filter"></div>
       <div id="debts-list"></div>
     </div>
@@ -6178,6 +6186,10 @@ async function __pushBlobSafe(id){
           <button class="btn-add" onclick="openTaskModal()">+ مهمة</button>
           <button class="btn-add" style="background:#ea580c" onclick="navigate('tasks-report')">📊</button>
         </div>
+      </div>
+      <!-- ⚠️ v413 — المهام بنمط ق.م (والقديم من الإعدادات ← شكل الشاشات). ⚠️ لازم يفضل. -->
+      <div id="tasks-bar" style="position:sticky;top:0;z-index:5;background:#f1f5f9;padding-top:2px;margin-top:-2px">
+        <div class="inv-bar"><input type="text" class="search-input" placeholder="🔍 دوّر في المهام..." id="tasks-search" oninput="onTasksSearchInput(this.value)"><button class="inv-fbtn" id="tasks-fbtn" onclick="openTasksFilter()">🎚️ فلتر</button></div>
       </div>
       <div id="tasks-period-filter"></div>
       <div id="tasks-list"></div>
@@ -6329,7 +6341,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=411;
+var APP_VERSION=413;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -15609,10 +15621,58 @@ function _isDebtLinked(d){
   // "مشترى — " فاضل بس fallback للديون القديمة اللي اتسجلت قبل الإصلاح ومفيهاش الحقل ده.
   return !!d.source_sale_id||!!d.source_purchase_id||String(d.details||d.desc||'').indexOf('مشترى — ')===0;
 }
+// ⚠️ v412 — صفحة الديون بنمط ق.م (بحث + 🎚️ فلتر + سطر فلاتر نشطة + سطر ملخص واحد بدل ٣ كروت كبيرة) — والرجوع للقديم من الإعدادات ← 🎨 شكل الشاشات. ⚠️ لازم يفضل.
+// التجميع بالاسم وكروت الأشخاص ومنطق الأرشيف/اليدوي زي ما هم بالظبط (نفس renderDebts)؛ اللي اتغيّر الفلاتر والملخص بس.
+function getDebtsLayout(){ return LS.get('mc8_debts_layout','new')==='old'?'old':'new'; }
+function applyDebtsLayout(){ try{ var o=getDebtsLayout()==='old'; document.body.classList.toggle('dl-old',o); var i=document.getElementById('debt-search-bar'); if(i)i.id=o?'debt-search-bar-x':'debt-search-bar'; var j=document.getElementById('debt-search-bar-x'); if(j&&!o)j.id='debt-search-bar'; }catch(e){} }
+function setDebtsLayout(m){ LS.set('mc8_debts_layout',m==='old'?'old':'new'); applyDebtsLayout(); try{ renderDebts(); }catch(e){} try{ renderSettings(); }catch(e){} showToast(m==='old'?'↩️ رجع شكل الديون القديم':'✨ شكل الديون الجديد','#0891b2'); }
+var _debtDefApplied=false;
+function _debtApplyDefault(){ var d=DB.settings&&DB.settings.debtDefaultFilter; if(d){ currentDebtTab=(d.tab==='supplier'||d.tab==='all')?d.tab:'customer'; _debtSort=d.sort||'newest'; _debtManualOnly=!!d.manual; } }
+function debtPinFilter(){ if(!DB.settings)DB.settings={}; DB.settings.debtDefaultFilter={tab:currentDebtTab,sort:_debtSort,manual:_debtManualOnly}; persist(); showToast('📌 اتثبّت فلتر الديون كافتراضي','#0891b2'); _debtFilterRender(); }
+function debtUnpinFilter(){ if(DB.settings&&DB.settings.debtDefaultFilter){ delete DB.settings.debtDefaultFilter; persist(); } showToast('🗑️ اتشال الفلتر الافتراضي','#64748b'); }
+function debtBackToDefault(){ _debtPeriod.mode='all'; _whoF.debts=''; _debtSort='newest'; _debtManualOnly=false; currentDebtTab='customer'; _debtSearch=''; _debtApplyDefault(); _debtRefreshAll(); showToast('↺ رجع للفلتر الافتراضي','#0891b2'); }
+function debtResetFilters(){ _debtPeriod.mode='all'; _whoF.debts=''; _debtSort='newest'; _debtManualOnly=false; _debtSearch=''; _debtRefreshAll(); }
+function _debtRefreshAll(){ renderDebts(); if(document.getElementById('debt-flt-body'))_debtFilterRender(); }
+function _debtFltChanged(){ _debtRefreshAll(); }
+function debtClearF(k){ if(k==='period')_debtPeriod.mode='all'; else if(k==='who')_whoF.debts=''; else if(k==='manual')_debtManualOnly=false; else if(k==='sort')_debtSort='newest'; else if(k==='search')_debtSearch=''; _debtRefreshAll(); }
+function _debtRenderChips(n){
+  var tabLbl={customer:'💰 لي عليهم',supplier:'💸 علي أنا',all:'⚖️ الكل'}[currentDebtTab]||'';
+  var chips=[];
+  if(_debtPeriod.mode!=='all'){var r=_periodToRange(_debtPeriod);chips.push(['period',_debtPeriod.mode==='month'?HIJRI_MONTH_NAMES[_debtPeriod.hMonth-1]+' '+_debtPeriod.hYear+' هـ':_debtPeriod.mode==='year'?'سنة '+_debtPeriod.hYear+' هـ':(r.from&&r.to?fmtDate(r.from)+' ← '+fmtDate(r.to):'فترة')]);}
+  if(_whoF.debts)chips.push(['who',_whoF.debts==='__none'?'سجلات قديمة':'👤 '+(_employeeNameById(_whoF.debts)||'موظف')]);
+  if(_debtManualOnly)chips.push(['manual','✍️ يدوية بس']);
+  if(_debtSort!=='newest')chips.push(['sort',_debtSort==='alpha'?'أ-ي':'💰 الأعلى']);
+  if(_debtSearch.trim())chips.push(['search','🔍 '+_debtSearch.trim()]);
+  var fb=document.getElementById('debt-fbtn');
+  if(fb){fb.innerHTML='🎚️ فلتر'+(chips.length?'<b>'+chips.length+'</b>':'');fb.className='inv-fbtn'+(chips.length?' on':'');}
+  var el=document.getElementById('debts-period-filter');
+  if(el)el.innerHTML='<div class="inv-chips"><span style="font-weight:800;color:#0f172a">'+tabLbl+' · '+n+'</span>'+chips.map(function(c){return '<span class="inv-chip" onclick="debtClearF(\''+c[0]+'\')">'+esc(c[1])+' ✕</span>';}).join('')+'</div>';
+}
+function _debtNewSummary(cust,supp,net,archived,manualHtml){
+  return '<div style="font-size:11.5px;color:#64748b;margin:2px 2px 8px;line-height:1.8">💰 لي عليهم <b style="color:#15803d">'+fmt(cust)+'</b> • 💸 علي أنا <b style="color:#dc2626">'+fmt(supp)+'</b> • '+(net>=0?'✅ الصافي لك':'⚠️ الصافي عليك')+' <b style="color:'+(net>=0?'#15803d':'#dc2626')+'">'+fmt(Math.abs(net))+'</b>'+
+    ' • <span onclick="switchDebtTab(\'archive\')" style="color:#2563eb;cursor:pointer;font-weight:700">📁 الأرشيف ('+archived+')</span></div>'+manualHtml;
+}
+function openDebtFilter(){ document.getElementById('modal-title').textContent='🎚️ فلترة وترتيب الديون'; _debtFilterRender(); openModal(); }
+function _debtFilterRender(){
+  var chip=function(on,label,click){return '<button type="button" onclick="'+click+'" style="padding:7px 12px;border:2px solid '+(on?'#2563eb':'#e2e8f0')+';border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:'+(on?'#dbeafe':'#fff')+';color:'+(on?'#1e40af':'#475569')+'">'+label+'</button>';};
+  var sec=function(t,inner){return '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px">'+t+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+inner+'</div></div>';};
+  var who=_whoSelectHTML('debts',DB.debts,'_debtFltChanged'),pinned=DB.settings&&DB.settings.debtDefaultFilter;
+  document.getElementById('modal-body').innerHTML='<div id="debt-flt-body">'+
+    sec('النوع',[['customer','💰 لي عليهم'],['supplier','💸 علي أنا'],['all','⚖️ الكل']].map(function(x){return chip(currentDebtTab===x[0],x[1],"currentDebtTab='"+x[0]+"';_debtRefreshAll()");}).join(''))+
+    '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px">📅 الفترة</div>'+renderPeriodFilterHTML('_debtPeriod','_debtFltChanged')+'</div>'+
+    (who?'<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b">👥 مين سجّل</div>'+who+'</div>':'')+
+    sec('المصدر',chip(!_debtManualOnly,'الكل',"_debtManualOnly=false;_debtRefreshAll()")+chip(_debtManualOnly,'✍️ اليدوية بس (مش من فاتورة/مشترى)',"_debtManualOnly=true;_debtRefreshAll()"))+
+    sec('الترتيب',[['newest','🕐 الأحدث'],['alpha','أ-ي'],['amount','💰 الأعلى']].map(function(x){return chip(_debtSort===x[0],x[1],"_debtSort='"+x[0]+"';_debtRefreshAll()");}).join(''))+
+    '<div class="modal-actions" style="position:sticky;bottom:-30px;background:#fff;padding:10px 0 4px;margin-top:6px"><button class="btn btn-green" style="flex:2" onclick="closeModal()">عرض النتيجة</button><button class="btn btn-outline" style="flex:1" onclick="debtResetFilters()">🧹 تفريغ</button></div>'+
+    '<div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-outline" style="flex:1;font-size:12px" onclick="debtPinFilter()">📌 ثبّت ده كافتراضي</button><button class="btn btn-outline" style="flex:1;font-size:12px" onclick="debtBackToDefault()">↺ رجوع للافتراضي</button>'+(pinned?'<button class="btn btn-outline" style="font-size:12px" onclick="debtUnpinFilter();_debtFilterRender()">🗑️</button>':'')+'</div></div>';
+}
 function renderDebts(){
   var tab=currentDebtTab;
+  if(!_debtDefApplied){_debtDefApplied=true;_debtApplyDefault();tab=currentDebtTab;}
+  var __nl=(getDebtsLayout()==='new'); applyDebtsLayout();
+  if(__nl){var __si=document.getElementById('debt-search-bar');if(__si&&__si.value!==_debtSearch)__si.value=_debtSearch;}
   var filterEl=document.getElementById('debts-period-filter');
-  if(filterEl)filterEl.innerHTML=renderPeriodFilterHTML('_debtPeriod','renderDebts')+_whoSelectHTML('debts',DB.debts,'renderDebts'); // ⚠️ v299
+  if(filterEl&&!__nl)filterEl.innerHTML=renderPeriodFilterHTML('_debtPeriod','renderDebts')+_whoSelectHTML('debts',DB.debts,'renderDebts'); // ⚠️ v299
   var pr=_periodToRange(_debtPeriod);
   var periodFilterFn=function(d){return(!pr.from||(d.date||'')>=pr.from)&&(!pr.to||(d.date||'')<=pr.to);};
   var rawList=_whoApply('debts',DB.debts).filter(function(d){return(tab==='all'?true:d.type===(tab==='customer'?'customer':'supplier'))&&periodFilterFn(d);});
@@ -15668,6 +15728,7 @@ function renderDebts(){
     manualOnlyTotalsHtml+
     '<input id="debt-search-input" type="text" placeholder="🔍 دوّر بالاسم أو الوصف..." value="'+esc(_debtSearch)+'" oninput="onDebtSearchInput(this.value)" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit;background:#f8fafc;outline:none;margin-bottom:10px">';
 
+  if(__nl)summaryHtml=_debtNewSummary(custOwed,suppOwed,net,archivedCount,manualOnlyTotalsHtml); // ⚠️ v412
   // ===== تجميع بالاسم =====
   // في تاب "الكل": نجمع بالاسم فقط (بدون فصل عميل/مورد) عشان لو نفس الشخص عليه وله فلوس
   // يظهر في صف واحد بصافي موقفه، بدل ما يتقسم لصفين منفصلين
@@ -15712,6 +15773,7 @@ function renderDebts(){
       return '<button onclick="_debtSort=\''+s+'\';renderDebts()" style="flex:1;padding:7px 4px;border:2px solid '+(active?'#2563eb':'#e2e8f0')+';border-radius:9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;background:'+(active?'#dbeafe':'#fff')+';color:'+(active?'#1e40af':'#64748b')+'">'+labels[s]+'</button>';
     }).join('')+'</div>';
 
+  if(__nl){sortBar='';_debtRenderChips(groups.length);} // ⚠️ v412 — الترتيب بقى جوه الفلتر
   if(!groups.length){el.innerHTML=summaryHtml+sortBar+'<div class="empty">لا توجد ديون</div>';return;}
 
   el.innerHTML=summaryHtml+sortBar+groups.map(function(g,gIdx){
@@ -16407,9 +16469,55 @@ var _tasksSort='priority'; // priority | newest | alpha
 function setTasksSort(s){_tasksSort=s;renderTasks();}
 
 var _tasksPeriod=_makePeriodState();
+// ⚠️ v413 — المهام بنمط ق.م: بحث + 🎚️ فلتر (الحالة/الأولوية/الفترة للمنجزة/المهندس للمالك/الترتيب) + 📌 افتراضي + سطر فلاتر + سطر ملخص. والرجوع للقديم من الإعدادات ← 🎨 شكل الشاشات (getTasksLayout). ⚠️ لازم يفضل.
+// كروت المهام (المؤقّت والمهام الفرعية والأزرار) ومنطق «المعلّقة تظهر دايمًا بغض النظر عن الفترة» زي ما هم بالظبط.
+var _tasksStatus='all',_tasksPrio='all',_tasksSearch='',_tasksSearchTimer=null,_tasksDefApplied=false;
+function getTasksLayout(){ return LS.get('mc8_tasks_layout','new')==='old'?'old':'new'; }
+function applyTasksLayout(){ try{ var o=getTasksLayout()==='old'; document.body.classList.toggle('tl-old',o); var i=document.getElementById('tasks-search')||document.getElementById('tasks-search-x'); if(i)i.id=o?'tasks-search-x':'tasks-search'; }catch(e){} }
+function setTasksLayout(m){ LS.set('mc8_tasks_layout',m==='old'?'old':'new'); applyTasksLayout(); try{ renderTasks(); }catch(e){} try{ renderSettings(); }catch(e){} showToast(m==='old'?'↩️ رجع شكل المهام القديم':'✨ شكل المهام الجديد','#0891b2'); }
+function onTasksSearchInput(v){ _tasksSearch=v; clearTimeout(_tasksSearchTimer); _tasksSearchTimer=setTimeout(function(){ renderTasks(); },300); }
+function _tasksApplyDefault(){ var d=DB.settings&&DB.settings.tasksDefaultFilter; if(d){ _tasksStatus=(d.status==='pending'||d.status==='done')?d.status:'all'; _tasksPrio=d.prio||'all'; _tasksSort=d.sort||'priority'; } }
+function tasksPinFilter(){ if(!DB.settings)DB.settings={}; DB.settings.tasksDefaultFilter={status:_tasksStatus,prio:_tasksPrio,sort:_tasksSort}; persist(); showToast('📌 اتثبّت فلتر المهام كافتراضي','#0891b2'); _tasksFilterRender(); }
+function tasksUnpinFilter(){ if(DB.settings&&DB.settings.tasksDefaultFilter){ delete DB.settings.tasksDefaultFilter; persist(); } showToast('🗑️ اتشال الفلتر الافتراضي','#64748b'); }
+function tasksResetFilters(){ _tasksPeriod.mode='all'; _tasksStatus='all'; _tasksPrio='all'; _tasksSort='priority'; _tasksSearch=''; _tasksEngineerFilter=''; _tasksRefreshAll(); }
+function tasksBackToDefault(){ tasksResetFilters(); _tasksApplyDefault(); _tasksRefreshAll(); showToast('↺ رجع للفلتر الافتراضي','#0891b2'); }
+function _tasksRefreshAll(){ renderTasks(); if(document.getElementById('tasks-flt-body'))_tasksFilterRender(); }
+function _tasksFltChanged(){ _tasksRefreshAll(); }
+function tasksClearF(k){ if(k==='period')_tasksPeriod.mode='all'; else if(k==='status')_tasksStatus='all'; else if(k==='prio')_tasksPrio='all'; else if(k==='sort')_tasksSort='priority'; else if(k==='eng')_tasksEngineerFilter=''; else if(k==='search')_tasksSearch=''; _tasksRefreshAll(); }
+function _tasksRenderChips(n){
+  var chips=[];
+  if(_tasksStatus!=='all')chips.push(['status',_tasksStatus==='pending'?'⏳ معلّقة':'✅ منجزة']);
+  if(_tasksPrio!=='all')chips.push(['prio','⚡ '+_tasksPrio]);
+  if(_tasksPeriod.mode!=='all'){var r=_periodToRange(_tasksPeriod);chips.push(['period','المنجزة: '+(_tasksPeriod.mode==='month'?HIJRI_MONTH_NAMES[_tasksPeriod.hMonth-1]+' '+_tasksPeriod.hYear+' هـ':_tasksPeriod.mode==='year'?'سنة '+_tasksPeriod.hYear+' هـ':(r.from&&r.to?fmtDate(r.from)+' ← '+fmtDate(r.to):'فترة'))]);}
+  if(window.__isOwner&&_tasksEngineerFilter)chips.push(['eng','👷 '+(_employeeNameById(_tasksEngineerFilter)||'مهندس')]);
+  if(_tasksSort!=='priority')chips.push(['sort',_tasksSort==='newest'?'🕐 الأحدث':'أ-ي']);
+  if(_tasksSearch.trim())chips.push(['search','🔍 '+_tasksSearch.trim()]);
+  var fb=document.getElementById('tasks-fbtn');
+  if(fb){fb.innerHTML='🎚️ فلتر'+(chips.length?'<b>'+chips.length+'</b>':'');fb.className='inv-fbtn'+(chips.length?' on':'');}
+  var el=document.getElementById('tasks-period-filter');
+  if(el)el.innerHTML='<div class="inv-chips"><span style="font-weight:800;color:#0f172a">📋 '+n+' مهمة</span>'+chips.map(function(c){return '<span class="inv-chip" onclick="tasksClearF(\''+c[0]+'\')">'+esc(c[1])+' ✕</span>';}).join('')+'</div>';
+}
+function openTasksFilter(){ document.getElementById('modal-title').textContent='🎚️ فلترة وترتيب المهام'; _tasksFilterRender(); openModal(); }
+function _tasksFilterRender(){
+  var chip=function(on,label,click){return '<button type="button" onclick="'+click+'" style="padding:7px 12px;border:2px solid '+(on?'#2563eb':'#e2e8f0')+';border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:'+(on?'#dbeafe':'#fff')+';color:'+(on?'#1e40af':'#475569')+'">'+label+'</button>';};
+  var sec=function(t,inner){return '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px">'+t+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+inner+'</div></div>';};
+  var pinned=DB.settings&&DB.settings.tasksDefaultFilter;
+  document.getElementById('modal-body').innerHTML='<div id="tasks-flt-body">'+
+    sec('الحالة',[['all','الكل'],['pending','⏳ معلّقة'],['done','✅ منجزة']].map(function(x){return chip(_tasksStatus===x[0],x[1],"_tasksStatus='"+x[0]+"';_tasksRefreshAll()");}).join(''))+
+    sec('الأولوية',[['all','الكل'],['عاجل','🔴 عاجل'],['متوسط','🟡 متوسط'],['عادي','🟢 عادي']].map(function(x){return chip(_tasksPrio===x[0],x[1],"_tasksPrio='"+x[0]+"';_tasksRefreshAll()");}).join(''))+
+    '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:2px">📅 الفترة <span style="font-weight:600">(بتأثر على المنجزة بس — المعلّقة بتظهر دايمًا)</span></div>'+renderPeriodFilterHTML('_tasksPeriod','_tasksFltChanged')+'</div>'+
+    (window.__isOwner?'<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:2px">👷 المهندس</div>'+_engineerFilterDropdownHTML(_tasksEngineerFilter,'setTasksEngineerFilterNew')+'</div>':'')+
+    sec('الترتيب',[['priority','⚡ الأولوية'],['newest','🕐 الأحدث'],['alpha','أ-ي']].map(function(x){return chip(_tasksSort===x[0],x[1],"_tasksSort='"+x[0]+"';_tasksRefreshAll()");}).join(''))+
+    '<div class="modal-actions" style="position:sticky;bottom:-30px;background:#fff;padding:10px 0 4px;margin-top:6px"><button class="btn btn-green" style="flex:2" onclick="closeModal()">عرض النتيجة</button><button class="btn btn-outline" style="flex:1" onclick="tasksResetFilters()">🧹 تفريغ</button></div>'+
+    '<div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-outline" style="flex:1;font-size:12px" onclick="tasksPinFilter()">📌 ثبّت ده كافتراضي</button><button class="btn btn-outline" style="flex:1;font-size:12px" onclick="tasksBackToDefault()">↺ رجوع للافتراضي</button>'+(pinned?'<button class="btn btn-outline" style="font-size:12px" onclick="tasksUnpinFilter();_tasksFilterRender()">🗑️</button>':'')+'</div></div>';
+}
+function setTasksEngineerFilterNew(id){ _tasksEngineerFilter=id; _tasksRefreshAll(); }
 function renderTasks(){
+  if(!_tasksDefApplied){_tasksDefApplied=true;_tasksApplyDefault();}
+  var __nl=(getTasksLayout()==='new'); applyTasksLayout();
+  if(__nl){var __si=document.getElementById('tasks-search');if(__si&&__si.value!==_tasksSearch)__si.value=_tasksSearch;}
   var filterEl=document.getElementById('tasks-period-filter');
-  if(filterEl)filterEl.innerHTML=renderPeriodFilterHTML('_tasksPeriod','renderTasks');
+  if(filterEl&&!__nl)filterEl.innerHTML=renderPeriodFilterHTML('_tasksPeriod','renderTasks');
   var pr=_periodToRange(_tasksPeriod);
   var list=_visFilterAssigned([].concat(DB.tasks)).filter(function(t){
     if(t.status!=='done')return true; // المهام المعلّقة تظهر دايماً بغض النظر عن الفترة
@@ -16418,6 +16526,15 @@ function renderTasks(){
   });
   // ⚠️ v181 — فلتر المهندس (للمالك بس)، نفس فكرة التحركات بالظبط
   if(window.__isOwner&&_tasksEngineerFilter)list=list.filter(function(t){return t.assigned_to===_tasksEngineerFilter;});
+  var __sum='';
+  if(__nl){
+    var __pend=list.filter(function(t){return t.status!=='done';}),__urg=__pend.filter(function(t){return t.priority==='عاجل';}).length,__dn=list.length-__pend.length;
+    __sum='<div style="font-size:11.5px;color:#64748b;margin:2px 2px 8px;line-height:1.8">⏳ معلّقة <b style="color:#0f172a">'+__pend.length+'</b> • 🔴 عاجلة <b style="color:#dc2626">'+__urg+'</b> • ✅ منجزة <b style="color:#16a34a">'+__dn+'</b></div>';
+    if(_tasksStatus==='pending')list=list.filter(function(t){return t.status!=='done';});
+    else if(_tasksStatus==='done')list=list.filter(function(t){return t.status==='done';});
+    if(_tasksPrio!=='all')list=list.filter(function(t){return t.priority===_tasksPrio;});
+    if(_tasksSearch.trim()){var __q=normalizeAr(_tasksSearch);list=list.filter(function(t){return normalizeAr(t.title||'').includes(__q)||normalizeAr(t.desc||t.details||'').includes(__q)||(t.subtasks||[]).some(function(s){return normalizeAr(s.title||'').includes(__q);});});}
+  }
   // المنتهية دائماً في الأسفل
   if(_tasksSort==='alpha'){
     list.sort(function(a,b){
@@ -16451,6 +16568,7 @@ function renderTasks(){
       var active=_tasksSort===s[0];
       return '<button onclick="setTasksSort(\''+s[0]+'\')" style="flex:1;padding:6px 4px;border:2px solid '+(active?'#2563eb':'#e2e8f0')+';border-radius:9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;background:'+(active?'#dbeafe':'#fff')+';color:'+(active?'#1e40af':'#64748b')+'">'+s[1]+'</button>';
     }).join('')+'</div>';
+  if(__nl){tBar=__sum;_tasksRenderChips(list.length);} // ⚠️ v413
   if(!list.length){el.innerHTML=tBar+'<div class="empty">لا توجد مهمات</div>';return;}
   var pc=function(p){return p==='عاجل'?'#dc2626':p==='متوسط'?'#ca8a04':'#16a34a';};
   el.innerHTML=tBar+list.map(function(t){
@@ -18525,14 +18643,61 @@ function printSelectedMovements(){
   openPrintColumnsModal('🖨️ طباعة تحركات محددة ('+rows.length+')',MOVEMENTS_PRINT_COLS,rows);
 }
 
+// ⚠️ v413 — التحركات (تاب «الكل») بنمط ق.م: بحث + 🎚️ فلتر (الحالة/الفترة/المهندس/الترتيب) + 📌 افتراضي + سطر فلاتر + سطر ملخص قابل للضغط بدل ٥ كروت كبيرة. الأزرار (طباعة/تحديد/أرشيف) والكروت وكل المنطق زي ما هم؛ والقديم من الإعدادات ← 🎨 شكل الشاشات (getMovLayout). ⚠️ لازم يفضل.
+var _movDefApplied=false;
+var MOV_FILTER_LABELS={active_all:'🗂️ الكل','في الاستوك':'🗄️ الاستوك','منتظر':'⏳ منتظر','نشط':'⚡ نشط','جديد':'🆕 جديد','جاري':'🔧 جاري','منتهي':'✅ منتهي',today:'📅 اليوم'};
+function getMovLayout(){ return LS.get('mc8_mov_layout','new')==='old'?'old':'new'; }
+function setMovLayout(m){ LS.set('mc8_mov_layout',m==='old'?'old':'new'); try{ renderMovements(); }catch(e){} try{ renderSettings(); }catch(e){} showToast(m==='old'?'↩️ رجع شكل التحركات القديم':'✨ شكل التحركات الجديد','#0891b2'); }
+function _movApplyDefault(){ var d=DB.settings&&DB.settings.movDefaultFilter; if(d){ if(d.filter&&MOV_FILTER_LABELS[d.filter])_movFilter=d.filter; _movSort=d.sort||'newest'; } }
+function movPinFilter(){ if(!DB.settings)DB.settings={}; DB.settings.movDefaultFilter={filter:_movFilter,sort:_movSort}; persist(); showToast('📌 اتثبّت فلتر التحركات كافتراضي','#0891b2'); _movFilterRender(); }
+function movUnpinFilter(){ if(DB.settings&&DB.settings.movDefaultFilter){ delete DB.settings.movDefaultFilter; persist(); } showToast('🗑️ اتشال الفلتر الافتراضي','#64748b'); }
+function movResetFilters(){ _movPeriod.mode='all'; _movFilter='active_all'; _movSort='newest'; _movSearch=''; _movEngineerFilter=''; _movRefreshAll(); }
+function movBackToDefault(){ movResetFilters(); _movFilter='جديد'; _movApplyDefault(); _movRefreshAll(); showToast('↺ رجع للفلتر الافتراضي','#0891b2'); }
+function _movRefreshAll(){ renderMovements(); if(document.getElementById('mov-flt-body'))_movFilterRender(); }
+function _movFltChanged(){ _movRefreshAll(); }
+function setMovEngineerFilterNew(id){ _movEngineerFilter=id; _movRefreshAll(); }
+function movClearF(k){ if(k==='status')_movFilter='active_all'; else if(k==='period')_movPeriod.mode='all'; else if(k==='eng')_movEngineerFilter=''; else if(k==='sort')_movSort='newest'; else if(k==='search')_movSearch=''; _movRefreshAll(); }
+function _movBarHtml(){ return '<div class="inv-bar"><input type="text" class="search-input" id="mov-search-bar" placeholder="🔍 دوّر بالاسم/الموديل/السيريال/العطل..." value="'+esc(_movSearch)+'" oninput="setMovSearch(this.value)"><button class="inv-fbtn" id="mov-fbtn" onclick="openMovFilter()">🎚️ فلتر</button></div><div id="mov-chips"></div>'; }
+function _movRenderChips(n){
+  var chips=[];
+  if(_movFilter!=='active_all')chips.push(['status',MOV_FILTER_LABELS[_movFilter]||_movFilter]);
+  if(_movPeriod.mode!=='all'){var r=_periodToRange(_movPeriod);chips.push(['period',_movPeriod.mode==='month'?HIJRI_MONTH_NAMES[_movPeriod.hMonth-1]+' '+_movPeriod.hYear+' هـ':_movPeriod.mode==='year'?'سنة '+_movPeriod.hYear+' هـ':(r.from&&r.to?fmtDate(r.from)+' ← '+fmtDate(r.to):'فترة')]);}
+  if(window.__isOwner&&_movEngineerFilter)chips.push(['eng','👷 '+(_employeeNameById(_movEngineerFilter)||'مهندس')]);
+  if(_movSort==='alpha')chips.push(['sort','أ-ي']);
+  if(_movSearch.trim())chips.push(['search','🔍 '+_movSearch.trim()]);
+  var fb=document.getElementById('mov-fbtn');
+  if(fb){fb.innerHTML='🎚️ فلتر'+(chips.length?'<b>'+chips.length+'</b>':'');fb.className='inv-fbtn'+(chips.length?' on':'');}
+  var el=document.getElementById('mov-chips');
+  if(el)el.innerHTML='<div class="inv-chips"><span style="font-weight:800;color:#0f172a">🔧 '+n+' عطل</span>'+chips.map(function(c){return '<span class="inv-chip" onclick="movClearF(\''+c[0]+'\')">'+esc(c[1])+' ✕</span>';}).join('')+'</div>';
+}
+function openMovFilter(){ document.getElementById('modal-title').textContent='🎚️ فلترة وترتيب التحركات'; _movFilterRender(); openModal(); }
+function _movFilterRender(){
+  var chip=function(on,label,click){return '<button type="button" onclick="'+click+'" style="padding:7px 12px;border:2px solid '+(on?'#2563eb':'#e2e8f0')+';border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:'+(on?'#dbeafe':'#fff')+';color:'+(on?'#1e40af':'#475569')+'">'+label+'</button>';};
+  var sec=function(t,inner){return '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px">'+t+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+inner+'</div></div>';};
+  var pinned=DB.settings&&DB.settings.movDefaultFilter;
+  document.getElementById('modal-body').innerHTML='<div id="mov-flt-body">'+
+    sec('الحالة',Object.keys(MOV_FILTER_LABELS).map(function(k){return chip(_movFilter===k,MOV_FILTER_LABELS[k],"_movFilter='"+k+"';_movRefreshAll()");}).join(''))+
+    '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:2px">📅 الفترة</div>'+renderPeriodFilterHTML('_movPeriod','_movFltChanged')+'</div>'+
+    (window.__isOwner?'<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:2px">👷 المهندس</div>'+_engineerFilterDropdownHTML(_movEngineerFilter,'setMovEngineerFilterNew')+'</div>':'')+
+    sec('الترتيب',[['newest','🕐 الأحدث'],['alpha','أ-ي']].map(function(x){return chip(_movSort===x[0],x[1],"_movSort='"+x[0]+"';_movRefreshAll()");}).join(''))+
+    '<div class="modal-actions" style="position:sticky;bottom:-30px;background:#fff;padding:10px 0 4px;margin-top:6px"><button class="btn btn-green" style="flex:2" onclick="closeModal()">عرض النتيجة</button><button class="btn btn-outline" style="flex:1" onclick="movResetFilters()">🧹 تفريغ</button></div>'+
+    '<div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-outline" style="flex:1;font-size:12px" onclick="movPinFilter()">📌 ثبّت ده كافتراضي</button><button class="btn btn-outline" style="flex:1;font-size:12px" onclick="movBackToDefault()">↺ رجوع للافتراضي</button>'+(pinned?'<button class="btn btn-outline" style="font-size:12px" onclick="movUnpinFilter();_movFilterRender()">🗑️</button>':'')+'</div></div>';
+}
+function _movNewSummary(c){
+  var seg=function(label,n,key,color){return '<span onclick="filterMovements(\''+key+'\')" style="cursor:pointer;'+(_movFilter===key?'background:'+color+'22;border-radius:6px;padding:1px 5px;':'')+'">'+label+' <b style="color:'+color+'">'+n+'</b></span>';};
+  return '<div style="font-size:11.5px;color:#64748b;margin:2px 2px 8px;line-height:2">'+seg('🗂️ الكل',c.all,'active_all','#0f172a')+' • '+seg('🗄️ استوك',c.stock,'في الاستوك','#0891b2')+' • '+seg('⏳ منتظر',c.wait,'منتظر','#f59e0b')+' • '+seg('⚡ نشط',c.active,'نشط','#7c3aed')+' • '+seg('✅ منتهي',c.done,'منتهي','#15803d')+
+    ' • <span onclick="switchMovTab(\'archive\',document.querySelector(\'#screen-movements .tab:nth-child(4)\'))" style="color:#2563eb;cursor:pointer;font-weight:700">🗃️ الأرشيف</span></div>';
+}
 function renderMovements(){
   var el=document.getElementById('movements-list');if(!el)return;
+  if(!_movDefApplied){_movDefApplied=true;_movApplyDefault();}
+  var __nl=(getMovLayout()==='new');
   var filterEl=document.getElementById('movements-period-filter');
-  if(filterEl)filterEl.innerHTML=renderPeriodFilterHTML('_movPeriod','renderMovements');
+  if(filterEl)filterEl.innerHTML=__nl?'':renderPeriodFilterHTML('_movPeriod','renderMovements');
   // ⚠️ v108 — خانة بحث داخل التحركات
   var searchEl=document.getElementById('movements-search-box');
-  if(searchEl&&document.activeElement!==document.getElementById('mov-search-input')){
-    searchEl.innerHTML='<input id="mov-search-input" type="text" placeholder="🔍 دوّر بالاسم/الموديل/السيريال/نوع العطل..." value="'+esc(_movSearch)+'" oninput="setMovSearch(this.value)" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:13px;margin-bottom:8px;box-sizing:border-box">'+
+  if(searchEl&&document.activeElement!==document.getElementById(__nl?'mov-search-bar':'mov-search-input')){
+    searchEl.innerHTML=__nl?_movBarHtml():'<input id="mov-search-input" type="text" placeholder="🔍 دوّر بالاسم/الموديل/السيريال/نوع العطل..." value="'+esc(_movSearch)+'" oninput="setMovSearch(this.value)" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:13px;margin-bottom:8px;box-sizing:border-box">'+
       // ⚠️ v181 — فلتر "لكل مهندس لوحده" للمالك: يقدر يشوف بس أعطال مهندس معيّن بضغطة
       (window.__isOwner?_engineerFilterDropdownHTML(_movEngineerFilter,'setMovEngineerFilter'):'');
   }
@@ -18557,7 +18722,7 @@ function renderMovements(){
   var periodNote=(pr0.from||pr0.to)?' (خلال الفترة المختارة)':'';
 
   // صف واحد: نشط (جديد+جاري) / جاري فقط / جديد فقط / منتهي
-  var summary='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+
+  var __summaryTop='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+
     '<span style="font-size:11px;font-weight:800;color:#64748b">📊 إحصائيات — كل الأعطال ('+total+')'+periodNote+'</span>'+
     '</div>'+
     '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px">'+
@@ -18570,9 +18735,9 @@ function renderMovements(){
     '<button onclick="switchMovTab(\'archive\',document.querySelector(\'#screen-movements .tab:nth-child(4)\'))" style="width:100%;background:#f1f5f9;border:none;border-radius:10px;padding:9px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;color:#374151;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;padding-inline:14px">'+
     '<span>🗃️ الأرشيف (منتهي + ملغي + يوميات)</span>'+
     '<span style="background:#dcfce7;color:#15803d;border-radius:7px;padding:2px 9px;font-size:11px">✅ '+(DB.movements||[]).filter(function(m){return m.status==='منتهي';}).length+' منتهي</span>'+
-    '</button>'+
-    // أزرار الطباعة: كل القائمة / تحديد معين
-    (_movPrintSelectMode?
+    '</button>';
+  // أزرار الطباعة: كل القائمة / تحديد معين
+  var __printHtml=(_movPrintSelectMode?
       '<div style="display:flex;gap:6px;margin-bottom:10px">'+
       '<button onclick="printSelectedMovements()" style="flex:1;background:#0f172a;color:#fff;border:none;border-radius:9px;padding:9px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer">🖨️ طباعة المحدد ('+Object.keys(_movPrintSelected).length+')</button>'+
       '<button onclick="toggleMovPrintSelectMode()" style="background:#f1f5f9;border:none;border-radius:9px;padding:9px 14px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#64748b">إلغاء</button>'+
@@ -18583,6 +18748,8 @@ function renderMovements(){
       '<button onclick="toggleMovPrintSelectMode()" style="flex:1;background:#f5f3ff;border:none;border-radius:9px;padding:9px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;color:#7c3aed">☑️ تحديد للطباعة</button>'+
       '</div>'
     );
+  var summary=__summaryTop+__printHtml;
+  if(__nl)summary=_movNewSummary({all:allActiveCount,stock:stockCount,wait:waitingCount,active:activeCount,done:done})+__printHtml; // ⚠️ v413
 
   // عداد وضوح: بيوضح إن العدد اللي ظاهر تحت هو نتيجة الفلتر الحالي، مش إجمالي كل الأعطال
   var filterLabel=_movFilter==='نشط'?'⚡ نشط (جديد+جاري)':_movFilter==='جاري'?'جاري فقط':_movFilter==='جديد'?'جديد فقط':_movFilter==='منتهي'?'منتهي':_movFilter==='today'?'اليوم':'الكل';
@@ -18593,6 +18760,7 @@ function renderMovements(){
     '<button onclick="setMovSort(\'alpha\')" style="flex:1;padding:7px;border-radius:8px;border:1.5px solid '+(_movSort==='alpha'?'#2563eb;background:#dbeafe;color:#1e40af':'#e2e8f0;background:#fff;color:#64748b')+';font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer">🔤 بالاسم</button>'+
     '</div>';
 
+  if(__nl){countBar='';movSortBar='';_movRenderChips(list.length);} // ⚠️ v413 — الفلتر والترتيب بقوا في ورقة 🎚️
   if(!list.length){el.innerHTML=summary+countBar+movSortBar+'<div class="empty">لا توجد أعطال بهذا الفلتر</div>';return;}
   var sc=function(s){return s==='منتهي'?'#15803d':s==='جاري'?'#ca8a04':s==='في الاستوك'?'#0891b2':s==='منتظر'?'#f59e0b':s==='ملغي'?'#dc2626':'#2563eb';};
 
@@ -26011,6 +26179,9 @@ function renderSettings(){
     [
       ['📋 قوائم المبيعات والمشتريات',[['compact','📋 مدمج (الجديد)'],['cards','🗂️ كروت كاملة (القديم)']],getListStyle(),'setListStyle'],
       ['🛒 صفحة المشتريات',[['new','🧱 زي المبيعات (الجديد)'],['old','↩️ مجمّعة بالمورد (القديم)']],getPurchLayout(),'setPurchLayout'],
+      ['💳 صفحة الديون',[['new','🧱 بنمط المخزن (الجديد)'],['old','↩️ القديم (٣ كروت)']],getDebtsLayout(),'setDebtsLayout'],
+      ['📋 صفحة المهام',[['new','🧱 بنمط المخزن (الجديد)'],['old','↩️ القديم']],getTasksLayout(),'setTasksLayout'],
+      ['🔧 صفحة التحركات (تاب الكل)',[['new','🧱 بنمط المخزن (الجديد)'],['old','↩️ القديم (٥ كروت)']],getMovLayout(),'setMovLayout'],
       ['💸 إضافة كذا مصروف',[['classic','الحالي'],['table','📋 جدول'],['cards','🗂️ كروت']],_bxStyle(),'setBatchStyle']
     ].map(function(g){
       return '<div style=\"margin-bottom:10px\"><div style=\"font-size:12px;font-weight:800;color:#475569;margin-bottom:5px\">'+g[0]+'</div><div style=\"display:flex;gap:6px\">'+
