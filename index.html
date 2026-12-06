@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v409</title>
+<title>مركز الصيانة v411</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v409 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v411 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -2085,6 +2085,8 @@ v109: [كود مركزي] كل عميل وكل مورد بياخد كود ثاب
 v108: [إصلاح شامل] 1) ترتيب "الأحدث" في 15 شاشة كان بيقارن بمعرف عشوائي (UUID) بدل التاريخ — اتصلح ليعتمد على تاريخ السجل. 2) تعديل مشترى موجود كان مابيحدّثش دين المورد المرتبط — دلوقتي بيتزامن تلقائي. 3) اسم ملف النسخة الاحتياطية كان بيتكرر لو صدّرت أكتر من مرة في نفس اليوم فيبان "بيتمسح" — اتضاف الوقت للاسم. 4) إضافة قطعة من الاسكراب لفاتورة شغالة كانت بتمسح اسم العميل والحقول المكتوبة — اتصلح بحفظ القيم الحقيقية قبل فتح شاشة الاسكراب بدل نسخة HTML ثابتة. 5) أُضيفت خانة بحث داخل شاشة "التحركات" (تبويب الكل). 6) عند توزيع الأرباح: خيار جديد "وزّع على المستثمرين في الدورة دي؟" يقدر يلغيه لو مش عايز. 7) شاشة العملاء: كارت جديد قابل للضغط "عميل مسجّل بس ملوش ولا تحرك ولا فاتورة".
 v107: [تحسين] "مش فاكر قيمة المخزون اليدوي" — بدل ما نطلب من صاحب المحل يفتكر رقم قديم،
 v409: [⚙️🛡️ (١) إصدار أوتوماتيك: release.py بيزوّد APP_VERSION و<title> و BUILD_STAMP والـChangelog والحزم لوحده، و run_tests.sh بقى بيكتشف ملفات الاختبار لوحده ويفشل فعلًا لو أي اختبار فشل (قبل كده كان بيطبع بس) • (٢) ☁️ تذكير نسخة احتياطية أسبوعي للمالك (part_56.js): شريط مرة في اليوم لو عدّى ٧ أيام على آخر «نسخة من السيرفر» — المالك بس، ومفيش كتابة في DB. ⚠️ لازم يفضل: النسخة الفاشلة/الناقصة ما بتتحسبش. اختبار: tests/t_v409.py]
+v410: [🧱 v410: (١) 🛡️ شرايط «مفيش نت/أخطاء» كانت بتغطي عنوان الصفحة والزراير — دلوقتي بتحجز مساحة وبتختفي لوحدها (الهادئ) وشريط المزامنة اتقصّر. ⚠️ لازم يفضل: __errReserve (٢) 📦 مكتبة Supabase متثبّتة 2.109.0 + نسخة unpkg احتياطية + sw.js v22 (٣) 🛒 المشتريات بقت زي المبيعات (كروت مدمجة + 🎚️ فلتر + 📌 افتراضي + تحديد متعدد + تجميع بالمورد اختياري) وخيار شكل القوائم اتشال (المدمج ثابت) و«أرشيف الموردين» اتدمج فيها (٤) 🤝 المستثمرين: نفذ←مستخدم + مقارنة الاستثمار بتكلفة البضاعة الحقيقية (٥) 💸 المصروفات الجماعية 3 أشكال بتبديل + منع مبلغ من غير عنوان ومنع «رواتب» (٦) 🧱 قالب_المخزن.md (ق.م) + sql/rls_fix_v385.sql. اختبار: tests/t_v410.py و t_v410_batch.py]
+v411: [🎨🧩 v411: (١) 🎨 شكل الشاشات في الإعدادات: رجوع للقديم لكل شكل جديد — قوائم المبيعات/المشتريات (مدمج↔كروت)، صفحة المشتريات (جديد↔القديم المجمّع بالمورد بإحصائياته)، المصروفات الجماعية. ⚠️ لازم يفضل: أي شكل جديد ليه صف رجوع هناك (٢) 🧩 أطقم وقت الشراء: تعريف طقم من بنود المشترى (اسم + عدد أطقم) يتسجّل بعد نجاح الحفظ فقط، والاسم ما يتكررش؛ وفي البيع ✂️ لاختيار قطع من الطقم أو الطقم كله بضغطة (٣) 🛡️ شريط تذكير النسخة تحت النوافذ ويستنى لحد ما تتقفل. اختبار: tests/t_v411.py]
      كارت "📦 قيمة مخزون مُدخل يدويًا" (من v106) بقى بيوريه تلقائيًا: قيمة المخزون الحالي
      بالكامل، وعدد عمليات "مشترى" المسجّلة عنده (لو صفر، معناها كل المخزون الحالي دخل
      يدويًا شبه أكيد)، وزرار "🧮 احسب تلقائيًا من المخزون الحالي" بيملي الرقم المقترح
@@ -2114,10 +2116,13 @@ input[type=number]{direction:ltr;text-align:center}
 .stat-card{flex:1;border-radius:14px;padding:13px 12px;color:#fff;cursor:pointer;min-width:0}
 .card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:10px}
 /* ⚠️ v385 — شكل القوائم «مدمج» (إعدادات ← عام): كروت أصغر والتفاصيل مخفية وبتفتح بلمسة على الكارت */
+body.pl-old #purch-fbtn{display:none}
 body.ls-compact #sales-list .card,body.ls-compact #purchases-list .card{padding:7px 10px;margin-bottom:5px;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
 body.ls-compact #sales-list .lc-x,body.ls-compact #purchases-list .lc-x{display:none!important}
 body.ls-compact #sales-list .card.lc-open .lc-x{display:block!important}
+body.ls-compact #purchases-list .card.lc-open .lc-x{display:block!important}
 body.ls-compact #sales-list .card.lc-open .lc-x.lc-f{display:flex!important}
+body.ls-compact #purchases-list .card.lc-open .lc-x.lc-f{display:flex!important}
 .card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:2px solid #e2e8f0;padding-bottom:8px}
 .card-title{font-weight:900;font-size:15px;color:#0f172a}
 .screen-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -2441,7 +2446,9 @@ body.dark .pt-chip{background:#334155;color:#e2e8f0} body.dark .pt-more,body.dar
 
 
 <!-- ===== بوابة تسجيل الدخول + الاتصال بالسيرفر المركزي (v82) ===== -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<!-- ⚠️ v410 — المكتبة متثبّتة على رقم نسخة محدد (مش @2 المفتوحة) عشان تحديث غلط من الشركة ما يبوظش التطبيق عند الكل. التحديث بإيدنا بعد تجربة. لو jsDelivr وقع بنجرّب unpkg. لازم نفس الرقم في sw.js (SDK_URL). -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.109.0/dist/umd/supabase.min.js"></script>
+<script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.109.0/dist/umd/supabase.min.js"><\/script>');}</script>
 <style>
 #login-gate{position:fixed;inset:0;background:linear-gradient(135deg,#0f172a,#1e293b);z-index:99999;display:flex;align-items:center;justify-content:center;font-family:inherit}
 #login-box{background:#fff;border-radius:18px;padding:28px 24px;width:90%;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -6139,10 +6146,15 @@ async function __pushBlobSafe(id){
           <button class="btn-add" style="background:#7c3aed;padding:8px 10px;font-size:12px" onclick="openPurchImportModal()">📷 صورة/PDF</button>
           <button class="btn-add" style="background:#dc2626;padding:8px 10px;font-size:12px" onclick="openAddScrapMachineModal(true)">🔩 ماكينة</button>
           <button class="btn-add" style="padding:8px 10px;font-size:12px" onclick="openPurchaseModal()">+ مشترى</button>
+          <button class="btn-add" style="background:#64748b;padding:8px 10px;font-size:12px" onclick="openPurchMore()">⋯</button>
         </div>
       </div>
+      <div id="purch-ms-toolbar" style="display:none;align-items:center;gap:8px;background:#f1f5f9;border-radius:11px;padding:10px 12px;margin-bottom:10px"></div>
+      <!-- ⚠️ v410 — نفس نمط المبيعات/المخزون: بحث + زر فلتر (الفترة/مين سجّل/الحالة/الترتيب/التجميع جوه الورقة) + سطر الفلاتر النشطة. ⚠️ لازم يفضل. -->
+      <div style="position:sticky;top:0;z-index:5;background:#f1f5f9;padding-top:2px;margin-top:-2px">
+        <div class="inv-bar"><input type="text" class="search-input" placeholder="🔍 بحث بالمورد أو الصنف..." id="purch-search" oninput="_purchPage=0;renderPurchases()"><button class="inv-fbtn" id="purch-fbtn" onclick="openPurchFilter()">🎚️ فلتر</button></div>
+      </div>
       <div id="purchases-period-filter"></div>
-      <input type="text" class="search-input" placeholder="🔍 بحث..." id="purch-search" oninput="renderPurchases()">
       <input type="file" id="purch-import-file" accept="image/*,application/pdf" style="display:none" onchange="onPurchImportFileChosen(this)">
       <div id="purchases-list"></div>
     </div>
@@ -6317,7 +6329,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=409;
+var APP_VERSION=411;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -6805,7 +6817,18 @@ function __copyErrorLogToClipboard(){
     navigator.clipboard.writeText(text).then(done).catch(fail);
   }else{ fail(); }
 }
-function __renderErrorBanner(){
+// ⚠️ v410 — الشريط كان fixed فوق المحتوى وبيغطي عنوان الصفحة والتابات والزراير تحته (مع «مفيش نت»). دلوقتي بنحجز له مساحة (margin-top على #content) فالمحتوى بيتزاح تحته بدل ما يتغطى،
+// والشريط الهادئ بتاع «مفيش نت» بيختفي لوحده بعد ١٠ ثواني (حالة النت لسه ظاهرة في الشريط الصغير فوق)، والأخطاء الحقيقية بتفضل لحد ما تتراجع. ⚠️ لازم يفضل.
+function __errReserve(){
+  try{
+    var el=document.getElementById('__err-banner'),c=document.getElementById('content'); if(!c) return;
+    if(!el||el.style.display==='none'||!el.firstElementChild){ c.style.marginTop=''; return; }
+    c.style.marginTop=Math.ceil(el.firstElementChild.getBoundingClientRect().height)+'px';
+  }catch(e){}
+}
+function __renderErrorBanner(){ __renderErrorBannerRaw(); __errReserve(); }
+if(typeof window!=='undefined'){ window.addEventListener('resize',function(){ try{ __errReserve(); }catch(e){} }); }
+function __renderErrorBannerRaw(){
   var el = document.getElementById('__err-banner');
   if(!el){
     el = document.createElement('div');
@@ -6828,6 +6851,11 @@ function __renderErrorBanner(){
   var hardErrors=__errLog.filter(function(e){return!e.soft;});
   var softEntry=__errLog.find(function(e){return e.soft;});
   var isOnlySoft=softEntry&&!hardErrors.length;
+  if(isOnlySoft&&!__errBannerExpanded){
+    if(window.__errSoftHide){ el.innerHTML=''; el.style.display='none'; return; }
+    if(!window.__errSoftTimer){ window.__errSoftTimer=setTimeout(function(){ window.__errSoftHide=true; try{ __renderErrorBanner(); }catch(e){} },10000); }
+  }
+  if(!isOnlySoft){ window.__errSoftHide=false; }
   // ⚠️ v207 — للموظفين (غير المالك): تفاصيل الأخطاء دي تقنية بحتة (أسماء جداول/أعمدة
   // في قاعدة البيانات) ومفيش حاجة عملية الموظف يعملها غيرها — مش هو اللي هيضيف عمود
   // ناقص أو يصلح صلاحية RLS. عرض التفاصيل دي عليه كانت مجرد قلق زيادة من غير فايدة.
@@ -6935,7 +6963,7 @@ function __renderQueueBadge(){
     document.body.appendChild(el);
   }
   el.style.display='block';
-  el.textContent = n ? ('🔄 '+n+' سجل'+(__hasBlocks?' + الإعدادات':'')+' بانتظار المزامنة — دوس للتفاصيل') : '🔄 الإعدادات والبيانات بانتظار المزامنة — دوس للتفاصيل';
+  el.textContent = n ? ('🔄 '+n+' بانتظار المزامنة') : '🔄 بانتظار المزامنة'; // ⚠️ v410 — النص اتقصّر عشان ما يغطيش زراير تحته (الضغط عليه بيفتح التفاصيل)
 }
 var __draining = false;
 // ⚠️ v309 — حجز عملية (مش حذف): بتتشال من طابور الرفع وتتحط في قايمة المحجوزة بقرار واضح للمستخدم. نسخة الجهاز بتفضل زي ما هي ومحمية من الاستبدال.
@@ -12668,12 +12696,27 @@ function _saleBrowseRender(){
 
 // ===== حفظ بنود الفاتورة كحزمة (⚠️ v346) — من جوه الفاتورة من غير ما تخرج منها =====
 // الحزمة بتحفظ القطع والكميات بس (الخدمات مش بتتحفظ)، والسعر بيتسحب من سعر الصنف وقت إضافة الحزمة (مش سعر قديم).
+// ⚠️ v411 — الطقم/الحزمة فيها صنفين أو أكتر: الضغطة على الاسم بتضيف الطقم كله، وزرار ✂️ بيفتح اختيار قطع منه (تضيف القطع المحددة بس). ⚠️ لازم يفضل.
+var __saleKitPartsOpen=-1;
 function _saleBundlesChips(){
   var bl=DB.settings.bundles||[];
   if(!bl.length)return '';
+  var panel='';
   return '<div class="sp-chips" style="margin-bottom:6px">'+bl.map(function(b,i){
-    return '<button onclick="addBundleToSale('+i+')" style="padding:6px 11px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:8px;font-family:inherit;font-size:11px;cursor:pointer;color:#1e40af;font-weight:700">📦 '+esc(b.name)+'</button>';
-  }).join('')+'</div>';
+    var multi=(b.items||[]).length>=2;
+    return '<span style="display:inline-flex;gap:2px"><button onclick="addBundleToSale('+i+')" style="padding:6px 11px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:'+(multi?'8px 0 0 8px':'8px')+';font-family:inherit;font-size:11px;cursor:pointer;color:#1e40af;font-weight:700">'+(multi?'🧩':'📦')+' '+esc(b.name)+'</button>'+
+      (multi?'<button type="button" title="اختار قطع من الطقم" onclick="saleKitPartsToggle('+i+')" style="padding:6px 8px;background:'+(__saleKitPartsOpen===i?'#dbeafe':'#eff6ff')+';border:1.5px solid #bfdbfe;border-radius:0 8px 8px 0;font-family:inherit;font-size:11px;cursor:pointer;color:#1e40af;font-weight:800">✂️</button>':'')+'</span>';
+  }).join('')+'</div>'+
+  (__saleKitPartsOpen>=0&&bl[__saleKitPartsOpen]?(function(){var b=bl[__saleKitPartsOpen];
+    return '<div style="background:#f5f3ff;border:1.5px solid #ddd6fe;border-radius:10px;padding:9px 10px;margin-bottom:8px"><div style="font-size:12px;font-weight:800;margin-bottom:6px">✂️ اختار قطع من «'+esc(b.name)+'»</div>'+
+      b.items.map(function(it,k){return '<label style="display:flex;align-items:center;gap:8px;padding:5px 2px;font-size:13px"><input type="checkbox" class="skp-cb" value="'+k+'" checked style="width:18px;height:18px"> '+esc(it.name||'')+' <span style="color:#64748b">×'+(+it.qty||1)+'</span></label>';}).join('')+
+      '<div style="display:flex;gap:6px;margin-top:6px"><button type="button" class="btn btn-purple" style="flex:2;font-size:13px" onclick="saleKitPartsAdd('+__saleKitPartsOpen+')">➕ أضف المحدد</button><button type="button" class="btn btn-outline" style="flex:1;font-size:13px" onclick="saleKitPartsToggle(-1)">إغلاق</button></div></div>';})():'');
+}
+function saleKitPartsToggle(i){__saleKitPartsOpen=(__saleKitPartsOpen===i)?-1:i;var w=document.getElementById('sale-bundles-wrap');if(w)w.innerHTML=_saleBundlesChips();}
+function saleKitPartsAdd(i){
+  var ks=[].slice.call(document.querySelectorAll('.skp-cb:checked')).map(function(x){return +x.value;});
+  if(!ks.length)return showToast('⚠️ اختار قطعة واحدة على الأقل','#dc2626');
+  __saleKitPartsOpen=-1;addBundleToSale(i,ks);
 }
 function _saleBundleBoxSync(){
   var bx=document.getElementById('sale-bundle-box');if(!bx)return;
@@ -12700,10 +12743,11 @@ async function _saleSaveBundle(){
 }
 
 // ===== حزم قطع الغيار =====
-function addBundleToSale(idx){
+function addBundleToSale(idx,only){
   var b=(DB.settings.bundles||[])[idx];if(!b)return;
   var added=0,missing=[];
-  b.items.forEach(function(it){
+  b.items.forEach(function(it,__k){
+    if(only&&only.indexOf(__k)<0)return; // ⚠️ v411 — اختيار قطع من الطقم
     var p=DB.products.find(function(x){return x.id===it.productId;});
     if(!p){missing.push(it.name);return;}
     var ex=_saleItems.find(function(x){return x.productId===p.id;});
@@ -12714,7 +12758,7 @@ function addBundleToSale(idx){
   var s=_saleId?DB.sales.find(function(x){return x.id===_saleId;}):null;
   renderSaleBody(s);_restoreSaleFields(vals);
   if(missing.length)showToast('⚠️ اتضاف '+added+' — مش لاقي: '+missing.join('، '),'#ca8a04');
-  else showToast('✅ اتضافت حزمة: '+b.name,'#16a34a');
+  else showToast(only?('✅ اتضافت '+added+' قطعة من: '+b.name):('✅ اتضافت حزمة: '+b.name),'#16a34a');
 }
 
 // ===== ⚠️ v372 — الأطقم (🧩): طقم = حزمة (≥٢ صنف) — البيع بيتفك لسطور في الفاتورة (الحزم)، والشراء بيدخل المخزن قطع منفصلة بتكلفة موزّعة، وكمان تجميع/فكّ طقم كصنف في المخزن =====
@@ -12848,6 +12892,60 @@ function purchAddKit(i){
   });
   var st=_purchSaveState(),pur=_purchId?DB.purchases.find(function(x){return x.id===_purchId;}):null;
   _purchRestoreState(st,pur);showToast('✅ اتضاف '+n+' طقم «'+b.name+'» ('+b.items.length+' أصناف)','#16a34a');
+}
+// ⚠️ v411 — تعريف طقم وقت الشراء: من فورم المشترى تحدد كذا بند إنهم طقم كامل (واسم + عدد الأطقم في المشترى)، وبعد الحفظ بيتسجّل كطقم (حزمة ≥٢ صنف) فتقدر تبيعه كله بضغطة أو تختار قطع منه من فاتورة البيع.
+// الكمية جوه الطقم = كمية البند ÷ عدد الأطقم. البنود اللي مش داخلة المخزن بتتخطّى. ⚠️ لازم يفضل: الاسم ما يتكررش، والطقم ما يتسجّلش غير بعد نجاح حفظ المشترى.
+var _purchKitGroups=[],_purchKitSel={},_purchKitOpen=false;
+function _purchKitReset(){_purchKitGroups=[];_purchKitSel={};_purchKitOpen=false;}
+function _purchKitBox(){
+  _purchKitGroups=_purchKitGroups.filter(function(g){g.its=g.its.filter(function(it){return _purchItems.indexOf(it)>-1;});return g.its.length>=2;});
+  if(_purchItems.length<2&&!_purchKitGroups.length)return '';
+  var h='<div style="background:#f5f3ff;border:1.5px solid #ddd6fe;border-radius:11px;padding:10px 12px;margin-bottom:12px">'+
+    '<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px;font-weight:800;color:#6d28d9">🧩 طقم كامل؟ (اختياري)</div>'+
+    '<button type="button" onclick="_purchKitToggle()" style="border:1.5px solid #ddd6fe;background:#fff;color:#6d28d9;border-radius:8px;padding:4px 10px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer">'+(_purchKitOpen?'إغلاق':'+ اعتبر قطع منها طقم')+'</button></div>';
+  _purchKitGroups.forEach(function(g,gi){
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:8px;padding:6px 9px;margin-top:6px;font-size:12px"><span>🧩 <b>'+esc(g.name)+'</b> × '+g.n+' — '+g.its.map(function(it){return esc(it.name);}).join('، ')+'</span><button type="button" onclick="_purchKitRemove('+gi+')" style="border:none;background:none;color:#dc2626;font-size:14px;cursor:pointer">✕</button></div>';
+  });
+  if(_purchKitOpen){
+    h+='<div style="margin-top:8px"><div style="font-size:11px;color:#64748b;margin-bottom:5px">علّم القطع اللي بتكوّن الطقم (٢ على الأقل):</div>'+
+      _purchItems.map(function(it,i){return it.scrapMachineId?'':'<label style="display:flex;align-items:center;gap:8px;padding:4px 2px;font-size:13px"><input type="checkbox" '+(_purchKitSel[i]?'checked ':'')+'onchange="_purchKitSel['+i+']=this.checked" style="width:18px;height:18px"> '+esc(it.name)+' <span style="color:#64748b">×'+fmtQty(it.qty)+'</span></label>';}).join('')+
+      '<div style="display:flex;gap:6px;margin-top:6px"><input id="purch-kit-def-name" type="text" placeholder="اسم الطقم (مثال: طقم حبر HP)" style="flex:2;min-width:0;padding:8px 10px;border:2px solid #ddd6fe;border-radius:8px;font-family:inherit;font-size:13px"><input id="purch-kit-def-n" type="number" min="1" value="1" title="عدد الأطقم" style="flex:1;min-width:0;padding:8px;border:2px solid #ddd6fe;border-radius:8px;font-family:inherit;font-size:13px;text-align:center"></div>'+
+      '<div style="font-size:10.5px;color:#7c3aed;margin:4px 0">الخانة التانية = عدد الأطقم في المشترى ده (كمية كل قطعة جوه الطقم = كميتها ÷ العدد).</div>'+
+      '<button type="button" class="btn btn-purple btn-full" onclick="_purchKitAdd()">✅ ثبّت الطقم</button></div>';
+  }
+  return h+'</div>';
+}
+function _purchKitRerender(){var st=_purchSaveState(),pur=_purchId?DB.purchases.find(function(x){return x.id===_purchId;}):null;_purchRestoreState(st,pur);}
+function _purchKitToggle(){_purchKitOpen=!_purchKitOpen;_purchKitRerender();}
+function _purchKitRemove(gi){_purchKitGroups.splice(gi,1);_purchKitRerender();}
+function _purchKitAdd(){
+  var name=(v('purch-kit-def-name')||'').trim(),n=+v('purch-kit-def-n')||0;
+  var idxs=Object.keys(_purchKitSel).filter(function(k){return _purchKitSel[k]&&_purchItems[+k];}).map(Number);
+  if(idxs.length<2)return showToast('⚠️ علّم قطعتين على الأقل','#dc2626');
+  if(!name)return showToast('⚠️ اكتب اسم الطقم','#dc2626');
+  if(!(n>0))return showToast('⚠️ عدد الأطقم لازم أكبر من صفر','#dc2626');
+  var nk=normalizeAr(name);
+  if((DB.settings.bundles||[]).some(function(b){return normalizeAr(b.name)===nk;})||_purchKitGroups.some(function(g){return normalizeAr(g.name)===nk;}))return showToast('⚠️ فيه طقم/حزمة بنفس الاسم — اختار اسم تاني','#dc2626');
+  var its=idxs.map(function(k){return _purchItems[k];});
+  if(its.some(function(it){return (+it.qty||0)/n<=0;}))return showToast('⚠️ عدد الأطقم أكبر من كمية قطعة','#dc2626');
+  _purchKitGroups.push({name:name,n:n,its:its});_purchKitSel={};_purchKitOpen=false;
+  _purchKitRerender();showToast('🧩 اتحدد الطقم «'+name+'» — هيتسجّل بعد حفظ المشترى','#7c3aed');
+}
+function _purchApplyKitGroups(){
+  var made=[],skipped=[];
+  _purchKitGroups.forEach(function(g){
+    var items=[];
+    g.its.filter(function(it){return _purchItems.indexOf(it)>-1;}).forEach(function(it){
+      var pid=(it.productId&&it.productId!=='__new__')?it.productId:'';
+      if(!pid){var pr=DB.products.find(function(p){return normalizeAr(p.name||'')===normalizeAr(it.name||'');});if(pr)pid=pr.id;}
+      if(pid)items.push({productId:pid,name:it.name,qty:roundQty((+it.qty||1)/g.n)||1});
+    });
+    if(items.length<2){skipped.push(g.name+' (قطع مش داخلة المخزن)');return;}
+    if((DB.settings.bundles||[]).some(function(b){return normalizeAr(b.name)===normalizeAr(g.name);})){skipped.push(g.name+' (الاسم موجود)');return;}
+    DB.settings.bundles=(DB.settings.bundles||[]).concat([{name:g.name,items:items,fromPurchase:true}]);made.push(g.name);
+  });
+  _purchKitReset();
+  return {made:made,skipped:skipped};
 }
 var _bundleDraftItems=[];
 function openBundlesSettings(){
@@ -14170,18 +14268,108 @@ var _purchExpanded={}; // المورد المفتوح حالياً (تجميع)
 var _purchPeriod=_makePeriodState();
 function setPurchSort(s){_purchSort=s;renderPurchases();}
 // ⚠️ v385 — شكل قوائم المبيعات/المشتريات: 'cards' (الافتراضي = الشكل الحالي) أو 'compact' (مدمج). بيتحفظ على الجهاز.
-function getListStyle(){ var v=LS.get('mc8_list_style','cards'); return v==='compact'?'compact':'cards'; }
+function getListStyle(){ var v=LS.get('mc8_list_style','compact'); return v==='cards'?'cards':'compact'; } // ⚠️ v411 — الافتراضي مدمج؛ والرجوع للكروت الكاملة من الإعدادات ← 🎨 شكل الشاشات
 function applyListStyle(){ try{ document.body.classList.toggle('ls-compact',getListStyle()==='compact'); }catch(e){} }
 function setListStyle(m){ LS.set('mc8_list_style',m==='compact'?'compact':'cards'); applyListStyle(); try{renderSales();}catch(e){} try{renderPurchases();}catch(e){} try{renderSettings();}catch(e){} }
 applyListStyle(); document.addEventListener('DOMContentLoaded',applyListStyle);
 document.addEventListener('click',function(e){ // لمسة على كارت فاتورة في الوضع المدمج = فتح/قفل التفاصيل
-  try{ if(getListStyle()!=='compact') return; var t=e.target; if(t.closest('button,a,input,select,textarea,[onclick],.ms-check')) return; var c=t.closest('#sales-list .card'); if(c) c.classList.toggle('lc-open'); }catch(_e){}
+  try{ if(getListStyle()!=='compact') return; var t=e.target; if(t.closest('button,a,input,select,textarea,[onclick],.ms-check')) return; var c=t.closest('#sales-list .card,#purchases-list .card'); if(c) c.classList.toggle('lc-open'); }catch(_e){}
 });
 var _purchF='all';
-function setPurchF(f){_purchF=f;renderPurchases();}
+function setPurchF(f){_purchF=f;_purchRefreshAll();}
+// ⚠️ v410 — صفحة المشتريات بقت زي المبيعات: كارت مدمج لكل فاتورة شراء (التفاصيل والأزرار بتفتح بلمسة)، بحث + 🎚️ فلتر (الفترة/مين سجّل/الحالة/الترتيب/التجميع بالمورد) + سطر فلاتر نشطة + «📌 ثبّت ده كافتراضي» + تحديد متعدد + صفحات.
+// التجميع بالمورد (الشكل القديم) بقى اختيار جوه الفلتر. ⚠️ لازم يفضل: الشكل ده نفس شكل المبيعات، ومتغيّرش من غير ما نتفق.
+var _purchPage=0,_purchGroup=false,_purchDefApplied=false,_purchLastCount=0;
+function _purchApplyDefault(){var d=DB.settings&&DB.settings.purchDefaultFilter;if(d){_purchF=d.status||'all';_purchSort=d.sort||'newest';_purchGroup=!!d.group;}}
+function purchPinFilter(){if(!DB.settings)DB.settings={};DB.settings.purchDefaultFilter={status:_purchF,sort:_purchSort,group:_purchGroup};persist();showToast('📌 اتثبّت فلتر المشتريات كافتراضي','#0891b2');_purchFilterRender();}
+function purchUnpinFilter(){if(DB.settings&&DB.settings.purchDefaultFilter){delete DB.settings.purchDefaultFilter;persist();}showToast('🗑️ اتشال الفلتر الافتراضي','#64748b');}
+function purchBackToDefault(){_purchPeriod.mode='all';_whoF.purchases='';_purchF='all';_purchSort='newest';_purchGroup=false;_purchApplyDefault();_purchRefreshAll();showToast('↺ رجع للفلتر الافتراضي','#0891b2');}
+function purchResetFilters(){_purchPeriod.mode='all';_whoF.purchases='';_purchF='all';_purchSort='newest';_purchGroup=false;_purchRefreshAll();}
+function _purchRefreshAll(){_purchPage=0;renderPurchases();if(document.getElementById('purch-flt-body'))_purchFilterRender();}
+function _purchFltChanged(){_purchRefreshAll();}
+function purchSetGroup(g){_purchGroup=!!g;_purchRefreshAll();}
+function purchClearF(kind){
+  if(kind==='period')_purchPeriod.mode='all';else if(kind==='who')_whoF.purchases='';else if(kind==='status')_purchF='all';else if(kind==='sort')_purchSort='newest';else if(kind==='group')_purchGroup=false;
+  _purchRefreshAll();
+}
+function _purchStatusOf(p){var d=((p.total||0)+(p.extra_cost||0))-(p.paid||0);return d<=0.001?'مدفوع':((p.paid||0)>0.001?'جزئي':'دين');}
+function _purchRenderChips(n){
+  var chips=[];
+  if(_purchPeriod.mode!=='all'){var r=_periodToRange(_purchPeriod);chips.push(['period',_purchPeriod.mode==='month'?HIJRI_MONTH_NAMES[_purchPeriod.hMonth-1]+' '+_purchPeriod.hYear+' هـ':_purchPeriod.mode==='year'?'سنة '+_purchPeriod.hYear+' هـ':(r.from&&r.to?fmtDate(r.from)+' ← '+fmtDate(r.to):'فترة')]);}
+  if(_whoF.purchases)chips.push(['who',_whoF.purchases==='__none'?'سجلات قديمة':'👤 '+(_employeeNameById(_whoF.purchases)||'موظف')]);
+  if(_purchF!=='all')chips.push(['status',_purchF==='debt'?'💳 عليها دين':'✅ مدفوعة']);
+  if(_purchSort!=='newest')chips.push(['sort',_purchSort==='alpha'?'أ-ي':'💰 الأعلى']);
+  if(_purchGroup)chips.push(['group','🏭 بالمورد']);
+  var fb=document.getElementById('purch-fbtn');
+  if(fb){fb.innerHTML='🎚️ فلتر'+(chips.length?'<b>'+chips.length+'</b>':'');fb.className='inv-fbtn'+(chips.length?' on':'');}
+  var el=document.getElementById('purchases-period-filter');
+  if(el)el.innerHTML='<div class="inv-chips"><span style="font-weight:800;color:#0f172a">🛒 '+n+' مشترى</span>'+chips.map(function(c){return '<span class="inv-chip" onclick="purchClearF(\''+c[0]+'\')">'+esc(c[1])+' ✕</span>';}).join('')+'</div>';
+}
+function openPurchFilter(){document.getElementById('modal-title').textContent='🎚️ فلترة وترتيب المشتريات';_purchFilterRender();openModal();}
+function _purchFilterRender(){
+  var chip=function(on,label,click){return '<button type="button" onclick="'+click+'" style="padding:7px 12px;border:2px solid '+(on?'#2563eb':'#e2e8f0')+';border-radius:10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:'+(on?'#dbeafe':'#fff')+';color:'+(on?'#1e40af':'#475569')+'">'+label+'</button>';};
+  var sec=function(t,inner){return '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px">'+t+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+inner+'</div></div>';};
+  var who=_whoSelectHTML('purchases',DB.purchases,'_purchFltChanged');
+  var pinned=DB.settings&&DB.settings.purchDefaultFilter;
+  document.getElementById('modal-body').innerHTML='<div id="purch-flt-body">'+
+    '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px">📅 الفترة</div>'+renderPeriodFilterHTML('_purchPeriod','_purchFltChanged')+'</div>'+
+    (who?'<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:0">👥 مين سجّل</div>'+who+'</div>':'')+
+    sec('الحالة',[['all','الكل'],['debt','💳 عليها دين'],['paid','✅ مدفوعة']].map(function(x){return chip(_purchF===x[0],x[1],"setPurchF('"+x[0]+"')");}).join(''))+
+    sec('الترتيب',[['newest','🕐 الأحدث'],['alpha','أ-ي'],['amount','💰 الأعلى']].map(function(x){return chip(_purchSort===x[0],x[1],"setPurchSort('"+x[0]+"')");}).join(''))+
+    sec('العرض',chip(!_purchGroup,'🧾 فاتورة فاتورة',"purchSetGroup(false)")+chip(_purchGroup,'🏭 مجمّعة بالمورد',"purchSetGroup(true)"))+
+    '<div class="modal-actions" style="position:sticky;bottom:-30px;background:#fff;padding:10px 0 4px;margin-top:6px">'+
+    '<button class="btn btn-green" style="flex:2" onclick="closeModal()">عرض '+_purchLastCount+' مشترى</button>'+
+    '<button class="btn btn-outline" style="flex:1" onclick="purchResetFilters()">🧹 تفريغ</button></div>'+
+    '<div style="display:flex;gap:6px;margin-top:6px"><button class="btn btn-outline" style="flex:1;font-size:12px" onclick="purchPinFilter()">📌 ثبّت ده كافتراضي</button>'+
+    '<button class="btn btn-outline" style="flex:1;font-size:12px" onclick="purchBackToDefault()">↺ رجوع للافتراضي</button>'+
+    (pinned?'<button class="btn btn-outline" style="font-size:12px" onclick="purchUnpinFilter();_purchFilterRender()">🗑️</button>':'')+'</div></div>';
+}
+function openPurchMore(){
+  var row=function(icon,title,sub,click,bg){return '<button type="button" onclick="closeModal();'+click+'" style="display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:11px 12px;margin-bottom:7px;border:none;border-radius:12px;background:'+bg+';font-family:inherit;cursor:pointer"><span style="font-size:20px">'+icon+'</span><span style="flex:1"><span style="display:block;font-weight:800;font-size:13px;color:#0f172a">'+title+'</span><span style="display:block;font-size:11px;color:#64748b">'+sub+'</span></span></button>';};
+  var h='';
+  if(!_multiSelect)h+=row('☑️','تحديد متعدد','اختار مشتريات للطباعة أو الحذف',"startMultiSelect('purchases','purch-ms-toolbar')",'#f1f5f9');
+  h+=row('🏭','الموردين','قايمة الموردين وأرصدتهم وكشف الحساب',"navigate('suppliers')",'#fff7ed');
+  document.getElementById('modal-title').textContent='⋯ المزيد — المشتريات';
+  document.getElementById('modal-body').innerHTML=h;
+  openModal();
+}
+function _purchCardHtml(p){
+  var tot=(p.total||0)+(p.extra_cost||0),paid=p.paid||0,rem=Math.max(0,tot-paid),st=_purchStatusOf(p);
+  var sc=st==='مدفوع'?'#16a34a':st==='جزئي'?'#ca8a04':'#dc2626',sbg=st==='مدفوع'?'#dcfce7':st==='جزئي'?'#fef9c3':'#fee2e2';
+  var hSup=__isFieldHidden('purchases','supplier'),hTot=__isFieldHidden('purchases','total'),hPaid=__isFieldHidden('purchases','paid'),hExtra=__isFieldHidden('purchases','extra_cost'),hItems=__isFieldHidden('purchases','items');
+  var inner=
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">'+
+    '<span title="رقم الفاتورة" style="background:#0f172a;color:#fff;border-radius:4px;padding:1px 5px;font-size:9.5px;font-weight:800;flex-shrink:0;margin-top:2px;direction:ltr">#'+_saleNo(p)+'</span>'+
+    '<div style="flex:1;min-width:0">'+
+    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px">'+
+    (hSup?'<span style="font-weight:900;font-size:14px;color:#94a3b8">🔒 مورد</span>':'<span style="font-weight:900;font-size:14px;color:#0f172a">'+esc(p.supplier||'—')+'</span>')+
+    ((hTot&&hPaid)?'':'<span style="font-size:10px;background:'+sbg+';color:'+sc+';border-radius:6px;padding:2px 8px;font-weight:700">'+st+'</span>')+
+    '<span style="font-size:10.5px;color:#94a3b8">'+esc(fmtDate(p.date))+
+    (window.__isOwner&&p.created_by&&window.__currentProfile&&p.created_by!==window.__currentProfile.id?' <span style="background:#ede9fe;color:#6d28d9;border-radius:6px;padding:1px 6px;font-weight:700">👤 '+esc(_employeeNameById(p.created_by)||'موظف')+'</span>':'')+'</span>'+
+    '</div>'+
+    ((p.items||[]).length&&!hItems?'<div class="lc-x lc-f" style="font-size:11px;color:#64748b;display:flex;flex-wrap:wrap;gap:4px;margin-top:2px">'+(p.items||[]).map(function(i){return '<span style="background:#f1f5f9;border-radius:5px;padding:1px 6px">'+esc(i.name)+' ×'+i.qty+'</span>';}).join('')+'</div>':'')+
+    (p.extra_cost&&!hExtra?'<div class="lc-x" style="font-size:11px;color:#ea580c;margin-top:2px">📦 تكاليف إضافية: '+fmt(p.extra_cost)+'</div>':'')+
+    (p.note?'<div class="lc-x" style="font-size:11px;color:#94a3b8;margin-top:2px">📝 '+esc(p.note)+'</div>':'')+
+    '</div>'+
+    '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0">'+
+    (hTot?'':'<div style="font-weight:900;font-size:16px;color:#7c3aed">'+fmt(tot)+'</div>')+
+    (rem>0&&!hTot&&!hPaid?'<div style="font-size:11px;color:#dc2626;font-weight:700">باقي: '+fmt(rem)+'</div>':'')+
+    '</div></div>'+
+    '<div class="lc-x lc-f" style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;padding-top:4px;border-top:1px solid #f1f5f9">'+
+    '<button class="btn-ic" style="background:#ede9fe;padding:3px 14px" onclick="openPurchaseModal(\''+p.id+'\')">✏️</button>'+
+    '<button class="btn-ic" style="background:#fee2e2;padding:3px 14px" onclick="delPurchaseAsk(\''+p.id+'\')">🗑️</button>'+
+    '</div>';
+  return msCard(p.id,inner);
+}
+// ⚠️ v411 — شكل المشتريات: «الجديد» (ق.م) أو «القديم» (مجمّعة بالمورد + شرايح فوق) — بتختاره من الإعدادات ← 🎨 شكل الشاشات، وبيتفتكر على الجهاز. ⚠️ لازم يفضل: أي شكل جديد ليه رجوع للقديم.
+function getPurchLayout(){ return LS.get('mc8_purch_layout','new')==='old'?'old':'new'; }
+function applyPurchLayout(){ try{ document.body.classList.toggle('pl-old',getPurchLayout()==='old'); }catch(e){} }
+function setPurchLayout(m){ LS.set('mc8_purch_layout',m==='old'?'old':'new'); applyPurchLayout(); try{ renderPurchases(); }catch(e){} try{ renderSettings(); }catch(e){} showToast(m==='old'?'↩️ رجع شكل المشتريات القديم':'✨ شكل المشتريات الجديد','#0891b2'); }
+applyPurchLayout(); document.addEventListener('DOMContentLoaded',applyPurchLayout);
+function renderPurchases(){ applyPurchLayout(); if(getPurchLayout()==='old')return renderPurchasesOld(); return renderPurchasesNew(); }
 function _purchChipsHtml(){ return '<div style="display:flex;gap:5px;margin-bottom:8px">'+[['all','الكل'],['debt','💳 عليها دين'],['paid','✅ مدفوعة']].map(function(c){var a=_purchF===c[0];return '<button type="button" onclick="setPurchF(\''+c[0]+'\')" style="flex:1;padding:7px 2px;border-radius:9px;border:2px solid '+(a?'#7c3aed':'#e2e8f0')+';background:'+(a?'#ede9fe':'#fff')+';color:#7c3aed;font-family:inherit;font-size:12px;font-weight:800">'+c[1]+'</button>';}).join('')+'</div>'; }
 
-function renderPurchases(){
+function renderPurchasesOld(){
   var filterEl=document.getElementById('purchases-period-filter');
   if(filterEl)filterEl.innerHTML=renderPeriodFilterHTML('_purchPeriod','renderPurchases')+_whoSelectHTML('purchases',DB.purchases,'renderPurchases'); // ⚠️ v299
   var pr=_periodToRange(_purchPeriod);
@@ -14231,6 +14419,45 @@ function renderPurchases(){
 
   el.innerHTML=_purchChipsHtml()+statsHtml+_sortBar(_purchSort,'setPurchSort',['newest','alpha','amount'])+
     groups.map(function(g){return _supplierGroupCard(g);}).join('');
+}
+
+
+function renderPurchasesNew(){
+  if(!_purchDefApplied){_purchDefApplied=true;_purchApplyDefault();}
+  var pr=_periodToRange(_purchPeriod);
+  var qEl=document.getElementById('purch-search'),q=qEl?normalizeAr(qEl.value):'';
+  var list=_whoApply('purchases',_visFilter([].concat(DB.purchases))).filter(function(p){return(!pr.from||p.date>=pr.from)&&(!pr.to||p.date<=pr.to);});
+  if(q)list=list.filter(function(p){return normalizeAr(p.supplier).includes(q)||normalizeAr(p.note||'').includes(q)||(p.items||[]).some(function(i){return normalizeAr(i.name).includes(q);});});
+  if(_purchF!=='all')list=list.filter(function(p){var d=((p.total||0)+(p.extra_cost||0))-(p.paid||0);return _purchF==='debt'?d>0.001:d<=0.001;});
+  if(_purchSort==='alpha')list.sort(function(a,b){return(a.supplier||'').localeCompare(b.supplier||'','ar');});
+  else if(_purchSort==='amount')list.sort(function(a,b){return((b.total||0)+(b.extra_cost||0))-((a.total||0)+(a.extra_cost||0));});
+  else list.sort(function(a,b){var x=b.date||b.created_at||'',y=a.date||a.created_at||'';return x>y?1:x<y?-1:0;});
+  var el=document.getElementById('purchases-list');if(!el)return;
+  _purchLastCount=list.length;_purchRenderChips(list.length);
+  var msBar=document.getElementById('purch-ms-toolbar');
+  if(msBar&&_multiTable==='purchases'&&_multiSelect)updateMsToolbar();else if(msBar)msBar.style.display='none';
+  if(!list.length){el.innerHTML='<div class="empty">لا توجد مشتريات</div>';return;}
+  var tTot=0,tPaid=0;list.forEach(function(p){var t=(p.total||0)+(p.extra_cost||0);tTot+=t;tPaid+=Math.min(p.paid||0,t);});
+  var supDebt=(DB.suppliers||[]).filter(function(s){try{return _supplierStats(s).debtBalance>0;}catch(e){return false;}}).length;
+  var sumHtml='<div style="font-size:11px;color:#64748b;margin:2px 2px 8px;line-height:1.7">إجمالي <b style="color:#0f172a">'+fmt(Math.round(tTot))+'</b> • مدفوع <b style="color:#15803d">'+fmt(Math.round(tPaid))+'</b> • ديون للموردين <b style="color:#dc2626">'+fmt(Math.round(Math.max(0,tTot-tPaid)))+'</b>'+(supDebt?' • 🏭 '+supDebt+' مورد عليهم رصيد':'')+'</div>';
+  if(_purchGroup){
+    var grouped={};
+    list.forEach(function(p){var key=normalizeAr(p.supplier);if(!grouped[key])grouped[key]={supplier:p.supplier,purchases:[],totalAmount:0,totalPaid:0,lastDate:p.date||''};var g=grouped[key];g.purchases.push(p);g.totalAmount+=(p.total||0)+(p.extra_cost||0);g.totalPaid+=(p.paid||0);if((p.date||'')>(g.lastDate||''))g.lastDate=p.date;});
+    var groups=Object.values(grouped);
+    if(_purchSort==='alpha')groups.sort(function(a,b){return(a.supplier||'').localeCompare(b.supplier||'','ar');});
+    else if(_purchSort==='amount')groups.sort(function(a,b){return b.totalAmount-a.totalAmount;});
+    else groups.sort(function(a,b){return(b.lastDate||'')>(a.lastDate||'')?1:-1;});
+    el.innerHTML=sumHtml+groups.map(function(g){return _supplierGroupCard(g);}).join('');
+    return;
+  }
+  var PP=(typeof SALES_PER_PAGE!=='undefined'&&SALES_PER_PAGE>0)?SALES_PER_PAGE:30;
+  var totalPages=Math.ceil(list.length/PP);if(_purchPage>=totalPages)_purchPage=Math.max(0,totalPages-1);
+  var pageItems=list.slice(_purchPage*PP,_purchPage*PP+PP);
+  el.innerHTML=sumHtml+pageItems.map(_purchCardHtml).join('')+(totalPages>1?
+    '<div style="display:flex;justify-content:center;align-items:center;gap:10px;padding:12px 0">'+
+    (_purchPage>0?'<button class="btn btn-outline btn-sm" onclick="_purchPage--;renderPurchases()">← السابق</button>':'')+
+    '<span style="font-size:12px;color:#64748b">'+(_purchPage+1)+' / '+totalPages+'</span>'+
+    (_purchPage<totalPages-1?'<button class="btn btn-outline btn-sm" onclick="_purchPage++;renderPurchases()">التالي →</button>':'')+'</div>':'');
 }
 
 function _supplierGroupCard(g){
@@ -14496,6 +14723,7 @@ function _purchEditImpact(oldP){
 }
 function openPurchaseModal(id){
   _purchId=id||null;
+  _purchKitReset(); // ⚠️ v411
   window.__purchInvPick=''; // ⚠️ v385 — اختيار المستثمر بيتصفّر مع كل فتح
   var p=id?DB.purchases.find(function(x){return x.id===id;}):null;
   // ⚠️ إصلاح جذري v104: نفس مشكلة نسخ الفواتير الضحل (.slice() مش كافي لعناصر جوه array) —
@@ -14606,6 +14834,7 @@ function renderPurchBody(p){
     '</div>'+
 
     itemsHtml+
+    _purchKitBox()+ // ⚠️ v411 — تعريف طقم وقت الشراء
 
     // ===== تكاليف إضافية =====
     '<div style="background:#fff7ed;border-radius:11px;padding:11px 13px;margin-bottom:12px;border:1.5px solid #fed7aa">'+
@@ -15066,8 +15295,11 @@ async function savePurchase(){
     }
   }
   addArchive('suppliers',supplier);
+  var __kr=_purchApplyKitGroups(); // ⚠️ v411 — الأطقم المعرّفة في المشترى بتتسجّل بعد نجاح الحفظ بس
   await persist();
   closeModal();renderPurchases();renderHome();
+  if(__kr&&__kr.made.length)setTimeout(function(){showToast('🧩 اتسجّل طقم: '+__kr.made.join('، ')+' — ابيعه كله أو اختار قطع منه من فاتورة البيع','#7c3aed');},900);
+  if(__kr&&__kr.skipped.length)setTimeout(function(){showToast('⚠️ طقم ما اتسجّلش: '+__kr.skipped.join('، '),'#ca8a04');},2400);
   var debtMsg=(!_purchId&&!isPaidUp(paid,grandTotal))?' — 💳 دين '+fmt(grandTotal-paid)+' تم تسجيله':'';
   showToast(_purchId?'✅ تم التعديل':('✅ تم حفظ المشترى'+debtMsg),'#16a34a');
   // ⚠️ v385 — ربط المشترى بالمستثمر / فحص تكلفة الدفعات المربوطة بعد تعديل السعر
@@ -16693,50 +16925,121 @@ function copyExpense(id){
 }
 
 // ⚠️ v118 — إضافة كذا مصروف مرة واحدة: صفوف متكررة، كل صف بمبلغ وعنوان وفرع، وحفظ الكل بضغطة
+// ⚠️ v410 — 3 أشكال بنفس الحفظ بالظبط (نفس الـids: batch-row-i / batch-type-i / batch-sub-i / batch-amount-i): «الحالي» (الافتراضي) و«جدول سريع» و«كروت بأزرار» — التبديل من أزرار فوق الشاشة (بيفتكر اختيارك) وبيحافظ على اللي اتكتب.
+// + حماية: سطر فيه مبلغ من غير عنوان بيتمنع (كان بيتسجّل تحت أول عنوان في القايمة بالغلط)، و«رواتب» ممنوعة هنا (محتاجة موظف — من شاشة المصروف العادية). ⚠️ لازم يفضلوا.
 var _batchExpRows=1;
+function _bxStyle(){var v=LS.get('mc8_batch_style','classic');return (v==='table'||v==='cards')?v:'classic';}
+function _bxTitleOpts(sel){return '<option value="">— اختار العنوان —</option>'+_expTitleOptionsHtml(sel||'');}
 function openBatchExpenseModal(){
-  _batchExpRows=1;
   document.getElementById('modal-title').textContent='💸 إضافة كذا مصروف مرة واحدة';
   document.getElementById('modal-body').innerHTML=
-    '<div id="batch-exp-rows">'+_batchExpRowHtml(0)+'</div>'+
-    '<button onclick="addBatchExpRow()" style="width:100%;padding:9px;background:#f1f5f9;border:1.5px dashed #cbd5e1;border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;color:#64748b;cursor:pointer;margin-bottom:10px">+ سطر تاني</button>'+
+    '<div id="batch-style-tabs"></div>'+
+    '<div id="batch-exp-rows"></div>'+
+    '<button onclick="addBatchExpRow()" style="width:100%;padding:9px;background:#f1f5f9;border:1.5px dashed #cbd5e1;border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;color:#64748b;cursor:pointer;margin-bottom:8px">+ سطر تاني</button>'+
+    '<div id="batch-total" style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#0f172a;background:#fff7ed;border-radius:9px;padding:8px 10px;margin-bottom:10px"></div>'+
     dateField('batch-exp-date','📅 تاريخ كل المصروفات دي',null)+
     '<div class="modal-actions">'+
     '<button class="btn btn-orange btn-full" onclick="__runOnce(this,saveBatchExpenses)">✅ حفظ الكل</button>'+
     '<button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>';
+  _bxRenderAll([{type:'',sub:'',amount:''}]);
   openModal();
 }
-function _batchExpRowHtml(i){
-  var cats=Object.keys(getExpCategories());
+function _bxCollect(){
+  var out=[];
+  document.querySelectorAll('#batch-exp-rows [id^="batch-row-"]').forEach(function(row){
+    var i=row.id.replace('batch-row-','');
+    out.push({type:(document.getElementById('batch-type-'+i)||{}).value||'',sub:(document.getElementById('batch-sub-'+i)||{}).value||'',amount:(document.getElementById('batch-amount-'+i)||{}).value||''});
+  });
+  return out;
+}
+function _bxRenderAll(rows){
+  var st=_bxStyle();
+  if(!rows||!rows.length)rows=[{type:'',sub:'',amount:''}];
+  _batchExpRows=rows.length;
+  var tabs=[['classic','الحالي'],['table','📋 جدول سريع'],['cards','🗂️ كروت']].map(function(x){var a=st===x[0];return '<button type="button" onclick="_bxSetStyle(\''+x[0]+'\')" style="flex:1;padding:7px 4px;border:2px solid '+(a?'#ea580c':'#e2e8f0')+';border-radius:9px;background:'+(a?'#ffedd5':'#fff')+';color:'+(a?'#c2410c':'#64748b')+';font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer">'+x[1]+'</button>';}).join('');
+  document.getElementById('batch-style-tabs').innerHTML='<div style="display:flex;gap:5px;margin-bottom:10px">'+tabs+'</div>';
+  document.getElementById('batch-exp-rows').innerHTML=(st==='table'?'<div style="display:grid;grid-template-columns:1.2fr 1fr .8fr 22px;gap:6px;font-size:11px;color:#64748b;font-weight:700;margin-bottom:4px"><span>العنوان</span><span>الفرع</span><span>المبلغ</span><span></span></div>':'')+rows.map(function(r,i){return _batchExpRowHtml(i,st);}).join('');
+  rows.forEach(function(r,i){
+    var t=document.getElementById('batch-type-'+i),sb=document.getElementById('batch-sub-'+i),am=document.getElementById('batch-amount-'+i);
+    if(t&&r.type){ if(![].some.call(t.options,function(o){return o.value===r.type||o.text===r.type;})){var o=document.createElement('option');o.textContent=r.type;t.appendChild(o);} t.value=r.type; }
+    if(sb)sb.value=r.sub||''; if(am)am.value=r.amount||'';
+    _bxTypeChanged(i,true);
+  });
+  _bxTotal();
+}
+function setBatchStyle(st){LS.set('mc8_batch_style',(st==='table'||st==='cards')?st:'classic');try{renderSettings();}catch(e){}showToast('✅ اتحفظ شكل شاشة المصروفات','#16a34a');}
+function _bxSetStyle(st){var rows=_bxCollect();LS.set('mc8_batch_style',st);_bxRenderAll(rows);}
+function _bxTotal(){
+  var el=document.getElementById('batch-total');if(!el)return;
+  var n=0,t=0;_bxCollect().forEach(function(r){var a=+r.amount||0;if(a>0){n++;t+=a;}});
+  el.innerHTML='<span>'+n+' مصروف</span><span>الإجمالي: '+fmt(Math.round(t*100)/100)+'</span>';
+}
+function _bxSubsOf(t){return (getExpCategories()[t]||[]);}
+function _bxTypeChanged(i,keep){
+  var t=(document.getElementById('batch-type-'+i)||{}).value||'';
+  var dl=document.getElementById('batch-dl-'+i);
+  if(dl)dl.innerHTML=_bxSubsOf(t).map(function(x){return '<option value="'+esc(x)+'">';}).join('');
+  var ch=document.getElementById('batch-subchips-'+i);
+  if(ch){
+    ch.innerHTML=_bxSubsOf(t).slice(0,10).map(function(x){return '<span onclick="document.getElementById(\'batch-sub-'+i+'\').value='+jsStr(x)+';_bxTypeChanged('+i+',true)" style="font-size:12px;padding:4px 9px;border-radius:8px;background:'+((document.getElementById('batch-sub-'+i)||{}).value===x?'#ffedd5':'#f1f5f9')+';cursor:pointer">'+esc(x)+'</span>';}).join('');
+  }
+  var tc=document.getElementById('batch-titlechips-'+i);
+  if(tc){[].forEach.call(tc.children,function(c){var on=c.getAttribute('data-t')===t;c.style.background=on?'#ffedd5':'#fff';c.style.borderColor=on?'#ea580c':'#e2e8f0';c.style.color=on?'#c2410c':'#475569';});}
+  if(!keep&&document.getElementById('batch-sub-'+i)&&t){/* الفرع القديم ما بيتمسحش لو غيّرت العنوان بالغلط */}
+  _bxTotal();
+}
+function _bxPickTitle(i,t){var s=document.getElementById('batch-type-'+i);if(!s)return;if(![].some.call(s.options,function(o){return o.value===t||o.text===t;})){var o=document.createElement('option');o.textContent=t;s.appendChild(o);}s.value=t;document.getElementById('batch-sub-'+i).value='';_bxTypeChanged(i);}
+function _batchExpRowHtml(i,st){
+  st=st||_bxStyle();
+  var rm=function(){return (i>0?'<button type="button" onclick="document.getElementById(\'batch-row-'+i+'\').remove();_bxTotal()" style="background:none;border:none;color:#dc2626;font-size:15px;cursor:pointer">✕</button>':'<span></span>');};
+  var inpS='padding:8px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:12px';
+  if(st==='table'){
+    return '<div id="batch-row-'+i+'" style="display:grid;grid-template-columns:1.2fr 1fr .8fr 22px;gap:6px;align-items:center;margin-bottom:6px">'+
+      '<select id="batch-type-'+i+'" onchange="_bxTypeChanged('+i+')" style="'+inpS+';min-width:0">'+_bxTitleOpts('')+'</select>'+
+      '<input id="batch-sub-'+i+'" list="batch-dl-'+i+'" type="text" placeholder="اختياري" style="'+inpS+';min-width:0"><datalist id="batch-dl-'+i+'"></datalist>'+
+      '<input id="batch-amount-'+i+'" type="number" inputmode="decimal" step="any" placeholder="0" oninput="_bxTotal()" style="'+inpS+';min-width:0;text-align:left">'+rm()+'</div>';
+  }
+  if(st==='cards'){
+    var top=_expOrdered(false).filter(function(x){return x.t!=='رواتب';}).slice(0,6);
+    return '<div id="batch-row-'+i+'" style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px;margin-bottom:8px">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span style="font-size:12px;color:#64748b;font-weight:700">مصروف '+(i+1)+'</span>'+rm()+'</div>'+
+      '<div id="batch-titlechips-'+i+'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">'+top.map(function(x){return '<button type="button" data-t="'+esc(x.t)+'" onclick="_bxPickTitle('+i+','+jsStr(x.t)+')" style="padding:6px 11px;border:1.5px solid #e2e8f0;border-radius:9px;background:#fff;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;color:#475569">'+esc(x.t)+'</button>';}).join('')+'</div>'+
+      '<select id="batch-type-'+i+'" onchange="_bxTypeChanged('+i+')" style="'+inpS+';width:100%;margin-bottom:6px;box-sizing:border-box">'+_bxTitleOpts('')+'</select>'+
+      '<div id="batch-subchips-'+i+'" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px"></div>'+
+      '<input id="batch-sub-'+i+'" type="text" placeholder="الفرع (اختياري)" oninput="_bxTypeChanged('+i+',true)" style="'+inpS+';width:100%;margin-bottom:6px;box-sizing:border-box">'+
+      '<input id="batch-amount-'+i+'" type="number" inputmode="decimal" step="any" placeholder="المبلغ" oninput="_bxTotal()" style="'+inpS+';width:100%;box-sizing:border-box;font-size:18px;font-weight:900">'+
+      '</div>';
+  }
   return '<div id="batch-row-'+i+'" style="background:#f8fafc;border-radius:10px;padding:10px;margin-bottom:8px;display:flex;gap:6px;align-items:flex-start">'+
-    '<select id="batch-type-'+i+'" style="flex:1.3;padding:8px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:12px">'+
-    _expTitleOptionsHtml('')+'</select>'+
+    '<select id="batch-type-'+i+'" onchange="_bxTypeChanged('+i+')" style="flex:1.3;padding:8px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:12px">'+_bxTitleOpts('')+'</select>'+
     '<input id="batch-sub-'+i+'" type="text" placeholder="الفرع (اختياري)" style="flex:1;padding:8px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:12px">'+
-    '<input id="batch-amount-'+i+'" type="number" step="any" placeholder="المبلغ" style="width:80px;padding:8px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:12px">'+
-    (i>0?'<button onclick="document.getElementById(\'batch-row-'+i+'\').remove()" style="background:none;border:none;color:#dc2626;font-size:15px;cursor:pointer">✕</button>':'')+
-    '</div>';
+    '<input id="batch-amount-'+i+'" type="number" step="any" placeholder="المبلغ" oninput="_bxTotal()" style="width:80px;padding:8px;border:2px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:12px">'+
+    rm()+'</div>';
 }
 function addBatchExpRow(){
-  _batchExpRows++;
-  var i=_batchExpRows-1;
-  document.getElementById('batch-exp-rows').insertAdjacentHTML('beforeend',_batchExpRowHtml(i));
+  var rows=_bxCollect();rows.push({type:'',sub:'',amount:''});_bxRenderAll(rows);
+  var last=document.getElementById('batch-amount-'+(rows.length-1));try{last&&last.scrollIntoView({block:'center'});}catch(e){}
 }
 async function saveBatchExpenses(){
   if(!__hasPerm('expenses','can_insert')){showToast('🚫 مفيش صلاحية إضافة مصروفات. كلم المالك.','#dc2626');return;}
   var date=v('batch-exp-date')||today();
   var rows=document.querySelectorAll('#batch-exp-rows [id^="batch-row-"]');
-  var newExpenses=[];
+  var newExpenses=[],bad=null,n=0;
   rows.forEach(function(row){
-    var idx=row.id.replace('batch-row-','');
+    var idx=row.id.replace('batch-row-','');n++;
     var amount=+(document.getElementById('batch-amount-'+idx)||{}).value||0;
     if(amount<=0)return; // تجاهل الصفوف الفاضية
+    var type=((document.getElementById('batch-type-'+idx)||{}).value||'').trim();
+    if(!type&&!bad)bad={n:n,idx:idx,msg:'⚠️ السطر '+n+': اختار العنوان الأول'};
+    else if(type==='رواتب'&&!bad)bad={n:n,idx:idx,msg:'⚠️ السطر '+n+': الرواتب بتتسجّل من شاشة «مصروف» العادية (محتاجة اختيار الموظف)'};
     newExpenses.push({
-      id:genId(),type:(document.getElementById('batch-type-'+idx)||{}).value,
+      id:genId(),type:type,
       subcategory:(document.getElementById('batch-sub-'+idx)||{}).value||'',
       amount:amount,note:'',date:date,source:'manual',
       created_by:window.__currentProfile?window.__currentProfile.id:null // ⚠️ v244
     });
   });
+  if(bad){showToast(bad.msg,'#dc2626');try{document.getElementById('batch-type-'+bad.idx).focus();}catch(e){}return;}
   if(!newExpenses.length)return showToast('⚠️ محتاج مبلغ واحد على الأقل','#dc2626');
   DB.expenses=newExpenses.concat(DB.expenses||[]);
   await persist();
@@ -20739,6 +21042,7 @@ function openInvestor(id){
     '<button class="btn btn-outline btn-full" style="flex:1" onclick="openInvestors()">‹ رجوع</button></div>';
   openModal();_renderInv();
 }
+// ⚠️ v410 — «نفذ» اتغيّرت لـ«مستخدم»: المقصود بضاعة المستثمر نفسها (كميته اتباعت كلها)، مش رصيد الصنف في المخزن (ممكن يكون لسه موجود من شراء تاني). ⚠️ لازم يفضل.
 // ⚠️ v385 — عرض بضاعة المستثمر زي المخزن: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + المكسب المتوقع عند البيع بسعر البيع الحالي (حسابات للعرض بس، مبتكتبش أي بيانات)
 window.__invGoodsF=window.__invGoodsF||'all'; window.__invGoodsQ=window.__invGoodsQ||'';
 function _invGoodsSet(f,q){ if(f!=null)window.__invGoodsF=f; if(q!=null)window.__invGoodsQ=q; _renderInv(); }
@@ -20758,13 +21062,13 @@ function _invGoodsView(inv,S){
   var rows=all.filter(function(m){return (F==='all'||(F==='avail'&&m.rem>0)||(F==='out'&&m.rem<=0))&&(!Q||m.name.toLowerCase().indexOf(Q)>-1);});
   var totExp=rows.reduce(function(t,m){return t+m.exp;},0), totShare=rows.reduce(function(t,m){return t+m.expShare;},0);
   var chip=function(f,l){var a=F===f;return '<button type="button" onclick="_invGoodsSet(\''+f+'\')" style="flex:1;padding:7px 2px;border-radius:9px;border:2px solid '+(a?'#047857':'#e2e8f0')+';background:'+(a?'#d1fae5':'#fff')+';color:#047857;font-family:inherit;font-size:12px;font-weight:800">'+l+'</button>';};
-  return '<div style="display:flex;gap:4px;margin-bottom:7px">'+chip('all','الكل ('+all.length+')')+chip('avail','✅ متاح ('+av+')')+chip('out','❌ نفذ ('+out+')')+'</div>'+
+  return '<div style="display:flex;gap:4px;margin-bottom:7px">'+chip('all','الكل ('+all.length+')')+chip('avail','✅ متاح ('+av+')')+chip('out','✔️ مستخدم ('+out+')')+'</div>'+
     '<input type="search" value="'+esc(window.__invGoodsQ||'')+'" placeholder="🔍 دوّر على صنف" oninput="window.__invGoodsQ=this.value;clearTimeout(window.__igT);window.__igT=setTimeout(function(){_invGoodsSet();},300)" style="width:100%;padding:9px 12px;border:2px solid #e2e8f0;border-radius:10px;font-size:13px;font-family:inherit;margin-bottom:8px">'+
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px"><div style="background:#ede9fe;border-radius:10px;padding:7px;text-align:center"><div style="font-size:10px;font-weight:800;color:#6d28d9">🧮 مكسب متوقع (إجمالي)</div><b style="color:#6d28d9">'+fmt(Math.round(totExp))+'</b></div><div style="background:#d1fae5;border-radius:10px;padding:7px;text-align:center"><div style="font-size:10px;font-weight:800;color:#047857">نصيب المستثمر المتوقع</div><b style="color:#047857">'+fmt(Math.round(totShare))+'</b></div></div>'+
     (rows.length?rows.map(function(m){
       var ok=m.rem>0;
-      return '<div style="background:#fff;border:1.5px solid #e2e8f0;border-right:4px solid '+(ok?'#16a34a':'#dc2626')+';border-radius:12px;padding:9px 12px;margin-bottom:7px;opacity:'+(ok?1:.75)+'">'+
-        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13px">'+esc(m.name)+'</b><span style="border-radius:6px;padding:1px 8px;font-size:11px;font-weight:800;background:'+(ok?'#dcfce7':'#fee2e2')+';color:'+(ok?'#15803d':'#b91c1c')+'">'+(ok?'متاح '+fmtQty(m.rem):'نفذ')+'</span></div>'+
+      return '<div style="background:#fff;border:1.5px solid #e2e8f0;border-right:4px solid '+(ok?'#16a34a':'#94a3b8')+';border-radius:12px;padding:9px 12px;margin-bottom:7px;opacity:'+(ok?1:.75)+'">'+
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b style="font-size:13px">'+esc(m.name)+'</b><span style="border-radius:6px;padding:1px 8px;font-size:11px;font-weight:800;background:'+(ok?'#dcfce7':'#e2e8f0')+';color:'+(ok?'#15803d':'#475569')+'">'+(ok?'متاح '+fmtQty(m.rem):'مستخدم')+'</span></div>'+
         '<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:#475569;margin-top:4px"><span>اتشرى <b>'+fmtQty(m.qty)+'</b></span><span>اتباع <b>'+fmtQty(m.sold)+'</b></span><span>تكلفة الباقي <b style="color:#c2410c">'+fmt(Math.round(m.remCost))+'</b></span></div>'+
         (ok?'<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;margin-top:3px"><span>مكسب متوقع <b style="color:'+(m.exp<0?'#dc2626':'#6d28d9')+'">'+fmt(Math.round(m.exp))+'</b></span><span>نصيبه <b style="color:#047857">'+fmt(Math.round(m.expShare))+'</b></span>'+(m.noPrice?'<span style="color:#d97706">⚠️ سعر بيع غير محدد</span>':'')+'</div>':'')+'</div>';
     }).join(''):'<div class="empty">مفيش أصناف بالفلتر ده</div>');
@@ -25305,7 +25609,7 @@ var SETTINGS_CATEGORIES=[
   {key:'employees',icon:'👥',label:'الموظفون',desc:'الصلاحيات، طلبات الانضمام، تقارير المهندسين'},
   {key:'privacy',icon:'🔒',label:'الخصوصية والحضور',desc:'خصوصية البيانات، خصم الغياب، إظهار الراتب'},
   {key:'account',icon:'👤',label:'حسابي',desc:'بيانات جلستك، سجل النشاط، تسجيل الخروج'},
-  {key:'general',icon:'📱',label:'عام',desc:'اسم التطبيق، الفلاتر الافتراضية، التصنيفات'},
+  {key:'general',icon:'📱',label:'عام',desc:'اسم التطبيق، شكل الشاشات (جديد/قديم)، الفلاتر الافتراضية، التصنيفات'},
   {key:'finance',icon:'💰',label:'المالية',desc:'التقارير، الحسابات، عرض المصروفات'},
   {key:'sync',icon:'☁️',label:'المزامنة والتخزين والنسخ الاحتياطي',desc:'مساحة السيرفر، Offline، نسخة JSON، تصدير PDF/Excel'},
   {key:'clearSection',icon:'🧹',label:'مسح البيانات',desc:'مسح قسم محدد، أو تصفير العداد، أو مسح كل البيانات'}
@@ -25702,9 +26006,17 @@ function renderSettings(){
   // ===== قسم 2: عام =====
   var generalSection =
     __settingsSectionHeader('📱 عام')+
-    '<div class="card"><div style="font-weight:900;font-size:14px;color:#0f172a;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #e2e8f0">🎨 شكل قوائم المبيعات والمشتريات</div>'+
-    '<div style="display:flex;gap:6px">'+[['cards','🗂️ كروت كاملة'],['compact','📋 مدمج']].map(function(o){var a=getListStyle()===o[0];return '<button type="button" onclick="setListStyle(\''+o[0]+'\')" style="flex:1;padding:10px 4px;border-radius:10px;border:2px solid '+(a?'#2563eb':'#e2e8f0')+';background:'+(a?'#dbeafe':'#fff')+';color:#1e3a8a;font-family:inherit;font-size:13px;font-weight:800">'+o[1]+'</button>';}).join('')+'</div>'+
-    '<div style="font-size:11px;color:#64748b;margin-top:8px;line-height:1.7">الكروت الكاملة = الشكل المعتاد بكل التفاصيل. المدمج = سطر صغير لكل فاتورة (اسم + حالة + مبلغ)، واضغط على الكارت تفتح التفاصيل والأزرار.</div></div>'+
+    // ⚠️ v411 — 🎨 شكل الشاشات: أي شكل جديد ليه هنا رجوع للقديم (طلب صاحب المشروع). لما نضيف شكل جديد لشاشة نضيف صفها هنا. ⚠️ لازم يفضل.
+    '<div class=\"card\"><div style=\"font-weight:900;font-size:14px;color:#0f172a;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #e2e8f0\">🎨 شكل الشاشات <span style=\"font-size:11px;color:#64748b;font-weight:700\">(الجديد / رجوع للقديم)</span></div>'+
+    [
+      ['📋 قوائم المبيعات والمشتريات',[['compact','📋 مدمج (الجديد)'],['cards','🗂️ كروت كاملة (القديم)']],getListStyle(),'setListStyle'],
+      ['🛒 صفحة المشتريات',[['new','🧱 زي المبيعات (الجديد)'],['old','↩️ مجمّعة بالمورد (القديم)']],getPurchLayout(),'setPurchLayout'],
+      ['💸 إضافة كذا مصروف',[['classic','الحالي'],['table','📋 جدول'],['cards','🗂️ كروت']],_bxStyle(),'setBatchStyle']
+    ].map(function(g){
+      return '<div style=\"margin-bottom:10px\"><div style=\"font-size:12px;font-weight:800;color:#475569;margin-bottom:5px\">'+g[0]+'</div><div style=\"display:flex;gap:6px\">'+
+        g[1].map(function(o){var a=g[2]===o[0];return '<button type=\"button\" onclick=\"'+g[3]+'(\''+o[0]+'\')\" style=\"flex:1;padding:9px 4px;border-radius:10px;border:2px solid '+(a?'#2563eb':'#e2e8f0')+';background:'+(a?'#dbeafe':'#fff')+';color:#1e3a8a;font-family:inherit;font-size:12px;font-weight:800\">'+o[1]+'</button>';}).join('')+'</div></div>';
+    }).join('')+
+    '<div style=\"font-size:11px;color:#64748b;line-height:1.7\">اختيارك بيتحفظ على الجهاز ده. أي شكل جديد هنضيفه بعد كده هيبقى له صف هنا ترجع بيه للقديم.</div></div>'+
     '<div class="card">'+
     '<div style="font-weight:900;font-size:14px;color:#0f172a;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid #e2e8f0">📱 التطبيق</div>'+
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'+
@@ -32630,9 +32942,25 @@ function _rmPeriod(){
   if(_rm.mode==='entry')return {from:_rm.from,to:_rm.to||today()};
   return {from:_rm.from||_rmMonthsAgo(_rm.months||12),to:_rm.to||today()};
 }
+// ⚠️ v410 — مستثمر البضاعة في المقارنة: رأس ماله = تكلفة بضاعته الحقيقية (كمية × سعر الشراء الحالي في دفعاته)، مش المبلغ المكتوب وقت الإيداع (ممكن يتغيّر لما سعر الشراء يتعدّل). بنوزّع الفرق على الإيداعات بنفس النسبة. ⚠️ لازم يفضل.
+function _rmRealFactor(kind,invId,amtSum){
+  try{
+    if(kind!=='goods')return 1;
+    var inv=_invById(invId);if(!inv)return 1;
+    var real=+_invStats(inv).T.deployed||0;
+    if(!(real>0)||!(amtSum>0)||Math.abs(real-amtSum)<=0.5)return 1;
+    return real/amtSum;
+  }catch(e){return 1;}
+}
+function _rmGoodsF(){
+  var p=String(_rm.invKey||'').split('|');if(p[0]!=='goods')return 1;
+  var sum=_snapList().filter(function(s){return s.kind==='goods'&&s.invId===p[1];}).reduce(function(t,s){return t+(+s.amount||0);},0);
+  return _rmRealFactor('goods',p[1],sum);
+}
 function _rmLegs(){
   if(_rm.mode==='entry'&&_rm.snapIds&&_rm.snapIds.length){
-    return _snapList().filter(function(s){return _rm.snapIds.indexOf(s.id)>-1;}).map(function(s){return {cap:+s.amount,from:s.date,snap:s.snap,name:s.name};});
+    var gf=_rmGoodsF();
+    return _snapList().filter(function(s){return _rm.snapIds.indexOf(s.id)>-1;}).map(function(s){return {cap:(+s.amount)*gf,from:s.date,snap:s.snap,name:s.name+(gf!==1?' (بتكلفة البضاعة الفعلية)':'')};});
   }
   return [{cap:+_rm.cap||0,from:_rmPeriod().from,snap:null}];
 }
@@ -32792,7 +33120,7 @@ function _rmPickInv(key,silent){
   if(!key){_rm.mode='free';_rm.snapIds=[];_rm.invKey='';_rm.inv=null;if(!silent)_rmRender();return;}
   var p=key.split('|'),ss=_snapList().filter(function(s){return s.kind===p[0]&&s.invId===p[1];}).sort(function(a,b){return String(a.date).localeCompare(String(b.date));});
   if(!ss.length)return;
-  _rm.mode='entry';_rm.invKey=key;_rm.snapIds=ss.map(function(s){return s.id;});_rm.cap=ss.reduce(function(t,s){return t+(+s.amount||0);},0);
+  _rm.mode='entry';_rm.invKey=key;_rm.snapIds=ss.map(function(s){return s.id;});_rm.cap=ss.reduce(function(t,s){return t+(+s.amount||0);},0)*_rmRealFactor(p[0],p[1],ss.reduce(function(t,s){return t+(+s.amount||0);},0));
   _rm.pct=+ss[ss.length-1].pct||_rm.pct;_rm.from=ss[0].date;_rm.to='';
   if(!silent)_rmRender();
 }
@@ -35280,7 +35608,7 @@ function __moreSections(){
         {icon:'📦',label:'المخزون',screen:'inventory',color:'#dcfce7',tc:'#15803d'},
         {icon:'📒',label:'دفتر العملاء',screen:'clients',color:'#dbeafe',tc:'#1e40af'},
         {icon:'🛠️',label:'الصيانة الدورية',screen:'pm',color:'#ecfeff',tc:'#0e7490'}, // ⚠️ v360
-        {icon:'🏭',label:'أرشيف الموردين',screen:'suppliers',color:'#fff7ed',tc:'#c2410c'},
+        // ⚠️ v410 — «أرشيف الموردين» اتشال من المزيد واتدمج في صفحة المشتريات (⋯ ← الموردين + فلتر «مجمّعة بالمورد»). الشاشة نفسها لسه شغالة. ⚠️ لازم يفضل.
         {icon:'🔩',label:'تفكيك اسكراب',screen:'scrap',color:'#fee2e2',tc:'#dc2626'},
         {icon:'🧰',label:'قطع الغيار المطلوبة',action:'openNeededParts()',color:'#f5f3ff',tc:'#6d28d9'},
         {icon:'📜',label:'قواعد وقوانين العمل',action:'openWorkRules()',color:'#fef3c7',tc:'#b45309'},
@@ -37439,10 +37767,11 @@ function _goAccExpenses(){
   window.__bkRemindNow=function(){ window.__bkRemindHide(true); try{ exportServerBackup(); }catch(e){} };
   window.__bkRemindShow=function(){
     if(document.getElementById('bk-remind')) return;
+    if(typeof __modalIsOpen==='function'&&__modalIsOpen()) return;
     var last=null; try{ last=JSON.parse(localStorage.getItem('mc8_last_server_backup')||'null'); }catch(e){}
     var d=daysSince(last), msg=(d===Infinity)?'عمرك ما خدت نسخة من السيرفر':'عدّى '+d+' يوم على آخر نسخة من السيرفر';
     var el=document.createElement('div'); el.id='bk-remind';
-    el.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:9000;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-family:inherit;direction:rtl;max-width:520px;margin:0 auto';
+    el.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:900;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-family:inherit;direction:rtl;max-width:520px;margin:0 auto';
     el.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#92400e;margin-bottom:8px">☁️ '+msg+' — خُد نسخة احتياطية عشان بياناتك تفضل في أمان</div>'+
       '<div style="display:flex;gap:8px"><button type="button" onclick="__bkRemindNow()" style="flex:1;border:none;background:#16a34a;color:#fff;border-radius:10px;padding:8px;font-family:inherit;font-weight:800;font-size:12.5px">خُد نسخة دلوقتي</button>'+
       '<button type="button" onclick="__bkRemindHide(true)" style="border:1.5px solid #e2e8f0;background:#fff;color:#64748b;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:12.5px">بعدين</button></div>';
@@ -37453,7 +37782,8 @@ function _goAccExpenses(){
     tries++; if(tries>40){ clearInterval(iv); return; }          // نحاول لحد ~٢ دقيقة
     if(!window.__isOwner) return;
     clearInterval(iv);
-    setTimeout(function(){ try{ if(shouldRemind()) window.__bkRemindShow(); }catch(e){} },6000);
+    // ⚠️ v411 — لو فيه نافذة مفتوحة (فاتورة مثلًا) مبنظهرش الشريط فوقها: بنأجّل ونحاول تاني (لحد ٦ مرات).
+    var __tr=0;setTimeout(function tryShow(){ try{ if(!shouldRemind()) return; if(typeof __modalIsOpen==='function'&&__modalIsOpen()&&__tr++<6){ setTimeout(tryShow,20000); return; } window.__bkRemindShow(); }catch(e){} },6000);
   },3000);
 })();
 </script>
