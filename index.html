@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v413</title>
+<title>مركز الصيانة v417</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v413 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v417 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -217,6 +217,13 @@ document.addEventListener('DOMContentLoaded',function(){
         ط) ⚠️ v348 — دمج الأصناف (execMergeProducts): إعادة الربط بتعدّي على __mergeCollect (أي productId/product_id في الجداول المذكورة في __MERGE_REF_COLS + settings.bundles) — ممنوع ترجع لحلقات يدوية لكل جدول.
            أي جدول/بلوب جديد بيخزّن مرجع لصنف لازم يتضاف في __MERGE_REF_COLS. الدمج ممنوع لو صنف أمانة أو مربوط بدفعة مستثمر. «تراجع آخر دمج» (undoLastMerge) نقطته في localStorage على نفس الجهاز بس.
            البحث في الفاتورة بيدوّر في aliases كمان (الأسماء اللي اتحفظت من الدمج).
+    46) ⚠️ v417 — تكلفة الصنف بعد تعديل مشترى (_purchCostPlan) + فحص الانحراف + الفاتورة الفاضية:
+        أ) الصنف اللي اتشرى من مشترى واحد بس (واتولد منه) وكل كميته في المخزن من نفس المشترى: تكلفته = سعر المشترى الجديد (+ نصيب المصاريف للوحدة) مباشرة. ممنوع تطبّق «الفرق» على تكلفة ممكن تكون منحرفة (السبب الجذري: ١٠٠٠ ← ٩٤٠ ← ٨٨٠ ← ٧٨٠ بدل ١٢٠٠). الأصناف متعددة المشتريات بتفضل بالفرق (متوسط مرجّح) — _purchOnlySource هو الشرط.
+        ب) صنف مباع (كمية ٠) وسعر مشتراه اتعدّل: التكلفة ما بتتغيّرش (قاعدة v356). وبعد ما الكمية ترجع (تعديل/حذف فاتورة، مرتجع) بيتعرض على المالك تصحيح التكلفة (__costDriftAfterRestock → __costDriftOffer). مفيش تصحيح صامت أبدًا — دايمًا تأكيد بالأرقام.
+        ج) __costDriftList قراءة بس. __costDriftApply بيسجّل «cost_heal» في سجل المراجعة (inv_audit). الفحص التلقائي بعد فتح التطبيق للمالك: مرة في اليوم، وبحد أقصى مرتين لنفس الحالة (LS mc8_costdrift_seen) عشان تكلفة مقصودة ما تزعجش.
+        د) ربح المستثمر بيتحسب من buyPrice سطر الفاتورة (= تكلفة المخزن وقت البيع) مش من تكلفة الدفعة (bi.cost بتحدد رأس المال المسترد بس). فانحراف تكلفة المخزن بيغيّر نصيب المستثمر مباشرة (ربح ٢٠٠٠ صح ← ٢٤٢٠ بالمنحرفة).
+        هـ) فاتورة اتشالت كل أصنافها/خدماتها وفيها مدفوع: saveSale بيسأل الأول (window.__saleEmptyOk) — كانت بتتحفظ فاضية بإجمالي = المدفوع وتزوّد الإيراد والكاش من غير بيع. الفاتورة اللي كانت أصلًا «دفعة بدون بيع» بتتعدّل عادي.
+        و) اختبار: tests/t_v417.py (٢٤ فحص). أي تعديل في _purchCostPlan أو _purchOnlySource لازم يعدّي سيناريو سخان ١٠٠٠ ← ١٣٦٠ ← ١٣٠٠ ← ١٣٦٠ ← ١٣٠٠ ← ١٢٠٠.
     45) ⚠️ v398–v401 — قرارات المصروفات والسبحة (من صاحب المشروع، وبتسبق بند 37-ج في المصروفات بس):
         أ) فورم «تسجيل مصروف» = صفوف مضغوطة (الاسم يمين/القيمة شمال) + شريط حفظ ثابت. الـids ثابتة ومحدش يغيّرها: exp-amount/exp-type/exp-new-type/exp-employee/exp-pay-kind/exp-sub/exp-sub-chips/exp-party-type/exp-party/exp-note/exp-by/exp-date.
         ب) «الجهة» اتشالت من الشاشة بس حقولها مخفية وبتتحفظ (بند 43) — ممنوع تتمسح من الحفظ عشان المصاريف القديمة.
@@ -2089,6 +2096,10 @@ v410: [🧱 v410: (١) 🛡️ شرايط «مفيش نت/أخطاء» كانت 
 v411: [🎨🧩 v411: (١) 🎨 شكل الشاشات في الإعدادات: رجوع للقديم لكل شكل جديد — قوائم المبيعات/المشتريات (مدمج↔كروت)، صفحة المشتريات (جديد↔القديم المجمّع بالمورد بإحصائياته)، المصروفات الجماعية. ⚠️ لازم يفضل: أي شكل جديد ليه صف رجوع هناك (٢) 🧩 أطقم وقت الشراء: تعريف طقم من بنود المشترى (اسم + عدد أطقم) يتسجّل بعد نجاح الحفظ فقط، والاسم ما يتكررش؛ وفي البيع ✂️ لاختيار قطع من الطقم أو الطقم كله بضغطة (٣) 🛡️ شريط تذكير النسخة تحت النوافذ ويستنى لحد ما تتقفل. اختبار: tests/t_v411.py]
 v412: [💳🛡️ v412: (١) 💳 الديون بنمط ق.م: بحث + 🎚️ فلتر (النوع/الفترة/مين سجّل/المصدر/الترتيب) + 📌 افتراضي + سطر فلاتر + سطر ملخص بدل ٣ كروت كبيرة، والقديم من الإعدادات ← شكل الشاشات (getDebtsLayout). ⚠️ لازم يفضل: كروت الأشخاص والتجميع والأرشيف والمصدر اليدوي زي ما هم (٢) 🗄️ sql/schema_fingerprint.sql + ledger.sql + README لمزامنة مشروعي Supabase. اختبار: tests/t_v412.py]
 v413: [📋🔧 v413: (١) 📋 المهام بنمط ق.م: بحث (حتى الفرعية) + 🎚️ فلتر الحالة/الأولوية/الفترة للمنجزة/المهندس/الترتيب + 📌 افتراضي + سطر ملخص (getTasksLayout). ⚠️ لازم يفضل: المعلّقة تظهر دايمًا بغض النظر عن الفترة، والمؤقّت والفرعية زي ما هم (٢) 🔧 التحركات (تاب الكل) بنمط ق.م: بحث + 🎚️ فلتر الحالة/الفترة/المهندس/الترتيب + 📌 افتراضي + سطر ملخص قابل للضغط بدل ٥ كروت (getMovLayout). ⚠️ لازم يفضل: الطباعة والأرشيف والكروت ومنطق sortedMovements (٣) 🗄️ sql/schema_diff_drilldown.sql. اختبار: tests/t_v413.py و t_v413_mov.py]
+v414: [🧬 v414: (١) فحص «رقم هيكل السيرفر» التلقائي للمالك: sql/migrations/001_schema_version.sql + دالة app_schema_version() + شريط أحمر لو أي مشروع Supabase ناقصه ملف SQL (SCHEMA_EXPECTED بيتحدّث من release.py). ⚠️ لازم يفضل: أي تغيير هيكلي = ملف مرقّم يتشغّل على كل المشاريع (٢) 🗄️ sql/export_definitions.sql لمقارنة الأساسي بنسخة البيع. اختبار: tests/t_v414.py]
+v415: [🧬🛡️ v415: ملف sql/migrations/002_align_with_master.sql (يوصّل أي مشروع بـmaster_schema: ٦ دوال بـsearch_path + سياسات ٧ جداول بأسماء موحّدة ومن غير ٦ سياسات business_state مكررة) + backup_before_002.sql للرجوع، والتطبيق بيطلب هيكل رقم ٢ تلقائي. اختبار: tests/t_v415.py (md5 + تطابق السياسات). ⚠️ لازم يفضل: أي تغيير هيكلي = ملف مرقّم يتشغّل على كل المشاريع]
+v416: [📊🖥️ v416: (١) زرار «مقارنة بدائل الاستثمار» في تاب المستثمرين (المقارنة كانت في «عامة» وفي ⚙️ خيارات كل مستثمر بضاعة) (٢) مشروع desktop/ (Electron → ويندوز .exe) و mobile/ (Capacitor → أندرويد/iOS) جاهزين للبناء مع prepare.py — ما اتبنوش هنا. ⚠️ لازم يفضل: المصاريف تعديلها في renderExpensesReport (تاب التقارير) مش screen-expenses (كود ميت). اختبار: tests/t_v416.py]
+v417: [🛠️💲 v417: (١) إصلاح جذري: تعديل سعر مشترى كان بيطبّق «الفرق» على تكلفة الصنف في المخزن فلو التكلفة منحرفة أصلًا (سعر اتعدّل والصنف مباع ثم الفاتورة اتشالت) الانحراف بيتراكم (سخان ١٠٠٠←٩٤٠←٨٨٠←٧٨٠ بدل ١٢٠٠)؛ دلوقتي الصنف المشترى من مشترى واحد تكلفته = سعر المشترى (+نصيب المصاريف) مباشرة (٢) فحص انحراف التكلفة __costDriftList + عرضه على المالك بتأكيد بالأرقام (بعد تعديل/حذف فاتورة ومرتجع وبعد فتح التطبيق مرة/يوم) + سجل cost_heal (٣) حارس الفاتورة الفاضية: شيل كل الأصناف وفيها مدفوع كان بيحوّلها لإيراد وكاش من غير بيع. اختبار: tests/t_v417.py. ⚠️ لازم يفضل: الصنف متعدد المشتريات بيفضل بالفرق (متوسط مرجّح) والمباع (كمية ٠) تكلفته ما بتتغيّرش لحد ما كميته ترجع]
      كارت "📦 قيمة مخزون مُدخل يدويًا" (من v106) بقى بيوريه تلقائيًا: قيمة المخزون الحالي
      بالكامل، وعدد عمليات "مشترى" المسجّلة عنده (لو صفر، معناها كل المخزون الحالي دخل
      يدويًا شبه أكيد)، وزرار "🧮 احسب تلقائيًا من المخزون الحالي" بيملي الرقم المقترح
@@ -6341,7 +6352,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=413;
+var APP_VERSION=417;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -13308,6 +13319,14 @@ async function saveSale(){
   var disc=+v('sale-discount')||0;
   var total=Math.max(0,Math.round((subtotal-disc)*100)/100); // ⚠️ v266 — تقريب لأقرب قرش: غبار الفاصلة العشرية (٠٫١×٣ = ٠٫٣٠٠٠٠٠٠٠٠٠٠٠٠٠٠٠٤) كان بيخلّي فاتورة مدفوعة بالكامل تتسجّل "جزئي"
   var paid=+v('sale-paid')||0;
+  // ⚠️ v417 — إصلاح: تعديل فاتورة وشيل كل أصنافها/خدماتها وفيها «مدفوع» كان بيحوّلها بصمت لإيراد وكاش بنفس المبلغ من غير أي بيع (فاتورة فاضية بإجمالي ٣٢٠٠ مثلًا). دلوقتي بيسأل الأول.
+  if(__editingSale&&!_saleItems.length&&!_saleServices.length&&paid>0.005&&!window.__saleEmptyOk){
+    var __eo=DB.sales.find(function(x){return x.id===_saleId;});
+    if(__eo&&(((__eo.items||[]).length)||((__eo.services||[]).length))){
+      return confirmAction('⚠️ الفاتورة بقت من غير أي صنف أو خدمة، لكن لسه فيها مدفوع '+fmt(paid)+'.\nلو كمّلت هتتسجّل «دفعة بدون بيع» بـ'+fmt(paid)+' (بتزوّد الإيراد والكاش بنفس المبلغ).\nلو عايز تلغي الفاتورة كلها: اضغط إلغاء وبعدين استخدم حذف الفاتورة.\nتحفظها كدفعة بدون بيع؟',function(){window.__saleEmptyOk=true;saveSale();});
+    }
+  }
+  window.__saleEmptyOk=false;
   var isVisitOnly=!_saleItems.length&&!_saleServices.length&&!paid; // سجل زيارة بدون بيع
   if(!_saleItems.length&&!_saleServices.length&&paid)total=paid;
   var __credit=0;
@@ -13373,6 +13392,7 @@ async function saveSale(){
         var ap=DB.products.find(function(p){return p.id===pid;});
         if(ap)await dbUpdate('products',pid,{qty:ap.qty});
       }
+      __costDriftAfterRestock(Object.keys(affectedIds)); // ⚠️ v417 — صنف رجع للمخزن وتكلفته قديمة؟ نعرضها على المالك
 
       // ملاحظة: سجل ماكينة الاسكراب (parts_extracted) لا يُعاد حسابه هنا عمداً —
       // هو سجل تاريخي لما اتفكك فعلياً من الماكينة، بغض النظر عن مصير القطعة بعد كده.
@@ -14255,6 +14275,7 @@ async function deleteSaleAndDebt(saleId,debtId){
   if(__oldDebt) await dbDelete('debts',debtId,__oldDebt);
   closeModal();renderSales();renderInventory();renderHome();
   showToast('🗑️ تم حذف الفاتورة والدين — رجعت الكمية للمخزون','#64748b');
+  __costDriftAfterRestock(((s&&s.items)||[]).map(function(i){return i.productId;}).filter(Boolean)); // ⚠️ v417
 }
 
 async function deleteSaleOnly(saleId){
@@ -14268,6 +14289,7 @@ async function deleteSaleOnly(saleId){
   if(s) await dbDelete('sales',saleId,s);
   closeModal();renderSales();renderInventory();renderHome();
   showToast('🗑️ تم حذف الفاتورة — الدين باقٍ، والكمية رجعت للمخزون','#64748b');
+  __costDriftAfterRestock(((s&&s.items)||[]).map(function(i){return i.productId;}).filter(Boolean)); // ⚠️ v417
 }
 
 
@@ -14623,11 +14645,116 @@ function _purchCostPlan(oldP,newItems,newExtra){
     var Qa=roundQty(Math.max(0,Qb+d)),uo=Math.min(Qb,oe.q),un=Math.max(0,Math.min(Qa,uo+d));
     var B0=+pr.buy_price||0,L0=(+pr.landed_cost||0)||B0;
     var B1=Qa>0?Math.max(0,r2((Qb*B0-uo*po+un*pn)/Qa)):B0,L1=Qa>0?Math.max(0,r2((Qb*L0-uo*lo+un*ln)/Qa)):L0;
+    // ⚠️ v417 — إصلاح جذري «التكلفة بتتغير بشكل مختلف بعد تعديل سعر المشترى»: المعادلة فوق بتطبّق «الفرق» على تكلفة المخزن الحالية، فلو التكلفة كانت منحرفة
+    // أصلًا عن سعر المشترى (مثلًا السعر اتعدّل والصنف مباع فالتكلفة ما اتغيّرتش، وبعدين الفاتورة اتشالت والكمية رجعت) الانحراف بيفضل ويتراكم مع كل تعديل (١٠٠٠ ← ٩٤٠ ← ٨٨٠ ← ٧٨٠ بدل ١٢٠٠).
+    // الصنف اللي اتشرى من مشترى واحد بس وكل اللي في المخزن منه: وحداته كلها بنفس السعر، فالتكلفة = سعر المشترى الجديد (+ نصيب المصاريف) مباشرة وبتصحّح أي انحراف قديم.
+    // بتنطبق بس لو المشترى فعلًا اتغيّر فيه (سعر/كمية/مصاريف) — ومعروضة في تأكيد «التعديل هيغيّر المخزن» قبل الحفظ.
+    var __chg=Math.abs(pn-po)>=0.005||d!==0||Math.abs(nPer-oPer)>=0.000001;
+    if(__chg&&oe.q>0&&ne.q>0&&Qa>0&&Qb<=oe.q+0.0001&&_purchOnlySource(pid,oldP,pr)){B1=Math.max(0,r2(pn));L1=Math.max(0,r2(ln));}
     if(Math.abs(B1-B0)<0.005&&Math.abs(L1-L0)<0.005)return;
     out.push({pid:pid,name:pr.name,B0:B0,B1:B1,L0:L0,L1:L1});
   });
   return out;
 }
+
+// ⚠️ v417 — الصنف ده اتشرى من المشترى ده بس (مفيش أي مشترى تاني فيه نفس الصنف) واتولد من مشترى؟ (الشرط اللي بيخلّي تكلفته = سعر الشراء بالظبط)
+function _purchOnlySource(pid,oldP,pr){
+  try{
+    var born=(pr&&pr.source==='purchase');
+    var ok=true;
+    (DB.purchases||[]).forEach(function(pu){
+      (pu.items||[]).forEach(function(it){
+        if(it.scrapMachineId)return;
+        var id=(it.productId&&it.productId!=='__new__')?it.productId:_purchLegacyPid(it);
+        if(id!==pid)return;
+        if(!oldP||pu.id!==oldP.id)ok=false;
+        else if(it.newProduct)born=true;
+      });
+    });
+    return ok&&born;
+  }catch(e){return false;}
+}
+// ⚠️ v417 — فحص انحراف التكلفة: أصناف اتشرت من مشترى واحد بس وكميتها في المخزن ≤ كمية المشترى، لكن تكلفتها في المخزن مختلفة عن (سعر المشترى + نصيب المصاريف).
+// قراءة بس — مفيش أي تعديل هنا. onlyPids = (اختياري) نفحص أصناف معيّنة بس.
+function __costDriftList(onlyPids){
+  var by={},r2=function(x){return Math.round(x*100)/100;},out=[];
+  (DB.purchases||[]).forEach(function(pu){
+    var tq=(pu.items||[]).reduce(function(a,i){return a+(+i.qty||0);},0),per=tq>0?(+pu.extra_cost||0)/tq:0;
+    (pu.items||[]).forEach(function(it){
+      if(it.scrapMachineId)return;
+      var id=(it.productId&&it.productId!=='__new__')?it.productId:_purchLegacyPid(it);
+      if(id)(by[id]=by[id]||[]).push({pu:pu,it:it,per:per});
+    });
+  });
+  Object.keys(by).forEach(function(pid){
+    if(onlyPids&&onlyPids.indexOf(pid)<0)return;
+    var ls=by[pid];if(ls.length!==1)return;
+    var x=ls[0],pr=(DB.products||[]).find(function(p){return p.id===pid;});if(!pr)return;
+    if(!(pr.source==='purchase'||x.it.newProduct))return;
+    var q=+pr.qty||0;if(!(q>0)||q>(+x.it.qty||0)+0.0001)return;
+    var B1=r2(+x.it.price||0),L1=r2((+x.it.price||0)+x.per),B0=+pr.buy_price||0,L0=(+pr.landed_cost||0)||B0;
+    if(Math.abs(B1-B0)<0.005&&Math.abs(L1-L0)<0.005)return;
+    out.push({pid:pid,name:pr.name,qty:q,B0:B0,B1:B1,L0:L0,L1:L1,pid_purchase:x.pu.id});
+  });
+  return out;
+}
+async function __costDriftApply(list,why){
+  if(!window.__isOwner||!__hasPerm('products','can_update')){showToast('🚫 مفيش صلاحية تعديل المخزون. كلم المالك.','#dc2626');return 0;}
+  var n=0;
+  for(var i=0;i<list.length;i++){
+    var c=list[i],upd={buy_price:c.B1,landed_cost:c.L1};
+    DB.products=patchRow(DB.products,c.pid,upd);
+    try{await dbUpdate('products',c.pid,upd);}catch(e){}
+    try{_invAudit('cost_heal','product',c.pid,{name:c.name,from:{b:c.B0,l:c.L0},to:{b:c.B1,l:c.L1},purchase:c.pid_purchase,why:why||''});}catch(e){}
+    n++;
+  }
+  if(n){await persist();try{renderInventory();}catch(e){}}
+  return n;
+}
+// عرض الانحراف على المالك للتأكيد (مش بيصحّح لوحده). opts: {pids,why,auto}. auto=true (فحص الصبح) = مرتين بس لنفس الحالة عشان ما نزعجش لو التكلفة المختلفة مقصودة.
+function __costDriftOffer(opts){
+  try{
+    opts=opts||{};
+    if(!window.__isOwner)return 0;
+    var list=__costDriftList(opts.pids);if(!list.length)return 0;
+    if(opts.auto){
+      var seen=LS.get('mc8_costdrift_seen',{})||{},keep=[];
+      list.forEach(function(c){var sg=c.pid+':'+c.B0+'|'+c.L0+'>'+c.B1+'|'+c.L1;if((seen[sg]||0)<2){keep.push(c);}});
+      if(!keep.length)return 0;
+      keep.forEach(function(c){var sg=c.pid+':'+c.B0+'|'+c.L0+'>'+c.B1+'|'+c.L1;seen[sg]=(seen[sg]||0)+1;});
+      LS.set('mc8_costdrift_seen',seen);list=keep;
+    }
+    function f(x){return typeof fmt==='function'?fmt(x):String(x);}
+    var txt=list.slice(0,8).map(function(c){return '• '+c.name+' (في المخزن '+fmtQty(c.qty)+'): التكلفة '+f(c.L0)+' ← '+f(c.L1);}).join('\n')+(list.length>8?'\n• و'+(list.length-8)+' أصناف كمان':'');
+    confirmAction('💲 تكلفة صنف في المخزن مختلفة عن سعر شرائه في المشتريات:\n'+txt+'\n\nأصحّح التكلفة تبقى زي المشتريات؟ (المبيعات القديمة ما بتتغيّرش، وده بيأثر على أرباح المبيعات الجاية وقيمة المخزون)',async function(){
+      var n=await __costDriftApply(list,opts.why||'فحص');
+      if(n)showToast('✅ اتصحّحت تكلفة '+n+' صنف','#16a34a');
+    });
+    return list.length;
+  }catch(e){console.warn('cost drift',e);return 0;}
+}
+// بعد أي عملية بترجّع كمية للمخزن (تعديل/حذف فاتورة، مرتجع): الصنف اللي كان مباع ورجع ممكن تكلفته قديمة (اتعدّل سعر شرائه وهو مباع)
+function __costDriftAfterRestock(pids){
+  try{ if(!pids||!pids.length)return; setTimeout(function(){ try{ __costDriftOffer({pids:pids,why:'رجوع كمية للمخزن'}); }catch(e){} },1200); }catch(e){}
+}
+// فحص تلقائي بعد فتح التطبيق للمالك (مرة في اليوم كحد أقصى، ومش فوق نافذة مفتوحة)
+(function(){
+  var t=0,iv=setInterval(function(){
+    t++;if(t>40){clearInterval(iv);return;}
+    if(!window.__isOwner)return;
+    clearInterval(iv);
+    var tr=0;setTimeout(function go(){
+      try{
+        var day=(typeof today==='function')?today():new Date().toISOString().slice(0,10);
+        if(localStorage.getItem('mc8_costdrift_day')===day)return;
+        if(typeof __modalIsOpen==='function'&&__modalIsOpen()&&tr++<6){setTimeout(go,20000);return;}
+        if(!DB||!DB.purchases||!DB.purchases.length)return;
+        if(__costDriftOffer({auto:true,why:'فحص تلقائي'}))localStorage.setItem('mc8_costdrift_day',day);
+      }catch(e){}
+    },12000);
+  },3000);
+})();
+
 // ⚠️ v370 — لقطة المنتج (للسجل: قبل/بعد التعديل)
 function _pSnap(pid){var p=DB.products.find(function(x){return x.id===pid;});return p?{n:p.name,q:+p.qty||0,b:+p.buy_price||0,l:(+p.landed_cost||0)||(+p.buy_price||0),s:+p.sell_price||0,w:+p.wholesale_price||0}:null;}
 // ⚠️ v371 — تفاصيل سجل تعديل (مشترى/فاتورة) + زرار استرجاع النسخة القديمة للمشتريات (مع التوضيح والتأكيد)
@@ -32668,6 +32795,8 @@ function _gfPanelHtml(){
 function _invPeopleHtml(){
   var inv=DB.accounts.investors||[],nG=_invList().filter(function(n){return !n.archived;}).length;
   var head=_invChips(_invsPeople,[['all','الكل'],['partners','💼 شركاء ('+inv.length+')'],['goods','📦 بضاعة ('+nG+')']],'_invsPeopleSet');
+  // ⚠️ v416 — المقارنة بقت على بعد ضغطة من تاب المستثمرين كمان (كانت في «عامة» وفي ⚙️ خيارات كل مستثمر بضاعة). ⚠️ لازم يفضل.
+  head+='<button type="button" class="btn btn-full" style="background:#ecfeff;color:#0e7490;border:none;margin-bottom:10px" onclick="openInvCompare(null)">📊 مقارنة بدائل الاستثمار</button>';
   var partners=(_invsPeople!=='goods'?'<button class="btn btn-primary btn-full" style="margin-bottom:10px" onclick="openAddInvestorModal()">+ شريك (نسبة من الصافي)</button>'+(inv.length?inv.map(function(i){return _invRow(i);}).join(''):'<div class="empty">لا يوجد شركاء — أضف أول شريك</div>'):'');
   var goods=(_invsPeople!=='partners'?_gfPanelHtml()+_invGoodsTabHtml():'');
   var secT=function(t){return '<div style="font-weight:900;font-size:13px;color:#0f172a;margin:12px 2px 8px">'+t+'</div>';};
@@ -36011,6 +36140,7 @@ async function saveReturn(){
   if(newDebt){try{await dbUpsert('debts',newDebt);}catch(e){}}
   closeModal();renderSales();try{renderInventory();}catch(e){}try{renderHome();}catch(e){}try{renderDebts();}catch(e){}
   showToast('↩️ اتسجّل المرتجع '+fmt(amount)+(mode==='cash'?' — اترجّع كاش':mode==='deduct'?' — اتخصم من دينه':' — رصيد له علينا'),'#7c3aed');
+  __costDriftAfterRestock(touched.map(function(p){return p.id;})); // ⚠️ v417 — صنف رجع للمخزن وتكلفته قديمة؟ نعرضها على المالك
 }
 function _deleteReturn(id){
   var rs=DB.sales.find(function(x){return x.id===id;});if(!rs)return;
@@ -37955,6 +38085,50 @@ function _goAccExpenses(){
     clearInterval(iv);
     // ⚠️ v411 — لو فيه نافذة مفتوحة (فاتورة مثلًا) مبنظهرش الشريط فوقها: بنأجّل ونحاول تاني (لحد ٦ مرات).
     var __tr=0;setTimeout(function tryShow(){ try{ if(!shouldRemind()) return; if(typeof __modalIsOpen==='function'&&__modalIsOpen()&&__tr++<6){ setTimeout(tryShow,20000); return; } window.__bkRemindShow(); }catch(e){} },6000);
+  },3000);
+})();
+
+// ===== ⚠️ v414 — فحص «رقم نسخة هيكل السيرفر» (للمالك): بيتأكد إن كل مشروع Supabase اتشغّل عليه كل ملفات sql/migrations =====
+// SCHEMA_EXPECTED بيتحط تلقائي من release.py (أعلى رقم ملف في sql/migrations). لو السيرفر أقل منه، أو الدالة نفسها مش موجودة (ملف 001 ما اتشغّلش)، بيطلع شريط تحذير مرة في اليوم.
+// قراءة بس: مفيش كتابة في أي حاجة. ⚠️ لازم يفضل: المالك بس، تحت النوافذ، ومش بيظهر فوق نافذة مفتوحة.
+var SCHEMA_EXPECTED=2; // ⚠️ بيتعدّل أوتوماتيك من release.py
+(function(){
+  function show(msg){
+    if(document.getElementById('schema-warn'))return;
+    if(typeof __modalIsOpen==='function'&&__modalIsOpen())return;
+    var el=document.createElement('div');el.id='schema-warn';
+    el.style.cssText='position:fixed;left:10px;right:10px;bottom:76px;z-index:900;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-family:inherit;direction:rtl;max-width:520px;margin:0 auto';
+    el.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#991b1b;margin-bottom:8px">🧬 '+msg+'</div><button type="button" onclick="__schemaWarnHide(true)" style="border:1.5px solid #e2e8f0;background:#fff;color:#64748b;border-radius:10px;padding:7px 14px;font-family:inherit;font-weight:800;font-size:12px">تمام، فاهم</button>';
+    document.body.appendChild(el);
+  }
+  window.__schemaWarnHide=function(snooze){var e=document.getElementById('schema-warn');if(e)e.remove();if(snooze){try{localStorage.setItem('mc8_schema_warn_day',new Date().toISOString().slice(0,10));}catch(x){}}};
+  // نتيجة الفحص: {ok:true} أو {ok:false,msg}. بتتفصل عن العرض عشان تتختبر.
+  window.__schemaCheck=async function(){
+    try{
+      if(typeof sb==='undefined'||!sb)return {skip:true};
+      var r=await sb.rpc('app_schema_version');
+      if(r.error){
+        var m=String(r.error.message||r.error.code||'');
+        if(/Could not find the function|does not exist|PGRST202|42883/i.test(m+' '+(r.error.code||'')))
+          return {ok:false,missing:true,msg:'السيرفر ده ما اتشغّلش عليه ملف sql/migrations/001_schema_version.sql — شغّله على المشروع ده (مرة واحدة) عشان نتأكد إن كل المشاريع متحدّثة.'};
+        return {skip:true,err:m};
+      }
+      var v=+r.data||0;
+      if(v<SCHEMA_EXPECTED)return {ok:false,have:v,need:SCHEMA_EXPECTED,msg:'السيرفر ده محتاج تحديث SQL: واصل لرقم '+v+' والتطبيق مطلوب منه '+SCHEMA_EXPECTED+'. شغّل ملفات sql/migrations الناقصة (من رقم '+(v+1)+' لـ'+SCHEMA_EXPECTED+') على المشروع ده.'};
+      return {ok:true,have:v,need:SCHEMA_EXPECTED};
+    }catch(e){return {skip:true,err:String(e)};}
+  };
+  var t=0,iv=setInterval(function(){
+    t++;if(t>40){clearInterval(iv);return;}
+    if(!window.__isOwner)return;
+    clearInterval(iv);
+    setTimeout(async function(){
+      try{
+        if(localStorage.getItem('mc8_schema_warn_day')===new Date().toISOString().slice(0,10))return;
+        var r=await window.__schemaCheck();
+        if(r&&r.ok===false)show(r.msg);
+      }catch(e){}
+    },9000);
   },3000);
 })();
 </script>
