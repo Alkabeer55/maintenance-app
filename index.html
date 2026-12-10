@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v417</title>
+<title>مركز الصيانة v418</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v417 — ٢٤ جمادى الآخرة ١٤٤٨ هـ";
+});var BUILD_STAMP="v418 — ١ رجب ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -2099,6 +2099,7 @@ v413: [📋🔧 v413: (١) 📋 المهام بنمط ق.م: بحث (حتى ال
 v414: [🧬 v414: (١) فحص «رقم هيكل السيرفر» التلقائي للمالك: sql/migrations/001_schema_version.sql + دالة app_schema_version() + شريط أحمر لو أي مشروع Supabase ناقصه ملف SQL (SCHEMA_EXPECTED بيتحدّث من release.py). ⚠️ لازم يفضل: أي تغيير هيكلي = ملف مرقّم يتشغّل على كل المشاريع (٢) 🗄️ sql/export_definitions.sql لمقارنة الأساسي بنسخة البيع. اختبار: tests/t_v414.py]
 v415: [🧬🛡️ v415: ملف sql/migrations/002_align_with_master.sql (يوصّل أي مشروع بـmaster_schema: ٦ دوال بـsearch_path + سياسات ٧ جداول بأسماء موحّدة ومن غير ٦ سياسات business_state مكررة) + backup_before_002.sql للرجوع، والتطبيق بيطلب هيكل رقم ٢ تلقائي. اختبار: tests/t_v415.py (md5 + تطابق السياسات). ⚠️ لازم يفضل: أي تغيير هيكلي = ملف مرقّم يتشغّل على كل المشاريع]
 v416: [📊🖥️ v416: (١) زرار «مقارنة بدائل الاستثمار» في تاب المستثمرين (المقارنة كانت في «عامة» وفي ⚙️ خيارات كل مستثمر بضاعة) (٢) مشروع desktop/ (Electron → ويندوز .exe) و mobile/ (Capacitor → أندرويد/iOS) جاهزين للبناء مع prepare.py — ما اتبنوش هنا. ⚠️ لازم يفضل: المصاريف تعديلها في renderExpensesReport (تاب التقارير) مش screen-expenses (كود ميت). اختبار: tests/t_v416.py]
+v418: [📅🐛 v418: إصلاح جذري «فلتر الشهر الهجري بيبدأ من آخر يوم في الشهر اللي قبله (جمادى الآخرة بتبدأ من ٣٠/٥)» — السبب: hijriMonthRange كانت بتقفز ±٢٩٫٥ يوم بالتقريب، ولما النهارده يبقى أول يوم في الشهر اللي بعد الشهر المطلوب (النهارده ١ رجب والفلتر جمادى الآخرة) كانت بتفضل تتذبذب وتخرج من اللوب بدون ما توصل للشهر فتبدأ الفترة من ٣٠/٥ (الشهر الغلط). الحل: تقدّم بالأيام (مرساة ١٢ ظهرًا) لحد ما تدخل الشهر فعلًا + تحقق نهائي. كمان: تاريخ ISO بدون وقت بقى بيتفسّر ١٢ ظهر محلي (مش منتصف الليل UTC) في hijriParts. اختبار: tests/t_v418.py. ⚠️ لازم يفضل: أي تعديل في hijriMonthRange لازم يعدّي اختبار «النهارده ١ من الشهر اللي بعده».]
 v417: [🛠️💲 v417: (١) إصلاح جذري: تعديل سعر مشترى كان بيطبّق «الفرق» على تكلفة الصنف في المخزن فلو التكلفة منحرفة أصلًا (سعر اتعدّل والصنف مباع ثم الفاتورة اتشالت) الانحراف بيتراكم (سخان ١٠٠٠←٩٤٠←٨٨٠←٧٨٠ بدل ١٢٠٠)؛ دلوقتي الصنف المشترى من مشترى واحد تكلفته = سعر المشترى (+نصيب المصاريف) مباشرة (٢) فحص انحراف التكلفة __costDriftList + عرضه على المالك بتأكيد بالأرقام (بعد تعديل/حذف فاتورة ومرتجع وبعد فتح التطبيق مرة/يوم) + سجل cost_heal (٣) حارس الفاتورة الفاضية: شيل كل الأصناف وفيها مدفوع كان بيحوّلها لإيراد وكاش من غير بيع. اختبار: tests/t_v417.py. ⚠️ لازم يفضل: الصنف متعدد المشتريات بيفضل بالفرق (متوسط مرجّح) والمباع (كمية ٠) تكلفته ما بتتغيّرش لحد ما كميته ترجع]
      كارت "📦 قيمة مخزون مُدخل يدويًا" (من v106) بقى بيوريه تلقائيًا: قيمة المخزون الحالي
      بالكامل، وعدد عمليات "مشترى" المسجّلة عنده (لو صفر، معناها كل المخزون الحالي دخل
@@ -6352,9 +6353,9 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=417;
+var APP_VERSION=418;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
-var BUILD_STAMP='v'+APP_VERSION+' — ١٨ جمادى الآخرة ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
+var BUILD_STAMP='v'+APP_VERSION+' — ١ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
 try{document.title=document.title.replace(/v\d+\s*$/,'v'+APP_VERSION);}catch(_eT){}
 
@@ -7912,7 +7913,7 @@ var HIJRI_MONTH_NAMES=['محرم','صفر','ربيع الأول','ربيع ال�
 
 // يرجع {year,month,day} هجري كأرقام إنجليزية (ISO تاريخ ميلادي أو Date)
 function hijriParts(dateOrIso){
-  var d=dateOrIso instanceof Date?dateOrIso:new Date(dateOrIso);
+  var d=dateOrIso instanceof Date?dateOrIso:(/^\d{4}-\d{2}-\d{2}$/.test(String(dateOrIso))?new Date(+String(dateOrIso).slice(0,4),+String(dateOrIso).slice(5,7)-1,+String(dateOrIso).slice(8,10),12):new Date(dateOrIso)); // ⚠️ v418 — تاريخ بدون وقت = ١٢ ظهر محلي (مش منتصف الليل UTC)
   if(isNaN(d))return null;
   try{
     var fmt=new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric'});
@@ -7930,24 +7931,26 @@ function addDaysIso(date,n){return new Date(date.getTime()+n*86400000);}
 
 // يحسب أول وآخر يوم ميلادي (Date) لشهر هجري معيّن (hYear,hMonth: 1-12)
 var _hijriRangeCache={};
+// ⚠️ v418 — إصلاح جذري: الدالة القديمة كانت بتتذبذب (±٢٩٫٥ يوم) لما النهارده يكون أول يوم في الشهر اللي بعد الشهر المطلوب
+// (مثلاً النهارده ١ رجب والفلتر جمادى الآخرة) فتخرج من اللوب من غير ما توصل للشهر وتبدأ الفترة من آخر يوم في الشهر اللي قبله (٣٠/٥).
+// الحل: تقدّم بالأيام (مرساة الساعة ١٢ ظهرًا عشان الصيف/الشتاء) لحد ما تدخل الشهر المطلوب فعلًا، وبعدين تمشي لأول وآخر يوم فيه.
+function _hijriNoon_(d){var x=new Date(d.getTime());x.setHours(12,0,0,0);return x;}
+function _hijriShift_(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);x.setHours(12,0,0,0);return x;}
 function hijriMonthRange(hYear,hMonth){
   var ck=hYear+'-'+hMonth;
   if(_hijriRangeCache[ck])return _hijriRangeCache[ck];
-  var cur=new Date();
-  var curH=hijriParts(cur);
-  var approx=addDaysIso(cur,Math.round(((hYear-curH.year)*12+(hMonth-curH.month))*29.53));
-  var guard=0;
-  while(guard<40){
-    var hp=hijriParts(approx);
-    var diffMonths=(hYear-hp.year)*12+(hMonth-hp.month);
-    if(diffMonths===0)break;
-    approx=addDaysIso(approx,diffMonths*29.5);
-    guard++;
+  var d=_hijriNoon_(new Date());
+  var guard=0,hp=hijriParts(d);
+  while(guard<400){
+    var diff=(hYear-hp.year)*12+(hMonth-hp.month);
+    if(diff===0)break;
+    d=_hijriShift_(d,diff>0?Math.max(1,Math.floor(diff*28)):Math.min(-1,Math.ceil(diff*28)));
+    hp=hijriParts(d);guard++;
   }
-  var d=approx;
-  while(true){var prev=addDaysIso(d,-1);var hp=hijriParts(prev);if(hp.year===hYear&&hp.month===hMonth)d=prev;else break;}
+  if(hp.year!==hYear||hp.month!==hMonth)return {start:'',end:''}; // مستحيل عمليًا — بس مانرجّعش تاريخ غلط
   var start=d,end=d;
-  while(true){var next=addDaysIso(end,1);var hp=hijriParts(next);if(hp.year===hYear&&hp.month===hMonth)end=next;else break;}
+  while(true){var prev=_hijriShift_(start,-1);var q=hijriParts(prev);if(q.year===hYear&&q.month===hMonth)start=prev;else break;}
+  while(true){var next=_hijriShift_(end,1);var q2=hijriParts(next);if(q2.year===hYear&&q2.month===hMonth)end=next;else break;}
   var res={start:localISO_(start),end:localISO_(end)};
   _hijriRangeCache[ck]=res;
   return res;
@@ -32779,12 +32782,21 @@ function _gfCalc(){
   });
   return rows;
 }
+// ⚠️ v418 — الرقم ده بيتحسب على فترة الفلتر (الافتراضي «كل الفترات») — كان من غير اسم فترة فبيتقارن غلط برقم شهر في التقارير
+function _gfPeriodLabel(){
+  try{var st=_gfPeriod||{};
+    if(st.mode==='month')return (HIJRI_MONTH_NAMES[(+st.hMonth||1)-1]||'')+' '+st.hYear+' هـ';
+    if(st.mode==='year')return 'سنة '+st.hYear+' هـ';
+    if(st.mode==='custom')return 'فترة مخصّصة';
+  }catch(e){}
+  return 'كل الفترات';
+}
 function _gfPanelHtml(){
   var list=_invList().filter(function(n){return !n.archived;});if(!list.length)return '';
   var rows=_gfCalc(),tot=rows.reduce(function(t,r){t.i+=r.income;t.p+=r.paid;t.r+=r.rem;return t;},{i:0,p:0,r:0});
   var sel='<select onchange="_gfInv=this.value;renderInvestors()" style="width:100%;padding:8px;border:2px solid #e2e8f0;border-radius:9px;font-family:inherit;font-size:12.5px;margin-bottom:8px"><option value="all">كل مستثمري البضاعة</option>'+list.map(function(n){return '<option value="'+esc(n.id)+'"'+(_gfInv===n.id?' selected':'')+'>'+esc(n.name)+'</option>';}).join('')+'</select>';
   return '<details'+(window.__gfOpen?' open':'')+' ontoggle="window.__gfOpen=this.open" style="background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;margin-bottom:10px">'+
-    '<summary style="cursor:pointer;padding:9px 12px;font-size:12.5px;font-weight:900;color:#047857">📈 دخل مستثمري البضاعة <span style="font-weight:700;color:#065f46">— نصيبهم '+fmt(tot.i)+(tot.p?' • مسحوب '+fmt(tot.p):'')+'</span></summary>'+
+    '<summary style="cursor:pointer;padding:9px 12px;font-size:12.5px;font-weight:900;color:#047857">📈 دخل مستثمري البضاعة <span style="font-weight:700;color:#065f46">— '+_gfPeriodLabel()+' • نصيبهم '+fmt(tot.i)+(tot.p?' • مسحوب '+fmt(tot.p):'')+'</span></summary>'+
     '<div style="padding:4px 12px 12px">'+renderPeriodFilterHTML('_gfPeriod','renderInvestors')+sel+
     (rows.length?rows.map(function(r){
       return '<div style="background:#fff;border-radius:10px;padding:8px 10px;margin-bottom:6px"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800"><span>'+esc(r.n.name)+'</span><span style="color:#047857">'+fmt(r.income)+'</span></div>'+
