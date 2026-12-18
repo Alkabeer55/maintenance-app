@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v418</title>
+<title>مركز الصيانة v427</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v418 — ١ رجب ١٤٤٨ هـ";
+});var BUILD_STAMP="v427 — ٨ رجب ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -217,6 +217,27 @@ document.addEventListener('DOMContentLoaded',function(){
         ط) ⚠️ v348 — دمج الأصناف (execMergeProducts): إعادة الربط بتعدّي على __mergeCollect (أي productId/product_id في الجداول المذكورة في __MERGE_REF_COLS + settings.bundles) — ممنوع ترجع لحلقات يدوية لكل جدول.
            أي جدول/بلوب جديد بيخزّن مرجع لصنف لازم يتضاف في __MERGE_REF_COLS. الدمج ممنوع لو صنف أمانة أو مربوط بدفعة مستثمر. «تراجع آخر دمج» (undoLastMerge) نقطته في localStorage على نفس الجهاز بس.
            البحث في الفاتورة بيدوّر في aliases كمان (الأسماء اللي اتحفظت من الدمج).
+    52) ⚠️ v427 — الميزانية: رأس مال مستثمر البضاعة التزام (batchInvCapital) مش حقوق ملكية؛ مجموع الخصوم لازم = اللي مستحق للمستثمر (T.owed) لما مفيش مديونية موردين. اختبار tests/t_v427.py.
+    51) ⚠️ v422 — دورة التوزيع: المخصوم من دورة متداخلة = _pcOverlapPart بس (ممنوع gross_profit كله)، وأي ربح مختلف عن المحسوب لازم سبب محفوظ (adj_reason). اختبار tests/t_v422.py.
+    50) ⚠️ v421 — محاسبة مستثمر البضاعة (قرارات صاحب المشروع):
+        أ) تكلفة الوحدة المباعة من دفعة = تكلفة الدفعة (_invLineCost: bi.cost أولًا، وتكلفة سطر الفاتورة احتياطي بس). ممنوع ترجّعها لسطر الفاتورة أولًا: الإيراد لازم = رأس المال المسترد (capSold) + الربح، وكل جنيه يتحسب مرة واحدة. تكلفة السطر محفوظة كسجل مراجعة (row.lineCost) وبتظهر في «📊 فرق تكلفة دفعات المستثمرين».
+        ب) التقريب لأقرب قرش في كل مكان (_invBatchStats / _invSalesShare / _invLedger). ممنوع Math.round لجنيه كامل على نصيب مستثمر. فرق تقريب القروش في كشف الحساب بيتضاف على آخر صف عشان رصيد الكشف = المستحق.
+        ج) الفرق على اللي اتدفع = «↪️ تسوية مرحّلة»: الأرباح المتبقية بتبقى سالبة (مش بتتصفّر) وبتتخصم تلقائيًا من أرباحه الجاية؛ مفيش سحب أرباح لحد ما تتغطي (_invPaySplit بياخد max(0,…)). مفيش تعديل أثر رجعي على دورة محفوظة.
+        د) العقد غير المعتمد (أو غير المسجّل): دفعة جديدة أو توزيع أرباح = ممنوع إلا باستثناء موثّق (_invContractGate: سبب إلزامي → _invAudit('contract_override')). القراءة والكشوف والبيع من دفعات قائمة مش متأثرة.
+    49) ⚠️ v420 — الموردين وروابط الأصناف:
+        أ) أي مورد جديد لازم يتولّد بـ __supDetId(name) (معرّف ثابت من الاسم) — ممنوع genId() عشوائي: المزامنة بتدمج الموردين بالاتحاد على الـid فأي id عشوائي بيبقى نفس المورد ×٦ على كل جهاز/تنضيف. الأرصدة بتتحسب بالاسم (_supplierStats) مش بالـid.
+        ب) دمج الموردين المكررين (openSupDedupeModal ← execSupDedupe) للمالك بس: معاينة ← نقطة تراجع (localStorage mc8_sup_dedupe_undo) ← توجيه supplier_id (dbUpdate للجداول المتزامنة) ← شواهد حذف kind:'suppliers' في accounts.deleted_rows (__supApplyTombs بتتنادى بعد سحب الموردين وقبل رفعهم وعند فتح الشاشة) عشان المكرر ما يرجعش. ممنوع حذف مورد مكرر بدون الخطوات دي.
+        ج) __migrateLegacyIds بتبدّل الـid القديم جوه البنود المتداخلة (items[].productId وsettings.bundles) كمان — ممنوع ترجّعها لتبديل الحقول السطحية بس.
+        هـ) ⚠️ normalizeAr بتعمل trim وتدمج المسافات المتتالية (٤٣٩ استخدام: كلهم مقارنة، مفيش ولا واحد بيتخزّن). ممنوع ترجّعها لنسخة من غير trim — مسافة زيادة في آخر الاسم كانت بتقسّم رصيد نفس المورد/العميل على كارتين (حصل في «محمد نصر» و«حسن مكتبة الامل بالله» و«محمد قبيصي» و«احمد منعم»).
+        د) إصلاح الروابط اليتيمة (openOrphanLinksModal ← execOrphanLinks): ربط بنفس اسم الصنف بالظبط (أو اسم بديل) ولو مطابقة واحدة بس؛ '__new__' علامة «صنف جديد من المشترى» مش رابط يتيم. بيمر على __mergeCollect/__mergeRowOf (نفس آلية دمج الأصناف) مع نقطة تراجع. الكميات والأسعار والتكاليف ما بتتغيّرش أبدًا.
+    48) ⚠️ v419 — نسبة المستثمر الشريك + التواريخ:
+        أ) تغيير النسبة (saveEditInvestor) ممنوع يتحفظ من غير تأكيد صريح بالأرقام (من X% إلى Y% — تسري من تاريخ). تاريخ السريان الافتراضي = اليوم اللي بعد آخر دورة اتوزّعت للمستثمر (_oiSafePctFrom) مش «النهارده» — عشان دورة ما تقعش جزء منها بنسبة والباقي بنسبة تانية بالغلط.
+        ب) صندوق «توزيع النسب» في نافذة التوزيع بيعرض النسبة المطبّقة على الفترة المختارة (_pcPctBoxHtml ← _pcPartnerShare) مش profit_share_pct الحالية، وبيحذّر لو الاتنين مختلفين. ممنوع ترجع تعرض النسبة الحالية في شاشة التوزيع.
+        ج) ممنوع new Date(...).toISOString().slice(0,10) لأي تاريخ محلي (القاهرة +٢/+٣: بيرجّع اليوم اللي قبله بين ١٢ و٣ الفجر) — استخدم today() / localISO_(d) / _addDaysLocal(iso,n). الاستثناء الوحيد: حساب أيام بحت بـ UTC صريح (_invAddDays).
+        هـ) ⚠️ ممنوع تعليق // في نص سطر فيه كود بعده (.reduce / ; / }) — الكود بيتبلع جوه التعليق بصمت (حصل في custCollected من v356 لحد v418: الكاش في الميزانية كان NaN). التعليق دايمًا في آخر السطر بعد الكود، والاختبار tests/t_v419 بيفحص ده.
+        و) ⚠️ سجل نسبة المستثمر الشريك: السطر الجديد بتاريخ D بيلغي أي سطر بتاريخ ≥ D (كان بيفضل ويغلب: كتبت ٢٪ فالتوزيع كتب ٤٪). مقارنة التغيير بالنسبة الفعلية في السجل (_oiPctAt) مش بـ profit_share_pct بس. أي تعارض بينهم بيتعرض بزرار تصحيح (_oiPctRepairAsk) بمعاينة ونسخة احتياطية.
+        د) الميزانية التاريخية: دورات التوزيع بتتفلتر بـ date_created (مش c.date — مش موجود في الدورة). أي فلتر جديد على دورات التوزيع لازم يستخدم date_created أو date_to.
+    47) ⚠️ v419 — تقرير الإنجاز بعد كل تسليم (قاعدة صاحب المشروع): كل نسخة لازم تتسلّم بتقرير فيه: (١) عدد المشاكل اللي اتصلحت فعلًا (٢) عدد اللي اتصلحت جزئيًا (٣) عدد المتبقي مع ترقيمها (٤) عدد الفحوص اللي عدّت/فشلت وإزاي اتفحصت. ممنوع «تم» من غير رقم. المتبقي بيترحّل للتقرير اللي بعده لحد ما يخلص.
     46) ⚠️ v417 — تكلفة الصنف بعد تعديل مشترى (_purchCostPlan) + فحص الانحراف + الفاتورة الفاضية:
         أ) الصنف اللي اتشرى من مشترى واحد بس (واتولد منه) وكل كميته في المخزن من نفس المشترى: تكلفته = سعر المشترى الجديد (+ نصيب المصاريف للوحدة) مباشرة. ممنوع تطبّق «الفرق» على تكلفة ممكن تكون منحرفة (السبب الجذري: ١٠٠٠ ← ٩٤٠ ← ٨٨٠ ← ٧٨٠ بدل ١٢٠٠). الأصناف متعددة المشتريات بتفضل بالفرق (متوسط مرجّح) — _purchOnlySource هو الشرط.
         ب) صنف مباع (كمية ٠) وسعر مشتراه اتعدّل: التكلفة ما بتتغيّرش (قاعدة v356). وبعد ما الكمية ترجع (تعديل/حذف فاتورة، مرتجع) بيتعرض على المالك تصحيح التكلفة (__costDriftAfterRestock → __costDriftOffer). مفيش تصحيح صامت أبدًا — دايمًا تأكيد بالأرقام.
@@ -242,6 +263,15 @@ document.addEventListener('DOMContentLoaded',function(){
         الهامش = بعد الخصم (_anSaleF) وبالفصل قطع/خدمات، وأي بند من غير سعر تكلفة بيتحذّر منه. نصيب الشريك في دورة التوزيع = _pcPartnerShare بس (رد رأس المال + الدخول في نص الفترة)، ممنوع Math.round(profit*pct/100) مباشرة.
 ============================================================ */
 /* ===== سجل التعديلات (Changelog) =====
+v427: [🏛️ الميزانية: رأس مال مستثمر البضاعة (batchInvCapital) بقى التزام مش حقوق ملكية، وصف جديد في الخصوم. الشركاء لسه حقوق ملكية (invCapital). التوازن (diff) ثابت. ⚠️ لازم يفضل التزام.]
+v426: [💰 صفحة المستثمر: زرار «توزيع أرباح» (كاش / إعادة استثمار غير نقدية reinv:true / سيبها) + فلتر تاريخ (_ivPeriod) في تبويبي المبيعات والكشف (بيفلتر العرض بس). ⚠️ إعادة الاستثمار = سحب أرباح + إيداع بنفس المبلغ، ممنوع تتسجل كاش.]
+v425: [📅 قايمة المستثمرين: فلتر التاريخ (_gfPeriod) فوق القايمة، وكل كارت بيعرض «نصيبه في الفترة». الفلتر مبيأثرش على الأرصدة. ⚠️ لازم يفضل ظاهر برّه الـdetails.]
+v424: [👥 المستثمرين بنمط المخزن: بيفتح على القايمة (بحث + ٤ مربعات فلترة + كروت + ＋ #invp-fab). زر المقارنة (v416) باقي. التقرير القديم جوه «تقرير وتفاصيل البضاعة».]
+v423: [➕ المخزن: زر «+ منتج» اللي في العنوان بقى زر ＋ عايم (#inv-fab) زي المصروفات، جوه #inv-main فبيظهر في قايمة المخزون بس. ⚠️ لازم يفضل عايم.]
+v422: [💼 (١) الفترة المتداخلة بتخصم نصيب الجزء المتداخل بس (_pcOverlapPart) • (٢) تعديل صافي الربح يدويًا بقى بسبب إلزامي، ويتحفظ profit_auto و adj_reason جوه الدورة (بلوك accounts) وفي سجل المراجعة. ⚠️ لازم يفضلوا: الدستور بند ٥١.]
+v421: [💼 (١) ربح مستثمر البضاعة بقى بتكلفة الدفعة (كان تكلفة سطر الفاتورة: ٢٣ سطر فرقهم ١٥٨٫١٧ ج) — الإيراد = رأس المال المسترد + الربح بالظبط • (٢) التقريب لأقرب قرش في كل الشاشات (كان جنيه في التوزيع وقرش في الكشف) وفرق القروش بيتضاف على آخر صف فرصيد الكشف = المستحق • (٣) الفرق على اللي اتدفع = «↪️ تسوية مرحّلة» بتتخصم من أرباحه الجاية (مش خطأ، ومفيش تعديل على دورات محفوظة) • (٤) العقد غير المعتمد: دفعة جديدة/توزيع أرباح بقى بيحتاج سبب استثناء موثّق (كان تحذير بس) • (٥) تقرير «📊 فرق تكلفة دفعات المستثمرين» (قراءة فقط). ⚠️ ما اتغيّرتش أي دورة محفوظة ولا بيانات. ⚠️ لازم يفضل: الدستور بند ٥٠.]
+v420: [🏭 (١) الموردين كانوا متكررين ×٦ (١٠٨ سجل لـ ٢١ اسم): _backfillCentralCodes كان بيولّد معرّف عشوائي والمزامنة بتدمج بالاتحاد — دلوقتي معرّف ثابت من الاسم + زرار «🏭 دمج الموردين المكررين» (إعدادات ← تشخيص، وبانر في شاشة الموردين) بمعاينة ونقطة تراجع وشواهد حذف عشان المكرر ما يرجعش • (٢) عدّاد «عندك دين لـ N مورد» كان بيعدّ النسخ المكررة • (٣) ترحيل المعرّفات القديمة كان بيسيب productId جوه بنود الفواتير/المشتريات/الحزم بالقديم — اتصلح + زرار «🔗 إصلاح روابط الأصناف القديمة» بنفس الأمان. (٤) 🔴 مسافة زيادة في الاسم كانت بتقسّم رصيد نفس المورد/العميل (٢ موردين و٢ عملاء في الـbackup): normalizeAr بقت بتشيل المسافات الزايدة. ⚠️ مفيش بيانات اتغيّرت تلقائيًا، والأرصدة والكميات والتكاليف ما بتتغيّرش. ⚠️ لازم يفضل: الدستور بند ٤٩.]
+v419: [🛡️ (١) الميزانية التاريخية: فلتر دورات التوزيع كان c.date (مش موجود) فكل الدورات كانت بتدخل أي ميزانية قديمة — بقى date_created • (٢) النسبة: تغيير نسبة المستثمر بيطلب تأكيد بالأرقام، وتاريخ السريان الافتراضي بعد آخر دورة، وشاشة التوزيع بتعرض النسبة المطبّقة على الفترة مش الحالية • (٣) حساب نسبة الفترة (_oiPctForPeriod) كان بيزحزح الأيام يوم لورا (UTC) فآخر يوم ما كانش بيتحسب • (٤) ٩ مواضع toISOString للتاريخ المحلي اتصلحت (المطبعة، تذكير النسخة، السبحة، تسليم عرض السعر). (٥) 🔴 الكاش في الميزانية كان بيطلع NaN: .reduce جوه تعليق // في custCollected (من v356) • (٦) 🔴 مشكلة «اخترت ٢٪ والتوزيع كتب ٤٪»: سطر نسبة بتاريخ أحدث كان بيفضل ويغلب السطر الجديد، والتعديل ما كانش بيتسجّل لو الرقم هو نفسه المسجّل — اتصلحت + زرار «🛠️ تصحيح تعارض النسبة» بمعاينة ونسخة احتياطية. ⚠️ ما اتغيّرتش أي بيانات ولا دورات محفوظة تلقائيًا. ⚠️ لازم يفضل: الدستور بند ٤٧ و٤٨.]
 v385 (تكملة ٣): [🎨 إعدادات ← عام ← «شكل قوائم المبيعات والمشتريات»: كروت كاملة (الافتراضي = زي ما كان) أو مدمج (التفاصيل بتتفتح بلمسة). + فلتر مشتريات (الكل/عليها دين/مدفوعة). ⚠️ الوضع الافتراضي ما اتغيّرش.]
 v385 (تكملة ٢): [🛒 تبويب «البضاعة» في شاشة المستثمر: كروت لكل صنف (متاح/نفذ) + فلتر + بحث + مكسب متوقع ونصيب المستثمر بسعر البيع الحالي (عرض فقط). ⚠️ الدفعات المقفولة مش داخلة.]
 v385 (تكملة): [🤝 ضم المشترى لمستثمر وقت التسجيل (قايمة في المشترى الجديد للمالك → تفتح دفعة المستثمر جاهزة)، وتعديل سعر مشترى مربوط بدفعة: الأصناف اللي ما اتباعتش بتتحدّث بعد تأكيد، والمباعة ثابتة إلا بتعديل متعمد منفصل (مسجّل في سجل المستثمرين). ⚠️ لازم يفضل: المباع متتغيّرش تكلفته تلقائيًا أبدًا.]
@@ -5142,6 +5172,7 @@ async function __pullAllFromServer(){
         for(var j=i;j<__BIZ_BLOBS.length;j++)__queueForSync('__bizblob__', __BIZ_BLOBS[j].id, __BIZ_BLOBS[j].id);
         break;
       }
+      if(b.key==='suppliers'){try{__supApplyTombs();}catch(eT){}} // ⚠️ v420 — ما نرفعش موردين اتدمجوا
       var __isLww = __LWW_KEYS.indexOf(b.key)!==-1;
       if(__isLww){ // v254 — ما نرفعش قايمة ما اتغيّرتش من آخر رفع (عشان ما نكتبش فوق تعديل جهاز تاني بنسخة قديمة)
         var __pushed=LS.get('mc8_biz_pushed',{})||{};
@@ -5198,6 +5229,7 @@ async function __pullAllFromServer(){
         var serverData = res.data.data;
         if(b.type==='idArr'){
           DB[b.key] = __mergeServerRows(DB[b.key]||[], serverData, null, b.keyField);
+          if(b.key==='suppliers'){try{__supApplyTombs();}catch(eT){}} // ⚠️ v420 — المورد اللي اتدمج ما يرجعش من السيرفر
         }else if(__LWW_KEYS.indexOf(b.key)!==-1){
           // ⚠️ v254 — آخر تعديل يكسب
           var __ts=__bizTs(), __sig=__bizSig(), __lts=__ts[b.key]||'', __sts=(res.data.updated_at||'');
@@ -6056,11 +6088,10 @@ async function __pushBlobSafe(id){
       <div class="screen-header">
         <div class="screen-title">📦 المخزون</div>
         <div style="display:flex;gap:6px">
-          <button class="btn-add" onclick="openProductModal()">+ منتج</button>
-          <button class="btn-add" style="background:#475569" onclick="openInvMore()">⋯ المزيد</button>
+                    <button class="btn-add" style="background:#475569" onclick="openInvMore()">⋯ المزيد</button>
         </div>
       </div>
-      <div id="inv-main"><div class="inv-bar"><input type="text" class="search-input" placeholder="🔍 بحث بالاسم..." id="inv-search" oninput="renderInventory()"><button class="inv-fbtn" id="inv-fbtn" onclick="openInvFilter()">🎚️ فلتر</button></div><div id="inventory-list"></div></div>
+      <div id="inv-main"><div class="inv-bar"><input type="text" class="search-input" placeholder="🔍 بحث بالاسم..." id="inv-search" oninput="renderInventory()"><button class="inv-fbtn" id="inv-fbtn" onclick="openInvFilter()">🎚️ فلتر</button></div><div id="inventory-list"></div><div style="height:80px"></div><button type="button" id="inv-fab" title="منتج جديد" onclick="openProductModal()" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;border:none;background:#2563eb;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.45);touch-action:manipulation">＋</button></div>
       <div id="inv-stats" style="display:none">
         <button onclick="switchInvTab('list')" style="display:flex;align-items:center;gap:6px;background:#f1f5f9;border:none;border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:12px;color:#374151">← رجوع للمخزون</button>
         <div id="inv-stats-body"></div>
@@ -6353,7 +6384,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=418;
+var APP_VERSION=427;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -7778,6 +7809,11 @@ function __migrateLegacyIds(){
         });
       });
     });
+    // ⚠️ v420 — الاستبدال المتداخل: productId جوه بنود الفواتير/المشتريات/الحزم (items[].productId / settings.bundles) — كان بيتخطّاها فالمنتج ياخد id جديد والبنود تفضل بالقديم (يتيمة)
+    (function walkAll(o,d){
+      if(!o||typeof o!=='object'||d>6)return;
+      Object.keys(o).forEach(function(k){var v=o[k];if(typeof v==='string'){if(idMap.hasOwnProperty(v))o[k]=idMap[v];}else walkAll(v,d+1);});
+    })((function(){var r={};Object.keys(DB).forEach(function(k){if(k!=='accounts')r[k]=DB[k];});return r;})(),0);
     // نفس الاستبدال جوه DB.accounts (إجازات، رواتب...) بشكل متداخل
     (function walk(o,d){
       if(!o||typeof o!=='object'||d>6)return;
@@ -7853,7 +7889,7 @@ function jsStr(s){
 
 function normalizeAr(s){
   if(!s)return'';
-  return String(s).replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+  return String(s).replace(/\s+/g,' ').trim().replace(/[أإآا]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase(); // ⚠️ v420 — بيشيل المسافات الزايدة (قبل كده «محمد نصر» و«محمد نصر » كانوا موردين/ديون/عملاء منفصلين وأرصدتهم متقسّمة)
 }
 
 async function delItem(table, id, cb){
@@ -20225,6 +20261,18 @@ function _invBackup(reason){
   }catch(e){console.warn('inv backup',e);}
 }
 // حارس موحّد: مالك بس + تاريخ العملية مش جوه شهر مقفول. بيرجع true لو لازم توقف.
+// ⚠️ v421 — بوابة العقد غير المعتمد: دفعة جديدة أو توزيع أرباح لمستثمر عقده مش معتمد من الطرفين = ممنوع إلا باستثناء موثّق من المالك (سبب إلزامي بيتسجّل في سجل المراجعة). القراءة والكشوف مش متأثرة.
+function _invContractGate(inv,what){
+  try{
+    if(!inv)return true;
+    var st=_invCStatus(inv);if(st==='approved')return true;
+    var why=prompt('📜 عقد '+(inv.name||'المستثمر')+' '+(st==='none'?'غير مسجّل':'مش معتمد من الطرفين')+'.\n\nعشان تكمّل «'+what+'» لازم تكتب سبب استثناء موثّق (هيتسجّل باسمك وتاريخه في سجل المراجعة).\n\nاكتب السبب، أو سيبه فاضي للإلغاء:');
+    why=String(why||'').trim();
+    if(why.length<3){showToast('⛔ اتلغت العملية — العقد مش معتمد ومفيش سبب استثناء','#dc2626');return false;}
+    _invAudit('contract_override','investor',inv.id,{investor:inv.name,what:what,status:st,reason:why,date:today()});
+    return true;
+  }catch(e){console.warn('contract gate',e);return false;}
+}
 function _invGuard(dateStr){
   if(!window.__isOwner){showToast('🚫 عمليات المستثمرين للمالك بس','#dc2626');return true;}
   if(dateStr&&_blockIfClosedMonth(dateStr))return true;
@@ -20381,7 +20429,7 @@ function _invIntegrityIssues(){
   news.forEach(function(inv){
     var T=_invStats(inv).T;
     if(T.capRem<-0.01)out.push({lvl:'err',msg:'💰 '+inv.name+': رأس المال المتبقي سالب ('+fmt(T.capRem)+')'});
-    if(T.profRem<-0.01)out.push({lvl:'err',msg:'💸 '+inv.name+': المسحوب من الأرباح أكبر من المستحق ('+fmt(T.profRem)+')'});
+    if(T.profRem<-0.01)out.push({lvl:'warn',msg:'↪️ '+inv.name+': مسحوب أكتر من المستحق بـ '+fmt(-T.profRem)+' — تسوية مرحّلة بتتخصم من أرباحه الجاية (مفيش سحب أرباح لحد ما تتغطي)'}); // ⚠️ v421
     var seen={},sig={};
     (inv.ledger||[]).forEach(function(e){
       if(seen[e.id])out.push({lvl:'err',msg:'🧾 '+inv.name+': قيد مكرر بنفس المعرّف في الدفتر'});
@@ -20434,7 +20482,7 @@ function _invExportBackup(){
     showToast('✅ تم التصدير — شوف Downloads','#16a34a');
   }catch(e){showToast('❌ فشل التصدير','#dc2626');}
 }
-var _INV_ACT={deposit:['💰 إيداع رأس مال','money'],payout:['💸 دفع للمستثمر','money'],pay:['💸 دفع (أرباح/رأس مال)','money'],old_withdraw:['💸 سحب شراكة','money'],investor_emp_link:['🔗 ربط مستثمر بموظف','batch'],investor_emp_unlink:['⛓️‍💥 فك ربط مستثمر بموظف','batch'],old_capital_edit:['✏️ تعديل مساهمة رأس مال','money'],old_capital_delete:['🗑️ حذف مساهمة رأس مال','money'],investor_goods_delete:['🗑️ إلغاء مستثمر بضاعة','batch'],old_investor_activate:['▶️ تفعيل مستثمر شراكة','batch'],oc_contract_save:['📜 حفظ عقد استثمار (شراكة)','batch'],oc_contract_approve:['✅ موافقة على عقد استثمار (شراكة)','batch'],old_withdraw_delete:['🗑️ حذف سحب شراكة','money'],old_investor_deactivate:['⏸️ تعطيل مستثمر شراكة','batch'],old_capital_add:['💼 مساهمة رأس مال (شراكة)','money'],profit_cycle_create:['📊 توزيع أرباح','money'],profit_cycle_delete:['🗑️ حذف دورة توزيع','money'],profit_cycle_edit_rollback:['↺ استرجاع دورة للتعديل (قديم)','money'],profit_cycle_edit:['✏️ تعديل دورة توزيع','money'],investor_create:['👤 مستثمر جديد','batch'],investor_edit:['✏️ تعديل مستثمر','batch'],investor_archive:['📦 أرشفة مستثمر','batch'],investor_unarchive:['📦 إلغاء أرشفة','batch'],old_investor_create:['👤 مستثمر شراكة جديد','batch'],old_investor_edit:['✏️ تعديل مستثمر شراكة','batch'],old_investor_delete:['🗑️ حذف مستثمر شراكة','batch'],batch_create:['📦 دفعة جديدة','batch'],batch_edit:['✏️ تعديل دفعة','batch'],batch_delete:['🗑️ حذف دفعة','batch'],batch_close:['🔒 قفل دفعة','batch'],batch_reopen:['🔓 فتح دفعة','batch'],month_snapshot:['📸 لقطة إقفال','close'],baseline_snapshots:['📸 تثبيت لقطات قديمة','close'],reopen_month:['🔓 فتح شهر مقفول','close'],sync_conflict:['⚠️ تعارض مزامنة','sync'],restore_backup:['↩️ استرجاع نسخة','sync']};
+var _INV_ACT={contract_override:['⚠️ استثناء عقد غير معتمد','batch'],deposit:['💰 إيداع رأس مال','money'],payout:['💸 دفع للمستثمر','money'],pay:['💸 دفع (أرباح/رأس مال)','money'],old_withdraw:['💸 سحب شراكة','money'],investor_emp_link:['🔗 ربط مستثمر بموظف','batch'],investor_emp_unlink:['⛓️‍💥 فك ربط مستثمر بموظف','batch'],old_capital_edit:['✏️ تعديل مساهمة رأس مال','money'],old_capital_delete:['🗑️ حذف مساهمة رأس مال','money'],investor_goods_delete:['🗑️ إلغاء مستثمر بضاعة','batch'],old_investor_activate:['▶️ تفعيل مستثمر شراكة','batch'],oc_contract_save:['📜 حفظ عقد استثمار (شراكة)','batch'],oc_contract_approve:['✅ موافقة على عقد استثمار (شراكة)','batch'],old_withdraw_delete:['🗑️ حذف سحب شراكة','money'],old_investor_deactivate:['⏸️ تعطيل مستثمر شراكة','batch'],old_capital_add:['💼 مساهمة رأس مال (شراكة)','money'],profit_cycle_create:['📊 توزيع أرباح','money'],profit_cycle_delete:['🗑️ حذف دورة توزيع','money'],profit_cycle_edit_rollback:['↺ استرجاع دورة للتعديل (قديم)','money'],profit_cycle_edit:['✏️ تعديل دورة توزيع','money'],investor_create:['👤 مستثمر جديد','batch'],investor_edit:['✏️ تعديل مستثمر','batch'],investor_archive:['📦 أرشفة مستثمر','batch'],investor_unarchive:['📦 إلغاء أرشفة','batch'],old_investor_create:['👤 مستثمر شراكة جديد','batch'],old_investor_edit:['✏️ تعديل مستثمر شراكة','batch'],old_investor_delete:['🗑️ حذف مستثمر شراكة','batch'],batch_create:['📦 دفعة جديدة','batch'],batch_edit:['✏️ تعديل دفعة','batch'],batch_delete:['🗑️ حذف دفعة','batch'],batch_close:['🔒 قفل دفعة','batch'],batch_reopen:['🔓 فتح دفعة','batch'],month_snapshot:['📸 لقطة إقفال','close'],baseline_snapshots:['📸 تثبيت لقطات قديمة','close'],reopen_month:['🔓 فتح شهر مقفول','close'],sync_conflict:['⚠️ تعارض مزامنة','sync'],restore_backup:['↩️ استرجاع نسخة','sync']};
 function _invAuditSum(a){
   var d=a.details||{},p=[];
   if(d.investor)p.push(d.investor);if(d.name)p.push(d.name);if(d.title)p.push(d.title);
@@ -20788,6 +20836,35 @@ function _twsInvNote(bal){
     '⚖️ الصافي بين حساباته (كعميل ومستثمر): <b>'+(net>0.001?'هو عليه لي '+N(net)+' ج':net<-0.001?'أنا عليّ له '+N(-net)+' ج':'متعادلين')+'</b></div>';
 }
 
+// ⚠️ v421 — تكلفة وحدة مباعة من دفعة مستثمر: تكلفة الدفعة (لو موجودة) وإلا تكلفة سطر الفاتورة. ممنوع ترجع تكلفة السطر أولًا: ربح المستثمر + رأس ماله المسترد لازم يجمعوا على الإيراد بالظبط.
+function _invCostDiffRows(){
+  var bm={};_invBatches().forEach(function(b){bm[b.id]=b;});var rows=[];
+  (DB.sales||[]).forEach(function(s){(s.items||[]).forEach(function(it){
+    if(!it.inv_batch)return;var b=bm[it.inv_batch];if(!b)return;
+    var bi=(b.items||[]).find(function(x){return x.productId===it.productId;});if(!bi||!(+bi.cost>0))return;
+    var lc=+(it.buyPrice||it.buy_price||0),bc=+bi.cost;if(Math.abs(bc-lc)<0.005)return;
+    var inv=_invById(b.investor_id),pct=_invPctAt(b,s.date),q=+it.qty||0;
+    rows.push({date:s.date,name:it.name,qty:q,lineCost:lc,batchCost:bc,diff:(bc-lc)*q,investor:inv?inv.name:'—',investor_id:b.investor_id,effect:(bc-lc)*q*pct/100});
+  });});
+  return rows;
+}
+function openInvCostDiffReport(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var rows=_invCostDiffRows(),by={};
+  rows.forEach(function(r){var o=by[r.investor_id]||(by[r.investor_id]={name:r.investor,n:0,diff:0,eff:0});o.n++;o.diff+=r.diff;o.eff+=r.effect;});
+  var tot=rows.reduce(function(t,r){return t+r.diff;},0),r2=function(x){return Math.round(x*100)/100;};
+  document.getElementById('modal-title').textContent='📊 فرق تكلفة دفعات المستثمرين';
+  document.getElementById('modal-body').innerHTML=
+    '<div style="background:#eff6ff;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#1e40af;line-height:1.8">قراءة فقط. من v421 ربح المستثمر بيتحسب بـ<b>تكلفة الدفعة</b>. ده الفرق عن تكلفة سطر الفاتورة (اللي كانت مستخدمة قبل كده).</div>'+
+    (rows.length?
+      '<div style="background:#f8fafc;border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:13px">'+rows.length+' سطر • إجمالي فرق التكلفة <b>'+fmt(r2(tot))+'</b> ج (الربح بيقل بنفس المبلغ)</div>'+
+      Object.keys(by).map(function(k){var o=by[k];return '<div style="background:#fff7ed;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:12.5px"><b>'+esc(o.name)+'</b> — '+o.n+' سطر • فرق '+fmt(r2(o.diff))+' ج • أثره على نصيبه <b style="color:#b45309">−'+fmt(r2(o.eff))+' ج</b></div>';}).join('')+
+      '<div style="font-size:11px;color:#64748b;line-height:1.8;margin-top:6px">الفرق على اللي اتدفع بيتحوّل لـ«↪️ تسوية مرحّلة» بتتخصم من أرباحه الجاية. الدورات المحفوظة ما اتغيّرتش.</div>'
+    :'<div style="text-align:center;color:#16a34a;padding:16px 0;font-weight:800">✅ مفيش فرق بين تكلفة الدفعة وتكلفة الفواتير</div>')+
+    '<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">تمام</button></div>';
+  openModal();
+}
+function _invLineCost(it,bi){var bc=bi?+bi.cost:0;if(bc>0)return bc;return +(it&&(it.buyPrice||it.buy_price))||0;}
 function _invBatchStats(b,excludeSaleId,asOf){
   var items=(b.items||[]).map(function(x){return {productId:x.productId,name:x.name,qty:+x.qty||0,cost:+x.cost||0,sold:0,rev:0};});
   var rows=[],revenue=0,soldCost=0,capSold=0;
@@ -20800,11 +20877,11 @@ function _invBatchStats(b,excludeSaleId,asOf){
       if(it.inv_batch!==b.id)return;
       var bi=items.find(function(x){return x.productId===it.productId;});
       var q=it.qty||0,rv=q*(it.price||0)*f;
-      var uc=it.buyPrice||it.buy_price||0;if(!uc&&bi)uc=bi.cost; // نفس تكلفة نظام التطبيق (تكلفة سطر الفاتورة)، وتكلفة الدفعة احتياطي بس
+      var uc=_invLineCost(it,bi); // ⚠️ v421 — تكلفة الدفعة هي الأساس (قرار صاحب المشروع)، وتكلفة سطر الفاتورة احتياطي + سجل مراجعة (lineCost)
       var c=q*uc;
       if(bi){bi.sold+=q;bi.rev+=rv;capSold+=q*bi.cost;}
       revenue+=rv;soldCost+=c;
-      rows.push({date:s.date,sale:s.id,customer:s.customer,name:it.name,qty:q,rev:rv,cost:c,profit:rv-c});
+      rows.push({date:s.date,sale:s.id,customer:s.customer,name:it.name,qty:q,rev:rv,cost:c,profit:rv-c,lineCost:+(it.buyPrice||it.buy_price||0)});
     });
   });
   var deployed=money(items.reduce(function(t,x){return t+(+x.qty||0)*(+x.cost||0);},0));
@@ -20860,10 +20937,15 @@ function _invLedger(inv,S){
     else if(e.type==='payout')E.push({date:e.date,name:'💸 اتدفع له (سجل قديم)'+n,credit:0,debit:a,id:e.id,kind:'led'});
   });
   S.bs.forEach(function(x){
+    var _sumR=0;
     x.st.rows.forEach(function(r){
-      var pct=_invPctAt(x.b,r.date),sh=Math.round(r.profit*pct)/100; // ⚠️ v306
+      var pct=_invPctAt(x.b,r.date),sh=Math.round(r.profit*pct)/100;_sumR+=sh; // ⚠️ v306
       E.push({date:r.date,name:'📈 بيع '+r.name+' ×'+fmtQty(r.qty),sub:(x.b.title||'دفعة')+' — ربح '+fmt(Math.round(r.profit*100)/100)+' × '+fmtQty(pct)+'%',credit:sh,debit:0,kind:'sale'});
     });
+    if(_invLossRule(inv)==='ratio'&&x.st.rows.length){ // ⚠️ v421 — فرق تقريب القروش بين مجموع الصفوف ونصيب الدفعة بيتضاف على آخر صف فرصيد الكشف = المستحق بالظبط
+      var _adj=Math.round((x.st.share-_sumR)*100)/100;
+      if(Math.abs(_adj)>=0.01){var _lastE=E[E.length-1];_lastE.credit=Math.round((_lastE.credit+_adj)*100)/100;_lastE.sub=(_lastE.sub||'')+' (شامل فرق تقريب '+_adj+')';}
+    }
     // ⚠️ v320 — لو قاعدة الخسارة مش 'ratio' بنضيف صف تسوية يخلّي رصيد الكشف = نصيب الدفعة الفعلي
     if(_invLossRule(inv)!=='ratio'){
       var _sum=0;x.st.rows.forEach(function(r){_sum+=Math.round(r.profit*_invPctAt(x.b,r.date))/100;});
@@ -20886,7 +20968,7 @@ function _invSalesShare(sales){
       if(!it.inv_batch)return;
       var b=bm[it.inv_batch];if(!b)return;
       var bi=(b.items||[]).find(function(x){return x.productId===it.productId;});
-      var uc=it.buyPrice||it.buy_price||0;if(!uc&&bi)uc=+bi.cost||0;
+      var uc=_invLineCost(it,bi); // ⚠️ v421 — نفس تكلفة _invBatchStats
       var q=it.qty||0,rv=q*(it.price||0)*f,pr=rv-q*uc,sh=pr*_invPctAt(b,s.date)/100;
       if(pr<0&&q>0){var _lr2=_invLossRule(_invById(b.investor_id));if(_lr2==='investor')sh=pr;else if(_lr2==='owner')sh=0;} // ⚠️ v320
       out.profit+=pr;out.rev+=rv;out.share+=sh;
@@ -20895,10 +20977,11 @@ function _invSalesShare(sales){
       o.share+=sh;o.profit+=pr;
     });
   });
-  out.profit=Math.round(out.profit);
-  Object.keys(out.byInv).forEach(function(k){out.byInv[k].share=Math.round(out.byInv[k].share);out.byInv[k].profit=Math.round(out.byInv[k].profit);});
+  var _r2=function(x){return Math.round(x*100)/100;}; // ⚠️ v421 — تقريب موحّد لأقرب قرش (كان لأقرب جنيه هنا وقرش في _invBatchStats)
+  out.profit=_r2(out.profit);
+  Object.keys(out.byInv).forEach(function(k){out.byInv[k].share=_r2(out.byInv[k].share);out.byInv[k].profit=_r2(out.byInv[k].profit);});
   // ⚠️ v333 — الإجمالي = مجموع المعروض لكل مستثمر (كان تقريب الإجمالي لوحده فبيفرق جنيه عن المجموع) فالخصم من الشركة يطابق الأرقام
-  out.share=Object.keys(out.byInv).reduce(function(t,k){return t+out.byInv[k].share;},0)+Math.round(out.orph||0);
+  out.share=_r2(Object.keys(out.byInv).reduce(function(t,k){return t+out.byInv[k].share;},0)+_r2(out.orph||0));
   return out;
 }
 // توزيع الربح للعلم: صافي الربح المحاسبي ثابت، والباقي بيوضح مين ياخد إيه (من غير ازدواج)
@@ -20956,6 +21039,9 @@ function _renderInvList(){
         '<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:5px;color:#475569"><span>رأس المال <b>'+fmt(s.capRem)+'</b></span><span>أرباح متبقية <b style="color:#7c3aed">'+fmt(s.profRem)+'</b></span><span>له <b style="color:#047857">'+fmt(s.owed)+'</b></span><span>متاح للشراء <b style="color:'+(s.capCash<-0.001?'#dc2626':'#047857')+'">'+fmt(s.capCash)+'</b></span></div></div>';
     }).join(''):'<div class="empty">'+(_invListArch?'مفيش مؤرشفين':'مفيش مستثمرين لسه — اضغط ➕ مستثمر جديد')+'</div>');
 }
+var _ivPeriod=_makePeriodState(); // ⚠️ v426 — فلتر تاريخ صفحة المستثمر (المبيعات + الكشف). بيفلتر العرض بس، مبيغيّرش أي رصيد.
+function _ivInR(d){var rg=_periodToRange(_ivPeriod);d=d||'';return (!rg.from||d>=rg.from)&&(!rg.to||d<=rg.to);}
+function _ivPeriodBar(){return renderPeriodFilterHTML('_ivPeriod','_renderInv')+'<div style="font-size:10.5px;color:#64748b;margin:-2px 2px 8px">الفلتر بيعرض حركات الفترة بس. الأرصدة والمربعات فوق دايمًا لحد النهارده.</div>';}
 function _invSalesView(inv,S){
   var rows=[];
   S.bs.forEach(function(x){x.st.rows.forEach(function(r){var sh=Math.round(r.profit*(+x.b.pct||0))/100;rows.push({date:r.date,sale:r.sale,customer:r.customer,name:r.name,qty:r.qty,rev:r.rev,cost:r.cost,profit:r.profit,share:sh,proj:r.profit-sh,batch:x.b.title||'دفعة',bid:x.b.id});});});
@@ -20963,7 +21049,7 @@ function _invSalesView(inv,S){
   var f=window.__invSalesBatch||'';
   var chip=function(id,l,n){var a=(f===id);return '<button type="button" onclick="_invSalesFilter(\''+id+'\')" style="padding:5px 11px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;border:2px solid '+(a?'#047857':'#e2e8f0')+';background:'+(a?'#d1fae5':'#fff')+';color:#047857">'+l+' ('+n+')</button>';};
   var chips='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+chip('','الكل',rows.length)+S.bs.map(function(x){return chip(x.b.id,esc(x.b.title||'دفعة'),x.st.rows.length);}).join('')+'</div>';
-  var shown=rows.filter(function(r){return !f||r.bid===f;});
+  var shown=rows.filter(function(r){return (!f||r.bid===f)&&_ivInR(r.date);});
   var tot=shown.reduce(function(t,r){t.q+=r.qty;t.rev+=r.rev;t.c+=r.cost;t.p+=r.profit;t.s+=r.share;t.j+=r.proj;return t;},{q:0,rev:0,c:0,p:0,s:0,j:0});
   var th='padding:6px 3px;background:#f1f5f9;border:1px solid #cbd5e1;font-size:10px;text-align:center;white-space:nowrap',td='padding:5px 3px;border:1px solid #e2e8f0;font-size:11px;text-align:center';
   var N=function(x){return fmt(Math.round(x*100)/100);};
@@ -21008,6 +21094,40 @@ function _invPayPreview(){
   var amt=+v('iv-amt')||0;if(!(amt>0)){el.textContent='اكتب المبلغ لتظهر المعاينة';return;}
   var T=_invStats(inv).T,sp=_invPaySplit(T,amt,v('iv-ptype')||'auto');
   el.innerHTML=sp.err?'<span style="color:#dc2626;font-weight:800">⚠️ '+sp.err+'</span>':'💸 سحب أرباح: <b style="color:#6d28d9">'+fmt(sp.pf)+'</b> &nbsp;|&nbsp; ↩️ رد رأس مال: <b style="color:#1d4ed8">'+fmt(sp.cp)+'</b><br>رأس المال بعدها: <b>'+fmt(T.capRem-sp.cp)+'</b> • الأرباح المتبقية: <b>'+fmt(T.profRem-sp.pf)+'</b> • مفيش حاجة بتتسجل كمصروف';
+}
+// ⚠️ v426 — توزيع أرباح مستثمر بضاعة: كاش (سحب أرباح) | إعادة استثمار (حركة غير نقدية: سحب أرباح + إيداع رأس مال بنفس المبلغ والتاريخ) | سيبها (مفيش تسجيل)
+function _invDistModal(){
+  var inv=_invById(_invId);if(!inv)return;var T=_invStats(inv).T,av=Math.max(0,Math.round(T.profRem*100)/100);
+  document.getElementById('modal-title').textContent='💰 توزيع أرباح — '+inv.name;
+  document.getElementById('modal-body').innerHTML=
+    '<div style="background:#ede9fe;border-radius:11px;padding:9px 12px;margin-bottom:10px;font-size:13px">أرباحه المستحقة: <b>'+fmt(av)+'</b> ج</div>'+
+    fld('iv-amt','المبلغ','number',av||'','',true)+
+    '<div class="field"><label>هتعمل إيه فيها؟</label><select id="iv-dtype"><option value="cash">💵 ادفعها كاش</option><option value="reinvest">🔁 أعد استثمارها (رأس مال، من غير كاش)</option><option value="leave">🕓 سيبها في حسابه</option></select></div>'+
+    dateField('iv-date','التاريخ',null)+fld('iv-mnote','ملاحظة','text','')+
+    '<div class="modal-actions"><button class="btn btn-primary btn-full" onclick="__runOnce(this,_invDistSave)">💾 تنفيذ</button><button class="btn btn-outline btn-full" onclick="openInvestor('+jsStr(_invId)+')">رجوع</button></div>';
+}
+async function _invDistSave(){
+  var inv=_invById(_invId),amt=Math.round((+v('iv-amt')||0)*100)/100,t=v('iv-dtype')||'cash';
+  if(!inv)return;
+  if(t==='leave'){showToast('🕓 فضلت في أرباحه المستحقة — مفيش تسجيل','#475569');return openInvestor(_invId);}
+  var T=_invStats(inv).T,av=Math.max(0,Math.round(T.profRem*100)/100);
+  if(!(amt>0))return showToast('⚠️ اكتب مبلغ صحيح','#dc2626');
+  if(amt>av+0.001)return showToast('⚠️ أكبر من أرباحه المستحقة ('+fmt(av)+')','#dc2626');
+  var date=v('iv-date')||today(),note=v('iv-mnote'),grp=genId();
+  if(_invGuard(date))return;
+  if(_invCStatus(inv)!=='approved'&&!_invContractGate(inv,'توزيع أرباح'))return;
+  _invBackup('قبل توزيع أرباح — '+inv.name);
+  inv.ledger=inv.ledger||[];
+  if(t==='reinvest'){
+    var rn='🔁 إعادة استثمار أرباح'+(note?' — '+note:'');
+    inv.ledger.push({id:genId(),type:'profit',amount:amt,date:date,note:rn,grp:grp,reinv:true});
+    inv.ledger.push({id:genId(),type:'deposit',amount:amt,date:date,note:rn,grp:grp,reinv:true});
+    _invAudit('reinvest','ledger',inv.id,{investor:inv.name,amount:amt,date:date,grp:grp,noncash:true});
+  }else{
+    inv.ledger.push({id:genId(),type:'profit',amount:amt,date:date,note:note,grp:grp});
+    _invAudit('pay','ledger',inv.id,{investor:inv.name,amount:amt,profit:amt,capital:0,date:date,grp:grp});
+  }
+  await persist();showToast(t==='reinvest'?'✅ اتعاد استثمار '+fmt(amt)+' (من غير كاش)':'✅ اتسجّل سحب أرباح '+fmt(amt),'#16a34a');openInvestor(_invId);
 }
 async function _invPaySave(){
   var inv=_invById(_invId),amt=+v('iv-amt');
@@ -21327,13 +21447,14 @@ async function _invArchive(id){var i=_invById(id);if(!i)return;if(_invGuard(null
 // ===== صفحة المستثمر =====
 function openInvestor(id){
   var inv=_invById(id);if(!inv)return;
-  _invId=id;_invView='batches';
+  _invId=id;_invView='batches';_ivPeriod=_makePeriodState();
   document.getElementById('modal-title').textContent='🤝 '+inv.name;
   document.getElementById('modal-body').innerHTML='<div id="iv-top"></div><div id="iv-list"></div>'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+
     '<button class="btn btn-sm" style="flex:1;background:#dbeafe;color:#1d4ed8;border:none" onclick="_invMoney(\'deposit\')">➕ إيداع</button>'+
     '<button class="btn btn-sm" style="flex:1;background:#fee2e2;color:#dc2626;border:none" onclick="_invMoney(\'payout\')">💸 دفع له</button>'+
-    '<button class="btn btn-sm" style="flex:1;background:#ffedd5;color:#c2410c;border:none" onclick="_invBatchForm(null)">📦 دفعة بضاعة</button></div>'+
+    '<button class="btn btn-sm" style="flex:1;background:#ffedd5;color:#c2410c;border:none" onclick="_invBatchForm(null)">📦 دفعة بضاعة</button>'+
+    '<button class="btn btn-sm" style="flex:1;background:#ede9fe;color:#6d28d9;border:none" onclick="_invDistModal()">💰 توزيع أرباح</button></div>'+
     '<div class="modal-actions" style="flex-wrap:wrap"><button class="btn btn-sm" style="background:#f5f3ff;color:#7c3aed;border:none;flex:1" onclick="_invPrint()">🖨️ PDF</button>'+
     '<button class="btn btn-sm" style="background:#dcfce7;color:#15803d;border:none;flex:1" onclick="_invShare()">📲 واتساب</button>'+
     '<button class="btn btn-sm" style="background:#f1f5f9;color:#475569;border:none" onclick="_invForm('+jsStr(id)+')">✏️</button>'+
@@ -21431,14 +21552,14 @@ function _renderInv(){
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px">'+
       tile('💵 المتاح للشراء',T.capCash,T.capCash<-0.001?'#dc2626':'#047857',T.capCash<-0.001?'#fee2e2':'#d1fae5',T.capCash<-0.001?'بالسالب = بضاعة مموّلة من عندك':'رأس مال سايل — اضغط لدفعة بضاعة جديدة','_invBatchForm(null)')+
       tile('📦 رأس مال في بضاعة',T.remCost,'#c2410c','#ffedd5','بضاعة لسه ما اتباعتش')+
-      tile('🧮 أرباحه المستحقة',T.profRem,'#6d28d9','#ede9fe','نصيبه '+fmt(Math.round(T.share))+' − مسحوب '+fmt(Math.round(T.pw)))+
-      tile('⚖️ إجمالي المستحق له',T.owed,'#0f172a','#e2e8f0','رأس مال '+fmt(Math.round(T.capRem))+' + أرباح '+fmt(Math.round(T.profRem)))+'</div>'+
+      tile(T.profRem<-0.004?'↪️ تسوية مرحّلة':'🧮 أرباحه المستحقة',T.profRem,T.profRem<-0.004?'#b45309':'#6d28d9',T.profRem<-0.004?'#fef3c7':'#ede9fe',T.profRem<-0.004?'مسحوب أكتر من المستحق — بتتخصم من أرباحه الجاية':'نصيبه '+fmt(Math.round(T.share*100)/100)+' − مسحوب '+fmt(Math.round(T.pw*100)/100))+
+      tile('⚖️ إجمالي المستحق له',T.owed,'#0f172a','#e2e8f0','رأس مال '+fmt(Math.round(T.capRem*100)/100)+' + أرباح '+fmt(Math.round(T.profRem*100)/100))+'</div>'+
     '<div style="display:flex;gap:4px;margin-bottom:7px">'+[['batches','📦 الدفعات'],['goods','🛒 البضاعة'],['sales','🧾 المبيعات'],['ledger','📒 الكشف'],['contract','📜 العقد']].map(function(tb){var a=_invView===tb[0];return '<button type="button" onclick="_invSetView(\''+tb[0]+'\')" style="flex:1;padding:6px 2px;border-radius:9px;border:2px solid '+(a?'#047857':'#e2e8f0')+';background:'+(a?'#d1fae5':'#fff')+';color:#047857;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer">'+tb[1]+'</button>';}).join('')+'</div>';
   if(_invView==='goods'){list.innerHTML=_invGoodsView(inv,S);return;} // ⚠️ v385
-  if(_invView==='sales'){list.innerHTML=_invSalesView(inv,S);return;}
+  if(_invView==='sales'){list.innerHTML=_ivPeriodBar()+_invSalesView(inv,S);return;}
   if(_invView==='contract'){list.innerHTML=_invContractTabHtml(inv);return;}
   if(_invView==='ledger'){
-    list.innerHTML=_invStatementHtml(inv,S)+_invLedgerTable(_invLedger(inv,S),T);
+    list.innerHTML=_invStatementHtml(inv,S)+_ivPeriodBar()+_invLedgerTable(_invLedger(inv,S).filter(function(e){return _ivInR(e.date);}),T);
     return;
   }
   list.innerHTML=S.bs.length?S.bs.slice().reverse().map(function(x){
@@ -21589,8 +21710,7 @@ async function _invBatchSave(){
   }
   if(!b){
     var _cs=_invCStatus(inv);
-    if(_cs==='none')_warn.push('📜 مفيش عقد مسجّل للمستثمر ده');
-    else if(_cs!=='approved')_warn.push('📜 العقد لسه مش معتمد من الطرفين');
+    if(_cs!=='approved'&&!_invContractGate(inv,'إضافة دفعة جديدة'))return; // ⚠️ v421 — كان تحذير بس
     var _ce=(inv.contract||{}).end;if(_ce&&_bdate>_ce)_warn.push('📜 تاريخ الدفعة بعد انتهاء العقد ('+fmtDate(_ce)+')');
   }
   if(_warn.length&&!confirm('⚠️ تنبيهات قبل حفظ الدفعة:\n\n'+_warn.join('\n')+'\n\nتكمل؟'))return;
@@ -24161,7 +24281,7 @@ function _computeBalanceSheet(asOfDate){
   // عن طريق تحديث sale.paid أعلاه — وبنقتصر custCollected على الديون اليدوية بس (اللي مالهاش
   // فاتورة أصلاً تتابع تحصيلها، فلازم تتحسب من هنا).
   var custCollected=debts.filter(function(d){return d.type==='customer'&&!d.source_sale_id;}).reduce(function(s,d){
-    return s+(d.payments||[]).filter(function(p){return !p.non_cash&&(!asOfDate||(p.date||'')<=asOfDate);}) // ⚠️ v356 — الخصم بمرتجع مش كاش.reduce(function(ss,p){return ss+(p.amount||0);},0);
+    return s+(d.payments||[]).filter(function(p){return !p.non_cash&&(!asOfDate||(p.date||'')<=asOfDate);}).reduce(function(ss,p){return ss+(p.amount||0);},0); // ⚠️ v356 — الخصم بمرتجع مش كاش • ⚠️ v419 — الـ.reduce كان جوه التعليق فالكاش في الميزانية كان بيطلع NaN
   },0);
 
   // ديون العملاء (كل ما نشأ تاريخياً): تُخصم من النقدية لأن totalCollected (المُضاف أعلاه)
@@ -24221,7 +24341,9 @@ function _computeBalanceSheet(asOfDate){
   var batchInvDue=_ba.share-_ba.pw; // v258 — أرباح مستحقة لمستثمري البضاعة (التزام)
   // ⚠️ v318 — الالتزامات الشهرية المعلّقة (إيجار/مرتبات ثابتة) مش خصوم: وقتها لسه ما جاش ومفيش مصروف مقابلها لحد ما تتدفع. بتتعرض كملاحظة «التزامات قادمة»
   // وبتتحسب مصروف لما تتدفع. (pendingTotal لسه راجع في الناتج للعرض بس.)
-  var totalLiabilities=suppDebt+batchInvDue;
+  // ⚠️ v427 — رأس مال مستثمر البضاعة (المودَع − المردود) التزام (مستحق ردّه له) مش حقوق ملكية. رأس مال الشركاء لسه حقوق ملكية. ممنوع يرجع حقوق ملكية.
+  var batchInvCapital=_ba.dep-_ba.cr;
+  var totalLiabilities=suppDebt+batchInvDue+batchInvCapital;
 
   var ownerCapital=(acc.capital||[]).filter(function(c){return!asOfDate||(c.date||'')<=asOfDate;}).reduce(function(s,c){return s+c.amount;},0);
   var totalSales=sales.reduce(function(s,x){return s+x.total;},0);
@@ -24229,13 +24351,13 @@ function _computeBalanceSheet(asOfDate){
   var totalExp=expenses.reduce(function(s,x){return s+x.amount;},0);
   var totalHistoricalProfit=totalSales-totalCos-totalExp;
 
-  var invCapital=(_ba.dep-_ba.cr)+(acc.investors||[]).reduce(function(s,i){
+  var invCapital=(acc.investors||[]).reduce(function(s,i){
     return s+(i.capital_contributions||[]).filter(function(c){return!asOfDate||(c.date||'')<=asOfDate;}).reduce(function(ss,c){return ss+c.amount;},0)
       -(i.withdrawals||[]).filter(function(w){return w.type==='capital_return'&&(!asOfDate||(w.date||'')<=asOfDate);}).reduce(function(ss,w){return ss+w.amount;},0); // v258 رد رأس المال
   },0);
   // ملاحظة: الأرباح المحتجزة (owner/investors) مخزّنة كرصيد حالي فقط بدون سجل تاريخي تفصيلي،
   // فعند الحساب لتاريخ ماضٍ نعتمد على دورات التوزيع المسجّلة بتاريخ <= asOfDate كأفضل تقريب متاح.
-  var cycles=(acc.profit_cycles||[]).filter(function(c){return!asOfDate||(c.date||'')<=asOfDate;});
+  var cycles=(acc.profit_cycles||[]).filter(function(c){return!asOfDate||(c.date_created||c.date_to||c.date||'')<=asOfDate;}); // ⚠️ v419 — كان c.date (مش موجود في الدورة) فالشرط كان دايمًا صح وكل الدورات بتدخل أي ميزانية تاريخية
   var totalDistributedAllTime=cycles.reduce(function(s,c){
     return s+(c.distributions||[]).reduce(function(ss,d){return ss+(d.amount||0);},0)+(c.owner_share||0);
   },0);
@@ -24268,7 +24390,7 @@ function _computeBalanceSheet(asOfDate){
     cash:cash,cashIsNegative:cashIsNegative,inventory:inventory,custDebt:custDebt,rec:rec,totalCurrent:totalCurrent,
     fixedAssets:fixedAssets,totalAssets:totalAssets,
     suppDebt:suppDebt,pendingTotal:pendingTotal,totalLiabilities:totalLiabilities,
-    ownerCapital:ownerCapital,retainedEarnings:retainedEarnings,invCapital:invCapital,batchInvDue:batchInvDue,batchInvShare:_ba.share,
+    ownerCapital:ownerCapital,retainedEarnings:retainedEarnings,invCapital:invCapital,batchInvDue:batchInvDue,batchInvCapital:batchInvCapital,batchInvShare:_ba.share,
     invRetained:invRetained,ownerRetained:ownerRetained,openingBalance:openingBalance,equityAdj:equityAdj,totalEquity:totalEquity,
     totalLiabEquity:totalLiabEquity,diff:diff,
     // بنود معادلة النقدية الفردية (لعرضها في نافذة "معادلة النقدية" جنب كل بند)
@@ -24643,13 +24765,14 @@ function _renderBalanceSheetHTML(d,acc){
     
     (d.invRetained?_bsRow('أرباح مستحقة للمستثمرين (شراكة)',d.invRetained):'')+
   (d.batchInvDue?_bsRow('أرباح مستحقة لمستثمري البضاعة',d.batchInvDue):'')+
+      (d.batchInvCapital?_bsRow('رأس مال مستثمري البضاعة (مستحق رده)',d.batchInvCapital):'')+
     _bsTotal('إجمالي الخصوم',d.totalLiabilities,'#dc2626')+
     (d.pendingTotal?'<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:9px;padding:6px 9px;margin:4px 0 6px;font-size:11px;color:#9a3412;line-height:1.7">ℹ️ <b>التزامات قادمة (مش محسوبة في الخصوم):</b> '+fmt(d.pendingTotal)+' — إيجار ومرتبات ثابتة لسه وقتها ما جاش، وبتتحسب مصروف لما تتدفع.</div>':'')+
     accSection('حقوق الملكية','#15803d')+
     _bsRow('رأس مال صاحب المشروع',d.ownerCapital)+
     _bsRow('أرباح محتجزة (صاحب)',d.ownerRetained)+
     _bsRow(d.retainedEarnings<0?'خسارة العمليات المتراكمة':'أرباح العمليات',d.retainedEarnings)+
-    (((acc.investors||[]).length||(DB.investors||[]).length)?_bsRow('رأس مال المستثمرين',d.invCapital):'')+
+    (((acc.investors||[]).length)?_bsRow('رأس مال الشركاء',d.invCapital):'')+
     (d.equityAdj?_bsRow('تسويات دفترية',d.equityAdj):'')+
     _bsTotal('إجمالي حقوق الملكية',d.totalEquity,'#15803d')+
     _bsTotal('الخصوم + حقوق الملكية',d.totalLiabEquity,'#7c3aed')+
@@ -26504,6 +26627,10 @@ function renderSettings(){
     '<div style="font-size:11px;color:#94a3b8;margin:12px 0 6px">تشخيص المركز المالي (قراءة فقط — مفيش أي تعديل ولا تسوية):</div>'+
     '<button class="settings-btn" style="background:#ecfdf5;color:#047857" onclick="__auditBalanceSheetRender()">🔎 مطابقة المركز المالي</button>'+
     '<button class="settings-btn" style="background:#fff7ed;color:#c2410c" onclick="openCashCheck()">🧾 فحص النقدية (تكرار وأخطاء)</button>'+
+    (window.__isOwner?('<div style="font-size:11px;color:#94a3b8;margin:12px 0 6px">صيانة البيانات (بمعاينة قبل أي تعديل + نقطة تراجع):</div>'+
+      '<button class="settings-btn" style="background:#fffbeb;color:#b45309" onclick="openSupDedupeModal()">🏭 دمج الموردين المكررين</button>'+
+      '<button class="settings-btn" style="background:#eff6ff;color:#1d4ed8" onclick="openOrphanLinksModal()">🔗 إصلاح روابط الأصناف القديمة</button>'+
+      '<button class="settings-btn" style="background:#f5f3ff;color:#6d28d9" onclick="openInvCostDiffReport()">📊 فرق تكلفة دفعات المستثمرين (قراءة فقط)</button>'):'')+
     '</div>'+
     (window.__isOwner?(
       '<div class="card">'+
@@ -28556,7 +28683,7 @@ function __auditBalanceSheet(){
   });
   try{ _invList().forEach(function(iv){ var T=_invStats(iv,null).T; invAudit.batch.push({id:iv.id,name:iv.name||'',deposited:R(T.dep),profit_share:R(T.share),profit_withdrawn:R(T.pw),capital_returned:R(T.cr),capital_remaining:R(T.capRem),profit_remaining:R(T.profRem),owed:R(T.owed),capital_in_goods:R(T.remCost),cash_unspent:R(T.capCash)}); }); }catch(eIn){ invAudit.batch_error=String(eIn&&eIn.message||eIn); }
   invAudit.totals={partnership_capital_in_balance_sheet:R(pTot.contrib-pTot.capret),partnership_retained_stored:R(pTot.storedRetained),partnership_retained_expected:R(pTot.expectedRetained),partnership_retained_difference:R(pTot.storedRetained-pTot.expectedRetained),
-    batch_due_in_balance_sheet:R(B.batchInvDue),batch_capital_in_equity:R(B.invCapital-(pTot.contrib-pTot.capret))};
+    batch_due_in_balance_sheet:R(B.batchInvDue),batch_capital_in_liabilities:R(B.batchInvCapital),partner_capital_diff:R(B.invCapital-(pTot.contrib-pTot.capret))};
   var allInvIds={}; (acc.investors||[]).forEach(function(iv){allInvIds[iv.id]=1;}); Object.keys(re.investors||{}).forEach(function(k){allInvIds[k]=1;});
   var a3rows=[],a3=0;
   Object.keys(allInvIds).forEach(function(id){
@@ -28579,7 +28706,7 @@ function __auditBalanceSheet(){
   var groups={method:0,data:0,manual:0}; items.forEach(function(i){groups[i.group]+=i.value;});
   return {generated_at:new Date().toISOString(),app_version:APP_VERSION,read_only:true,
     statement:{cash:R(B.cash),inventory:R(B.inventory),customer_receivables:R(B.custDebt),receivables_screen:R(B.rec),fixed_assets:R(B.fixedAssets),total_assets:R(B.totalAssets),
-      supplier_debts:R(B.suppDebt),pending_commitments:R(B.pendingTotal),batch_investor_due:R(B.batchInvDue),investor_retained_liability:R(B.invRetained),total_liabilities:R(B.totalLiabilities),
+      supplier_debts:R(B.suppDebt),pending_commitments:R(B.pendingTotal),batch_investor_due:R(B.batchInvDue),batch_investor_capital:R(B.batchInvCapital),investor_retained_liability:R(B.invRetained),total_liabilities:R(B.totalLiabilities),
       owner_capital:R(B.ownerCapital),investor_capital:R(B.invCapital),retained_earnings:R(B.retainedEarnings),owner_retained:R(B.ownerRetained),equity_adjustments:R(B.equityAdj),total_equity:R(B.totalEquity),
       total_liab_equity:R(B.totalLiabEquity),difference:diff},
     purchases_reconciliation:ptab,investors:invAudit,contributions:items,groups:{method:R(groups.method),data:R(groups.data),manual:R(groups.manual)},explained:R(sum),unexplained:unexplained,preview_after_proposed_fixes:preview,
@@ -31350,6 +31477,175 @@ function genSupplierCode(){
   });
   return 'S-'+String(max+1).padStart(4,'0');
 }
+
+// ============================================================
+// ⚠️ v420 — الموردين: معرّف ثابت من الاسم + دمج المكرر (بمعاينة وتراجع) + إصلاح روابط الأصناف القديمة
+// السبب: _backfillCentralCodes كان بيولّد genId() عشوائي كل مرة، والمزامنة بتدمج الموردين بالاتحاد على الـid → نفس المورد ×٦ (S-0001 ست مرات).
+// ============================================================
+var __SUP_UNDO_KEY='mc8_sup_dedupe_undo',__ORPH_UNDO_KEY='mc8_orphan_links_undo';
+function __supDetId(name){return __detId('supplier|'+normalizeAr(name||''));}
+// شواهد الحذف: مورد اتدمج (kind:'suppliers' في accounts.deleted_rows) ما يرجعش من جهاز/سيرفر تاني لسه فيه نسخته
+function __supApplyTombs(){
+  try{
+    var t={},has=false;((DB.accounts&&DB.accounts.deleted_rows)||[]).forEach(function(x){if(x&&x.kind==='suppliers'&&x.id){t[x.id]=1;has=true;}});
+    if(!has||!Array.isArray(DB.suppliers))return 0;
+    var n=DB.suppliers.length;DB.suppliers=DB.suppliers.filter(function(s){return !(s&&t[s.id]);});
+    return n-DB.suppliers.length;
+  }catch(e){return 0;}
+}
+function _supCodeNum(s){var m=String((s&&s.code)||'').match(/^S-(\d+)$/);return m?+m[1]:999999;}
+function _supDupPlan(){
+  var groups={},refs={};
+  (DB.suppliers||[]).forEach(function(s){var n=normalizeAr((s&&s.name)||'');if(!n)return;(groups[n]=groups[n]||[]).push(s);});
+  Object.keys(DB).forEach(function(col){var arr=DB[col];if(!Array.isArray(arr)||col==='suppliers')return;arr.forEach(function(r){if(r&&typeof r==='object'&&typeof r.supplier_id==='string')refs[r.supplier_id]=(refs[r.supplier_id]||0)+1;});});
+  var plan=[];
+  Object.keys(groups).forEach(function(n){
+    var g=groups[n];if(g.length<2)return;
+    var so=g.slice().sort(function(a,b){
+      var ra=refs[a.id]||0,rb=refs[b.id]||0;if(ra!==rb)return rb-ra;
+      var ca=_supCodeNum(a),cb=_supCodeNum(b);if(ca!==cb)return ca-cb;
+      var da=String(a.date||''),db=String(b.date||'');if(da!==db)return da<db?-1:1;
+      return String(a.id)<String(b.id)?-1:1;
+    });
+    var drop=so.slice(1);
+    plan.push({name:so[0].name,keep:so[0],drop:drop,refs:drop.reduce(function(s,x){return s+(refs[x.id]||0);},0)});
+  });
+  plan.sort(function(a,b){return _supCodeNum(a.keep)-_supCodeNum(b.keep);});
+  return plan;
+}
+function openSupDedupeModal(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var plan=_supDupPlan(),u=null;try{u=JSON.parse(localStorage.getItem(__SUP_UNDO_KEY)||'null');}catch(e){}
+  var drops=plan.reduce(function(s,p){return s+p.drop.length;},0),mv=plan.reduce(function(s,p){return s+p.refs;},0);
+  var rows=plan.map(function(p){
+    return '<div style="background:#f8fafc;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:12.5px"><b>'+esc(p.name)+'</b> <span style="color:#64748b">— '+(p.drop.length+1)+' نسخ ← هيفضل '+esc(p.keep.code||'')+(p.refs?' • '+p.refs+' ربط هيتنقل':'')+'</span></div>';
+  }).join('');
+  document.getElementById('modal-title').textContent='🏭 دمج الموردين المكررين';
+  document.getElementById('modal-body').innerHTML=
+    (plan.length?
+      '<div style="background:#eff6ff;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#1e40af;line-height:1.8">🔎 '+plan.length+' مورد متكرر — هيتشال <b>'+drops+'</b> سجل زيادة وينتقل <b>'+mv+'</b> ربط.<br><b>الأرصدة والمشتريات والديون ما بتتغيّرش</b> (بتتحسب بالاسم) — بس سجلات المورد المكررة بتتشال وروابط supplier_id بتتوجّه للسجل الأساسي. بتتاخد نقطة تراجع على الجهاز ده.</div>'+
+      '<div style="max-height:46vh;overflow:auto">'+rows+'</div>'+
+      '<div class="modal-actions"><button class="btn btn-green btn-full" onclick="__runOnce(this,execSupDedupe)">✅ ادمج '+drops+' سجل مكرر</button>'
+    :'<div style="text-align:center;color:#16a34a;padding:18px 0;font-weight:800">✅ مفيش موردين مكررين</div><div class="modal-actions">')+
+    (u&&u.removed&&u.removed.length?'<button class="btn btn-outline btn-full" style="color:#b45309;border-color:#fcd34d" onclick="__runOnce(this,undoSupDedupe)">↩️ تراجع آخر دمج ('+u.removed.length+' سجل)</button>':'')+
+    '<button class="btn btn-outline btn-full" onclick="closeModal()">'+(plan.length?'إلغاء':'تمام')+'</button></div>';
+  openModal();
+}
+async function execSupDedupe(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var plan=_supDupPlan();if(!plan.length){closeModal();return;}
+  var dropMap={},removed=[],kept={};
+  plan.forEach(function(p){kept[p.keep.id]=JSON.parse(JSON.stringify(p.keep));p.drop.forEach(function(d){dropMap[d.id]=p.keep.id;removed.push(JSON.parse(JSON.stringify(d)));});});
+  var moved=[];
+  Object.keys(DB).forEach(function(col){
+    var arr=DB[col];if(!Array.isArray(arr)||col==='suppliers')return;
+    arr.forEach(function(r){if(r&&typeof r==='object'&&typeof r.supplier_id==='string'&&dropMap[r.supplier_id])moved.push({col:col,id:r.id,from:r.supplier_id,to:dropMap[r.supplier_id]});});
+  });
+  var need={};moved.forEach(function(m){need[m.col]=1;});
+  for(var c in need){if(__SYNCED_TABLES[c]&&!__hasPerm(c,'can_update')){showToast('🚫 مفيش صلاحية تعديل «'+c+'» — كلم المالك.','#dc2626');return;}}
+  try{localStorage.setItem(__SUP_UNDO_KEY,JSON.stringify({at:new Date().toISOString(),removed:removed,kept:kept,moved:moved}));}
+  catch(e){return showToast('⚠️ مساحة الجهاز مش كفاية لنقطة تراجع — الدمج اتلغى (مفيش أي تغيير)','#dc2626');}
+  for(var i=0;i<moved.length;i++){var m=moved[i];DB[m.col]=patchRow(DB[m.col],m.id,{supplier_id:m.to});if(__SYNCED_TABLES[m.col]&&m.id)await dbUpdate(m.col,m.id,{supplier_id:m.to});}
+  plan.forEach(function(p){var upd={};['phone','location','address','notes'].forEach(function(f){if(!p.keep[f]){var src=p.drop.find(function(d){return d[f];});if(src)upd[f]=src[f];}});if(Object.keys(upd).length)DB.suppliers=patchRow(DB.suppliers,p.keep.id,upd);});
+  var acc=DB.accounts=DB.accounts||{};acc.deleted_rows=acc.deleted_rows||[];
+  removed.forEach(function(r){if(!acc.deleted_rows.some(function(x){return x&&x.id===r.id;}))acc.deleted_rows.push({id:r.id,kind:'suppliers',at:new Date().toISOString(),to:dropMap[r.id]});});
+  DB.suppliers=DB.suppliers.filter(function(s){return !dropMap[s.id];});
+  try{await __logActivity('update','suppliers',plan[0].keep.id,{event:'دمج موردين مكررين',groups:plan.length,removed:removed.length,moved:moved.length});}catch(eL){}
+  await persist();closeModal();try{renderSuppliers();}catch(eR){}
+  showToast('✅ اتدمج '+removed.length+' سجل مكرر — الأرصدة زي ما هي','#16a34a');
+}
+async function undoSupDedupe(){
+  if(!window.__isOwner)return;
+  var u=null;try{u=JSON.parse(localStorage.getItem(__SUP_UNDO_KEY)||'null');}catch(e){}
+  if(!u||!u.removed)return showToast('⚠️ مفيش دمج متسجّل للتراجع عنه على الجهاز ده','#dc2626');
+  var ids={};
+  u.removed.forEach(function(r){ids[r.id]=1;if(!DB.suppliers.find(function(s){return s.id===r.id;}))DB.suppliers.push(r);});
+  Object.keys(u.kept||{}).forEach(function(id){DB.suppliers=DB.suppliers.map(function(s){return s.id===id?JSON.parse(JSON.stringify(u.kept[id])):s;});});
+  for(var i=0;i<u.moved.length;i++){var m=u.moved[i];DB[m.col]=patchRow(DB[m.col]||[],m.id,{supplier_id:m.from});if(__SYNCED_TABLES[m.col]&&m.id)await dbUpdate(m.col,m.id,{supplier_id:m.from});}
+  if(DB.accounts&&DB.accounts.deleted_rows)DB.accounts.deleted_rows=DB.accounts.deleted_rows.filter(function(x){return !(x&&x.kind==='suppliers'&&ids[x.id]);});
+  try{localStorage.removeItem(__SUP_UNDO_KEY);}catch(eU){}
+  await persist();closeModal();try{renderSuppliers();}catch(eR){}
+  showToast('↩️ اتراجع عن الدمج — رجع '+u.removed.length+' سجل','#16a34a');
+}
+// ----- روابط الأصناف القديمة (productId يتيم جوه بنود الفواتير/المشتريات/الحزم) -----
+function _prodOrphanPlan(){
+  var P={},byName={};
+  (DB.products||[]).forEach(function(p){P[p.id]=1;[p.name].concat(p.aliases||[]).forEach(function(nm){var n=normalizeAr(nm||'');if(!n)return;(byName[n]=byName[n]||{})[p.id]=p;});});
+  var orph={};
+  function add(it,kind){var id=it&&it.productId;if(!id||typeof id!=='string'||id==='__new__'||P[id])return;var o=orph[id]=orph[id]||{id:id,names:{},refs:0,kinds:{}};o.names[String(it.name||'')]=1;o.refs++;o.kinds[kind]=(o.kinds[kind]||0)+1;}
+  (DB.sales||[]).forEach(function(s){(s.items||[]).forEach(function(i){add(i,'sales');});});
+  (DB.purchases||[]).forEach(function(s){(s.items||[]).forEach(function(i){add(i,'purchases');});});
+  ((DB.settings&&DB.settings.bundles)||[]).forEach(function(b){(b.items||[]).forEach(function(i){add(i,'bundles');});});
+  var matched=[],unmatched=[];
+  Object.keys(orph).forEach(function(id){
+    var o=orph[id],cand={};
+    Object.keys(o.names).forEach(function(nm){var m=byName[normalizeAr(nm)];if(m)Object.keys(m).forEach(function(pid){cand[pid]=m[pid];});});
+    var ks=Object.keys(cand);
+    if(ks.length===1)matched.push({from:id,to:ks[0],toName:cand[ks[0]].name,names:Object.keys(o.names),refs:o.refs,kinds:o.kinds});
+    else unmatched.push({from:id,names:Object.keys(o.names),refs:o.refs,kinds:o.kinds,candidates:ks.length});
+  });
+  return {matched:matched,unmatched:unmatched};
+}
+function openOrphanLinksModal(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var pl=_prodOrphanPlan(),u=null;try{u=JSON.parse(localStorage.getItem(__ORPH_UNDO_KEY)||'null');}catch(e){}
+  var mr=pl.matched.reduce(function(s,x){return s+x.refs;},0);
+  var rows=pl.matched.map(function(x){return '<div style="background:#f8fafc;border-radius:10px;padding:7px 11px;margin-bottom:5px;font-size:12px"><b>'+esc(x.names[0]||'')+'</b> <span style="color:#64748b">← '+esc(x.toName)+' • '+x.refs+' بند</span></div>';}).join('');
+  var urows=pl.unmatched.map(function(x){return '<div style="background:#fffbeb;border-radius:10px;padding:7px 11px;margin-bottom:5px;font-size:12px;color:#92400e"><b>'+esc(x.names[0]||'')+'</b> — '+(x.candidates>1?'أكتر من صنف بنفس الاسم':'مفيش صنف بنفس الاسم (غالبًا اتمسح)')+' • '+x.refs+' بند</div>';}).join('');
+  document.getElementById('modal-title').textContent='🔗 روابط الأصناف القديمة';
+  document.getElementById('modal-body').innerHTML=
+    (pl.matched.length||pl.unmatched.length?
+      '<div style="background:#eff6ff;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#1e40af;line-height:1.8">🔎 '+(pl.matched.length+pl.unmatched.length)+' صنف قديم مربوط بمعرّف مش موجود في المخزن.<br>'+(pl.matched.length?'<b>'+pl.matched.length+'</b> هيتربطوا بالصنف بنفس الاسم بالظبط ('+mr+' بند). ':'')+'<b>الكميات والأسعار والتكاليف والإجماليات ما بتتغيّرش</b> — الربط بس. بتتاخد نقطة تراجع.</div>'+
+      '<div style="max-height:42vh;overflow:auto">'+(rows?'<div style="font-size:11.5px;font-weight:800;color:#047857;margin:4px 0">✅ هيتصلح</div>'+rows:'')+(urows?'<div style="font-size:11.5px;font-weight:800;color:#b45309;margin:8px 0 4px">⚠️ هيفضل زي ما هو</div>'+urows:'')+'</div>'+
+      '<div class="modal-actions">'+(pl.matched.length?'<button class="btn btn-green btn-full" onclick="__runOnce(this,execOrphanLinks)">✅ اربط '+pl.matched.length+' صنف</button>':'')
+    :'<div style="text-align:center;color:#16a34a;padding:18px 0;font-weight:800">✅ كل روابط الأصناف سليمة</div><div class="modal-actions">')+
+    (u&&u.refs&&u.refs.length?'<button class="btn btn-outline btn-full" style="color:#b45309;border-color:#fcd34d" onclick="__runOnce(this,undoOrphanLinks)">↩️ تراجع آخر إصلاح ('+u.refs.length+' بند)</button>':'')+
+    '<button class="btn btn-outline btn-full" onclick="closeModal()">'+(pl.matched.length?'إلغاء':'تمام')+'</button></div>';
+  openModal();
+}
+async function execOrphanLinks(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var pl=_prodOrphanPlan();if(!pl.matched.length){closeModal();return;}
+  var all=[];
+  pl.matched.forEach(function(x){var ids={};ids[x.from]=true;__mergeCollect(ids,x.to,false).forEach(function(r){r.to=x.to;all.push(r);});});
+  var need={};all.forEach(function(r){need[r.col]=true;});
+  for(var c in need){if(__SYNCED_TABLES[c]&&!__hasPerm(c,'can_update')){showToast('🚫 مفيش صلاحية تعديل «'+c+'» — كلم المالك.','#dc2626');return;}}
+  try{localStorage.setItem(__ORPH_UNDO_KEY,JSON.stringify({at:new Date().toISOString(),refs:all}));}
+  catch(e){return showToast('⚠️ مساحة الجهاز مش كفاية لنقطة تراجع — اتلغى (مفيش أي تغيير)','#dc2626');}
+  var seen={};
+  for(var k=0;k<pl.matched.length;k++){
+    var x=pl.matched[k],ids2={};ids2[x.from]=true;
+    var refs=__mergeCollect(ids2,x.to,false);
+    __mergeCollect(ids2,x.to,true);
+    for(var i=0;i<refs.length;i++){
+      var r=refs[i];if(!__SYNCED_TABLES[r.col])continue;
+      var row=__mergeRowOf(r);if(!row||!row.id)continue;
+      var key=r.col+'|'+row.id+'|'+r.path[0];if(seen[key])continue;seen[key]=1;
+      var upd={};upd[r.path[0]]=row[r.path[0]];await dbUpdate(r.col,row.id,upd);
+    }
+  }
+  try{await __logActivity('update','products',pl.matched[0].to,{event:'إصلاح روابط أصناف قديمة',items:pl.matched.length,refs:all.length});}catch(eL){}
+  await persist();closeModal();
+  showToast('✅ اتربط '+all.length+' بند بـ'+pl.matched.length+' صنف — الأرقام زي ما هي','#16a34a');
+}
+async function undoOrphanLinks(){
+  if(!window.__isOwner)return;
+  var u=null;try{u=JSON.parse(localStorage.getItem(__ORPH_UNDO_KEY)||'null');}catch(e){}
+  if(!u||!u.refs)return showToast('⚠️ مفيش إصلاح متسجّل للتراجع عنه على الجهاز ده','#dc2626');
+  var seen={};
+  for(var j=0;j<u.refs.length;j++){
+    var r=u.refs[j],row=__mergeRowOf(r);if(!row)continue;
+    var cur=row,ok=true;
+    for(var k=0;k<r.path.length-1;k++){cur=cur?cur[r.path[k]]:null;if(!cur){ok=false;break;}}
+    var last=r.path[r.path.length-1];
+    if(!ok||!cur||cur[last]!==r.to)continue;
+    cur[last]=r.from;
+    if(__SYNCED_TABLES[r.col]&&row.id){var key=r.col+'|'+row.id+'|'+r.path[0];if(!seen[key]){seen[key]=1;var upd={};upd[r.path[0]]=row[r.path[0]];await dbUpdate(r.col,row.id,upd);}}
+  }
+  try{localStorage.removeItem(__ORPH_UNDO_KEY);}catch(eU){}
+  await persist();closeModal();
+  showToast('↩️ اتراجع عن إصلاح الروابط','#16a34a');
+}
 // يرجّع كود المورد لو موجود، أو يعمله لو مش موجود (بيتنادى تلقائي عند أي مشترى/دين مورد جديد)
 function getOrCreateSupplier(name){
   if(!name)return null;
@@ -31357,13 +31653,14 @@ function getOrCreateSupplier(name){
   var qn=normalizeAr(name);
   var found=DB.suppliers.find(function(s){return normalizeAr(s.name)===qn;});
   if(found)return found;
-  var sup={id:genId(),code:genSupplierCode(),name:name,date:today()};
+  var sup={id:__supDetId(name),code:genSupplierCode(),name:name,date:today()}; // ⚠️ v420 — معرّف ثابت من الاسم (كان genId عشوائي → نفس المورد ×٦)
   DB.suppliers.push(sup);
   return sup;
 }
 // يمرّن كل العملاء اللي مالهمش كود لسه (ترقية تلقائية أول ما التطبيق يفتح بعد التحديث)
 function _backfillCentralCodes(){
   var changed=false;
+  try{__supApplyTombs();}catch(eT){} // ⚠️ v420 — موردين اتدمجوا ما يرجعوش
   (DB.clients||[]).forEach(function(c){
     if(!c.code){c.code=genClientCode();changed=true;}
   });
@@ -31379,7 +31676,7 @@ function _backfillCentralCodes(){
     var qn=normalizeAr(m.name);
     if(seen[qn])return;seen[qn]=true;
     if(!DB.suppliers.find(function(s){return normalizeAr(s.name)===qn;})){
-      DB.suppliers.push({id:genId(),code:genSupplierCode(),name:m.name,date:m.date||today()});
+      DB.suppliers.push({id:__supDetId(m.name),code:genSupplierCode(),name:m.name,date:m.date||today()}); // ⚠️ v420 — معرّف ثابت من الاسم
       changed=true;
     }
   });
@@ -31484,6 +31781,7 @@ function _supplierStats(sup){
 
 function renderSuppliers(){
   var el=document.getElementById('suppliers-body');if(!el)return;
+  try{__supApplyTombs();}catch(eT){}
   _backfillCentralCodes();
   var header=document.getElementById('suppliers-header');
   if(!header){
@@ -31499,7 +31797,9 @@ function renderSuppliers(){
     header=document.getElementById('suppliers-header');
   }
   var all=DB.suppliers||[];
-  var withDebt=all.filter(function(s){return _supplierStats(s).debtBalance>0;}).length;
+  var _seenN={},withDebt=all.filter(function(s){var n=normalizeAr(s.name||'');if(_seenN[n])return false;_seenN[n]=1;return _supplierStats(s).debtBalance>0;}).length; // ⚠️ v420 — عدّ بالاسم (المكرر كان بيضخّم «عندك دين لـ N مورد»)
+  var _uniqAll=Object.keys(_seenN).length||0,_dupPlan=window.__isOwner?_supDupPlan():[],_dupDrops=_dupPlan.reduce(function(s,p){return s+p.drop.length;},0);
+  all.forEach(function(s){_seenN[normalizeAr(s.name||'')]=1;});_uniqAll=Object.keys(_seenN).length;
   header.innerHTML=
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">'+
     '<div class="screen-title" style="margin:0">🏭 أرشيف الموردين</div>'+
@@ -31510,8 +31810,9 @@ function renderSuppliers(){
     '<div onclick="_suppliersSort=\'newest\';renderSuppliers()" style="flex:1;text-align:center;padding:7px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;background:'+(_suppliersSort==='newest'?'#0f172a':'#f1f5f9')+';color:'+(_suppliersSort==='newest'?'#fff':'#64748b')+'">الأحدث</div>'+
     '<div onclick="_suppliersSort=\'debt\';renderSuppliers()" style="flex:1;text-align:center;padding:7px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;background:'+(_suppliersSort==='debt'?'#dc2626':'#fef2f2')+';color:'+(_suppliersSort==='debt'?'#fff':'#dc2626')+'">أكبر دين</div>'+
     '</div>'+
+    (_dupPlan.length?'<div onclick="openSupDedupeModal()" style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:8px 10px;text-align:center;margin-bottom:10px;cursor:pointer;font-size:12px;font-weight:800;color:#b45309">⚠️ فيه '+_dupDrops+' سجل مورد مكرر ('+_dupPlan.length+' اسم) — اضغط للمعاينة والدمج</div>':'')+
     (withDebt?'<div style="background:#fef2f2;border-radius:10px;padding:8px;text-align:center;margin-bottom:10px"><span style="font-size:12px;font-weight:800;color:#dc2626">💳 عندك دين لـ'+withDebt+' مورد</span></div>':'')+
-    '<div style="font-size:11px;color:#94a3b8;margin-bottom:6px">إجمالي الموردين: '+all.length+'</div>';
+    '<div style="font-size:11px;color:#94a3b8;margin-bottom:6px">إجمالي الموردين: '+_uniqAll+(all.length!==_uniqAll?' (فيه '+all.length+' سجل — في تكرار)':'')+'</div>';
   _renderSuppliersList();
 }
 
@@ -31582,7 +31883,7 @@ async function saveSupplier(id){
       DB.suppliers=patchRow(DB.suppliers,existing.id,upd2);
       id=existing.id;
     }else{
-      var newSup={id:genId(),code:genSupplierCode(),name:name,phone:phone,location:location,address:address,notes:notes,date:today()};
+      var newSup={id:__supDetId(name),code:genSupplierCode(),name:name,phone:phone,location:location,address:address,notes:notes,date:today()};
       DB.suppliers.push(newSup);
       id=newSup.id;
     }
@@ -32719,7 +33020,7 @@ async function _empMergeExec(keepId,dupId,finalName,sumSalary){
   showToast('✅ اتدمج «'+dupCopy.name+'» في «'+name+'» ('+expIds.length+' مصروف اتنقل)','#16a34a');
 }
 // ==================== ⚠️ v325 — شاشة المستثمرين بتبويبات ====================
-var _invsTab='ov',_invsOpenId='',_invsPeople='all',_invsMv='all',_gfPeriod=_makePeriodState(),_gfInv='all'; // ⚠️ v334 — تابات: عامة / المستثمرون (شركاء+بضاعة) / الحركات (توزيعات+سحوبات)
+var _invsTab='people',_invsOpenId='',_invsPeople='all',_invsMv='all',_gfPeriod=_makePeriodState(),_gfInv='all'; // ⚠️ v334 — تابات: عامة / المستثمرون (شركاء+بضاعة) / الحركات (توزيعات+سحوبات)
 function _invsSetTab(t){
   var M={list:['people','partners'],goods:['people','goods'],dist:['mv','dist'],wd:['mv','wd']}; // ⚠️ v334 — الأسماء القديمة بتتحوّل للتابات الجديدة (كروت الملخص لسه بتنادي عليها)
   if(M[t]){if(M[t][0]==='people')_invsPeople=M[t][1];else _invsMv=M[t][1];t=M[t][0];}
@@ -32804,16 +33105,38 @@ function _gfPanelHtml(){
     }).join(''):'<div class="empty">مفيش مستثمرين</div>')+
     '<div style="font-size:10.5px;color:#64748b;margin-top:2px">«نصيبهم» = حصتهم من أرباح مبيعات الفترة. «متبقي له» = إجمالي أرباحه المستحقة دلوقتي (مش بالفترة).</div></div></details>';
 }
+// ⚠️ v424 — قايمة المستثمرين بنمط المخزن: بحث + ٤ مربعات بتفلتر + كروت + ＋ عايم. البحث والفلتر بيخفوا الكروت من غير إعادة رسم.
+var _invTile='all';
+function _invListFilter(k){
+  if(k)_invTile=(_invTile===k?'all':k);
+  var q=normalizeAr((document.getElementById('invp-q')||{}).value||'');
+  document.querySelectorAll('.invp-card').forEach(function(c){c.style.display=(normalizeAr(c.getAttribute('data-n')).indexOf(q)>=0&&(_invTile==='all'||c.getAttribute('data-f').indexOf(_invTile)>=0))?'':'none';});
+  document.querySelectorAll('[data-tile]').forEach(function(t){t.style.outline=t.getAttribute('data-tile')===_invTile?'2px solid #1e40af':'none';});
+}
 function _invPeopleHtml(){
-  var inv=DB.accounts.investors||[],nG=_invList().filter(function(n){return !n.archived;}).length;
-  var head=_invChips(_invsPeople,[['all','الكل'],['partners','💼 شركاء ('+inv.length+')'],['goods','📦 بضاعة ('+nG+')']],'_invsPeopleSet');
-  // ⚠️ v416 — المقارنة بقت على بعد ضغطة من تاب المستثمرين كمان (كانت في «عامة» وفي ⚙️ خيارات كل مستثمر بضاعة). ⚠️ لازم يفضل.
-  head+='<button type="button" class="btn btn-full" style="background:#ecfeff;color:#0e7490;border:none;margin-bottom:10px" onclick="openInvCompare(null)">📊 مقارنة بدائل الاستثمار</button>';
-  var partners=(_invsPeople!=='goods'?'<button class="btn btn-primary btn-full" style="margin-bottom:10px" onclick="openAddInvestorModal()">+ شريك (نسبة من الصافي)</button>'+(inv.length?inv.map(function(i){return _invRow(i);}).join(''):'<div class="empty">لا يوجد شركاء — أضف أول شريك</div>'):'');
-  var goods=(_invsPeople!=='partners'?_gfPanelHtml()+_invGoodsTabHtml():'');
-  var secT=function(t){return '<div style="font-weight:900;font-size:13px;color:#0f172a;margin:12px 2px 8px">'+t+'</div>';};
-  if(_invsPeople==='all')return head+secT('💼 الشركاء')+partners+secT('📦 مستثمرو البضاعة')+goods;
-  return head+partners+goods;
+  _invTile='all';
+  var _sv=_gfInv;_gfInv='all';var _gm={};try{_gfCalc().forEach(function(r){_gm[r.n.id]=r;});}finally{_gfInv=_sv;} // ⚠️ v425 — دخل الفترة من فلتر التاريخ (_gfPeriod)
+  var R=function(x){return fmt(Math.round(x*100)/100);},S={cap:0,due:0,avail:0,warn:0};
+  var cards=_invList().filter(function(n){return !n.archived;}).map(function(n,ix){
+    var T=_invStats(n).T,ok=_invCStatus(n)==='approved',warn=!ok||T.capCash<-0.001||T.profRem<-0.001;
+    S.cap+=T.capRem;S.due+=Math.max(0,T.profRem);S.avail+=T.capCash;if(warn)S.warn++;
+    var f='cap'+(T.profRem>0.001?' due':'')+(T.capCash>0.001?' avail':'')+(warn?' warn':'');
+    return '<div class="invp-card" data-n="'+esc(n.name)+'" data-f="'+f+'" onclick="openInvestor(\''+n.id+'\')" style="cursor:pointer;display:flex;gap:10px;align-items:center;background:#fff;color:#0f172a;border-radius:14px;padding:11px 12px;margin-bottom:8px;border-inline-start:5px solid '+(warn?'#f59e0b':'#16a34a')+'">'+
+      '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:14px">'+(ix+1)+'. '+esc(n.name)+' <span style="font-size:10px;border-radius:6px;padding:2px 6px;background:'+(ok?'#dcfce7;color:#166534':'#fef3c7;color:#92400e')+'">'+(ok?'عقد معتمد':'عقد مش معتمد')+'</span></div>'+
+      '<div style="font-size:11.5px;color:#64748b;margin-top:4px">رأس ماله '+R(T.capRem)+' · أرباحه '+R(T.profRem)+' · في بضاعة '+R(T.remCost)+'</div>'+
+      '<div style="font-size:11.5px;color:#047857;margin-top:2px">📈 نصيبه في '+_gfPeriodLabel()+': <b>'+R((_gm[n.id]||{}).income||0)+'</b></div></div>'+
+      '<div style="text-align:center"><div style="font-size:10px;color:#64748b">متاح للشراء</div><b style="font-size:15px;color:'+(T.capCash<-0.001?'#dc2626':'#15803d')+'">'+R(T.capCash)+'</b></div></div>';
+  }).join('');
+  var tile=function(k,l,v,c,bg){return '<div data-tile="'+k+'" onclick="_invListFilter(\''+k+'\')" style="cursor:pointer;background:'+bg+';color:'+c+';border-radius:12px;padding:8px 4px;text-align:center"><div style="font-size:10.5px;font-weight:800">'+l+'</div><b style="font-size:13px">'+v+'</b></div>';};
+  var partners=DB.accounts.investors||[];
+  return renderPeriodFilterHTML('_gfPeriod','renderInvestors')+'<div style="font-size:10.5px;color:#64748b;margin:-2px 2px 8px">فلتر التاريخ بيأثر على «نصيبه في الفترة» بس. الأرصدة والمربعات دايمًا لحد النهارده.</div>'+'<input id="invp-q" class="search-input" placeholder="🔍 بحث بالاسم..." oninput="_invListFilter()" style="width:100%;box-sizing:border-box;margin-bottom:8px">'+
+    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">'+tile('cap','رأس المال',R(S.cap),'#1e40af','#dbeafe')+tile('due','أرباح مستحقة',R(S.due),'#166534','#dcfce7')+tile('avail','متاح للشراء',R(S.avail),'#6d28d9','#ede9fe')+tile('warn','محتاج انتباه',S.warn,'#92400e','#fef3c7')+'</div>'+
+    (cards||'<div class="empty">لا يوجد مستثمرو بضاعة</div>')+
+    '<div style="font-weight:900;font-size:13px;margin:12px 2px 8px">💼 الشركاء</div>'+partners.map(function(i){return _invRow(i);}).join('')+
+    '<button type="button" class="btn btn-primary btn-full" style="margin:8px 0" onclick="openAddInvestorModal()">+ شريك (نسبة من الصافي)</button>'+
+    '<button type="button" class="btn btn-full" style="background:#ecfeff;color:#0e7490;border:none;padding:12px;margin-bottom:8px" onclick="openInvCompare(null)">📊 مقارنة بدائل الاستثمار</button>'+
+    '<details><summary style="cursor:pointer;font-weight:800;font-size:12.5px;padding:8px 2px">📦 تقرير وتفاصيل البضاعة</summary>'+_gfPanelHtml()+_invGoodsTabHtml()+'</details><div style="height:80px"></div>'+
+    '<button type="button" id="invp-fab" title="مستثمر جديد" onclick="_invForm(null)" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;border:none;background:#047857;color:#fff;font-size:30px;line-height:1;cursor:pointer">＋</button>';
 }
 function _invDistBodyHtml(){
   var cycles=DB.accounts.profit_cycles||[];
@@ -34790,7 +35113,7 @@ function openEditInvestorModal(id){
     fld('einv-name','الاسم','text',inv.name,'',true)+
     fld('einv-phone','الهاتف','tel',inv.phone||'')+
     fld('einv-pct','نسبة الأرباح %','number',inv.profit_share_pct,'',true)+
-    fld('einv-pct-from','لو غيّرت النسبة: تسري من تاريخ','date',today(),'')+'<div style="font-size:11px;color:#64748b;margin:-4px 0 6px">الشهور اللي قبل التاريخ ده بتفضل بالنسبة القديمة في تقرير الدخل ومعاينة التوزيع. الدورات المحفوظة متجمدة أصلًا.</div>'+_oiPctHistHtml(inv)+
+    fld('einv-pct-from','لو غيّرت النسبة: تسري من تاريخ','date',_oiSafePctFrom(id),'')+'<div style="font-size:11px;color:#64748b;margin:-4px 0 6px">الشهور اللي قبل التاريخ ده بتفضل بالنسبة القديمة في تقرير الدخل ومعاينة التوزيع. الدورات المحفوظة متجمدة أصلًا.'+(_oiLastCycleEnd(id)?' <b>آخر دورة اتوزّعت له لحد '+esc(fmtDate(_oiLastCycleEnd(id)))+' — اختار تاريخ بعده عشان ما تتأثرش.</b>':'')+'</div>'+(_oiPctConflict(inv)?_oiConflictBanner(inv):'')+_oiPctHistHtml(inv)+
     '<div class="field"><label>بعد ما يرجّع رأس ماله كله…</label><select id="einv-keep" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit"><option value="0"'+(inv.keep_share_after_return?'':' selected')+'>يوقف نصيبه من الأرباح (الافتراضي)</option><option value="1"'+(inv.keep_share_after_return?' selected':'')+'>يفضل ياخد نسبته من الأرباح</option></select><div style="font-size:10.5px;color:#64748b;margin-top:3px;line-height:1.7">بيسري على دورات التوزيع الجاية بس — الدورات اللي اتوزّعت قبل كده ما بتتغيّرش. (⚠️ v352)</div></div>'+
     fld('einv-notes','ملاحظات','text',inv.notes||'')+
     '<div class="field"><label>الحالة</label>'+
@@ -34817,7 +35140,7 @@ function setInvStatus(val){
   }
 }
 
-async function saveEditInvestor(id){
+async function saveEditInvestor(id,_pctOk){
   if(_invGuard(null))return; // ⚠️ v306
   var name=v('einv-name'),pct=+v('einv-pct');
   if(!name)return showToast('⚠️ الاسم مطلوب','#dc2626');
@@ -34826,14 +35149,21 @@ async function saveEditInvestor(id){
     .reduce(function(s,i){return s+i.profit_share_pct;},0);
   if(existingPct+pct>=100)return showToast('⚠️ مجموع النسب هيتجاوز 100%','#dc2626');
   var _oi=(DB.accounts.investors||[]).find(function(i){return i.id===id;});
-  _invBackup('قبل تعديل مستثمر (شراكة)');
   var _pctFrom=(v('einv-pct-from')||today()).slice(0,10);
+  // ⚠️ v419 — أي تغيير في النسبة لازم تأكيد صريح بالأرقام (قبل كده كان بيتحفظ مباشرة وغلطة كتابة بتخلّي ٢٪ تبقى ٤٪)
+  // + بيقارن بالنسبة الفعلية في سجل النسبة كمان (مش profit_share_pct بس) — كان لو كتبت نفس الرقم المسجّل ما بيتحدّثش السجل فالنسبة القديمة (٤٪) بتفضل شغالة في التوزيع
+  var _effAt=_oi?_oiPctAt(_oi,_pctFrom):0,_psp=_oi?(+_oi.profit_share_pct||0):0;
+  if(_oi&&(Math.abs(pct-_psp)>0.0001||Math.abs(pct-_effAt)>0.0001)&&!_pctOk){
+    var _le=_oiLastCycleEnd(id),_later=_oiPctHistSorted(_oi).filter(function(e){return e.from&&String(e.from)>=_pctFrom;});
+    return confirmAction('⚠️ تأكيد تغيير نسبة '+_oi.name+'\n\nمن '+_effAt+'% إلى '+pct+'%\nتسري من '+fmtDate(_pctFrom)+'\nالدورات اللي اتوزّعت قبل كده ما بتتغيّرش.'+(_later.length?'\n\n⚠️ هيتشال من سجل النسبة: '+_later.map(function(e){return (+e.pct)+'% من '+fmtDate(e.from);}).join('، ')+' (التاريخ الجديد بيلغي أي نسبة مسجّلة بعده).':'')+((_le&&_pctFrom<=_le)?'\n\n⛔ تنبيه: التاريخ ده جوه فترة دورة اتوزّعت (لحد '+fmtDate(_le)+') — أي إعادة حساب لتلك الدورة هتتأثر. الأفضل تختار تاريخ بعد '+fmtDate(_le)+'.':'')+'\n\nمتأكد إن النسبة الجديدة '+pct+'%؟',function(){saveEditInvestor(id,true);});
+  }
+  _invBackup('قبل تعديل مستثمر (شراكة)');
   DB.accounts.investors=DB.accounts.investors.map(function(i){
     if(i.id!==id)return i;
     var oldPct=+i.profit_share_pct||0,hist=(i.pct_hist&&i.pct_hist.length)?i.pct_hist.slice():[{from:'',pct:oldPct}];
-    if(Math.abs(pct-oldPct)>0.0001){ // ⚠️ v365 — تغيير نسبة بتاريخ سريان + سجل
-      hist=hist.filter(function(e){return String(e.from||'')!==_pctFrom||!e.from;});
-      hist.push({from:_pctFrom,pct:pct,prev:oldPct,at:new Date().toISOString()});
+    if(Math.abs(pct-oldPct)>0.0001||Math.abs(pct-_oiPctAt(i,_pctFrom))>0.0001){ // ⚠️ v365 — تغيير نسبة بتاريخ سريان + سجل • ⚠️ v419 — كمان لو الرقم هو نفسه المسجّل بس سجل النسبة بيقول غيره (تعارض)
+      hist=hist.filter(function(e){return !e.from||String(e.from)<_pctFrom;}); // ⚠️ v419 — السطر الجديد بيلغي أي سطر مسجّل بتاريخ بعده (كان بيفضل وبيغلب: كتبت ٢٪ من ١١/١١ وسطر ٤٪ من ٩/١٢ فضل شغال)
+      hist.push({from:_pctFrom,pct:pct,prev:_oiPctAt(i,_pctFrom),at:new Date().toISOString()});
       // ⚠️ v371 — تنظيف السجل: أي سطر نسبته زي اللي قبله بيتشال، ولو فضل سطر واحد النسبة تبقى ثابتة (بدون سجل)
       var _hs=_oiPctHistSorted({pct_hist:hist}),_ho=[];
       _hs.forEach(function(e,k){if(k>0&&+e.pct===+_ho[_ho.length-1].pct)return;_ho.push(e);});
@@ -34962,6 +35292,69 @@ function _pcPartnerWindow(i,to){
 // ===== 📈 نسبة المستثمر الشريك بتاريخ سريانها (v365) =====
 // قبل كده: تغيير النسبة كان بيتطبق بأثر رجعي على أي فترة قديمة في تقرير الدخل ومعاينة التوزيع. دلوقتي كل تغيير بيتسجّل في pct_hist
 // [{from:'' (الأصلية) أو تاريخ السريان, pct, prev, at}] والحسبة بتاخد نسبة كل يوم في الفترة (متوسط مرجّح بالأيام). الدورات المحفوظة متجمدة زي ما هي.
+
+// ⚠️ v419 — أدوات تاريخ محلي (بدون UTC) + حماية تغيير نسبة المستثمر الشريك
+function _addDaysLocal(iso,n){var p=String(iso||today()).slice(0,10).split('-');var d=new Date(+p[0],(+p[1])-1,(+p[2])+(+n||0));return localISO_(d);}
+// آخر يوم اتوزّع عليه المستثمر ده في دورة محفوظة ('' لو مفيش)
+function _oiLastCycleEnd(id){var m='';(DB.accounts.profit_cycles||[]).forEach(function(c){if((c.distributions||[]).some(function(d){return d.investor_id===id;})){var t=String(c.date_to||c.date_created||'').slice(0,10);if(t>m)m=t;}});return m;}
+// أقرب تاريخ سريان آمن لنسبة جديدة = اليوم اللي بعد آخر دورة اتوزّعت للمستثمر (أو النهارده لو أكبر)
+function _oiSafePctFrom(id){var le=_oiLastCycleEnd(id),t=today();if(!le)return t;var nx=_addDaysLocal(le,1);return nx>t?nx:t;}
+// صندوق «توزيع النسب» في نافذة التوزيع: النسبة المطبّقة على الفترة المختارة (مش النسبة الحالية) + تنبيه لو مختلفة
+function _pcPctBoxHtml(activeInv,pr){
+  var tot=0,rows=activeInv.map(function(i){
+    var cur=+i.profit_share_pct||0,ap=cur,why='';
+    if(pr){try{ap=_pcPartnerShare(i,100,pr).pct;}catch(e){ap=cur;}}
+    tot+=ap;
+    if(_oiPctConflict(i)){
+      why='<div style="font-size:10.5px;color:#b91c1c;line-height:1.7;margin:2px 0 5px">⚠️ تعارض: النسبة المسجّلة '+_pctTxt(cur)+' لكن سجل النسبة بيحسب '+_pctTxt(_oiPctAt(i,today()))+' — <a href="#" onclick="_oiPctRepairAsk(\''+i.id+'\');return false" style="color:#dc2626;font-weight:800">🛠️ صحّحها</a></div>';
+    }else if(pr&&Math.abs(ap-cur)>0.05){
+      var h=_oiPctHistSorted(i),last=h.length?h[h.length-1]:null;
+      why='<div style="font-size:10.5px;color:#b45309;line-height:1.7;margin:2px 0 5px">⚠️ نسبته الحالية '+_pctTxt(cur)+(last&&last.from?' (بتسري من '+esc(fmtDate(last.from))+')':'')+' — الفترة دي بتتحسب بـ '+_pctTxt(ap)+' حسب سجل النسبة</div>';
+    }
+    return '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span>'+esc(i.name)+'</span><b style="color:#7c3aed">'+_pctTxt(ap)+'</b></div>'+why;
+  }).join('');
+  return '<div style="background:#f8fafc;border-radius:10px;padding:10px 12px;margin-bottom:12px">'+
+    '<div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px">توزيع النسب'+(pr?' <span style="font-weight:600;color:#94a3b8">(المطبّقة على الفترة المختارة)</span>':'')+'</div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid #e2e8f0"><span>أنت (صاحب المشروع)</span><b style="color:#2563eb">'+_pctTxt(Math.round((100-tot)*1000)/1000)+'</b></div>'+rows+'</div>';
+}
+function _pcRefreshPctBox(){
+  var b=document.getElementById('pc-pct-box');if(!b)return;
+  var inc=document.getElementById('pc-include-investors');
+  var act=(DB.accounts.investors||[]).filter(function(i){return i.status!=='inactive';});
+  var pr=null;try{pr=_pcRangeNow();}catch(e){pr=null;}
+  b.innerHTML=_pcPctBoxHtml((inc&&!inc.checked)?[]:act,pr);
+}
+
+// ⚠️ v419 — تعارض النسبة: profit_share_pct (المعروضة) غير النسبة الفعلية بسجل النسبة النهارده (اللي بيحسب بيها التوزيع)
+function _oiPctConflict(i){return !!i&&Math.abs((+i.profit_share_pct||0)-_oiPctAt(i,today()))>0.0001;}
+function _oiConflictBanner(i){
+  return '<div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:9px 11px;margin:6px 0 10px"><div style="font-size:12px;font-weight:800;color:#b91c1c;margin-bottom:4px">⚠️ تعارض في النسبة</div>'+
+    '<div style="font-size:11.5px;color:#7f1d1d;line-height:1.8">النسبة المسجّلة '+_pctTxt(+i.profit_share_pct||0)+' لكن سجل النسبة بيحسب '+_pctTxt(_oiPctAt(i,today()))+' من النهارده — والتوزيع بيمشي على السجل.</div>'+
+    '<button type="button" onclick="_oiPctRepairAsk(\''+i.id+'\')" style="width:100%;margin-top:6px;padding:8px;border:none;border-radius:9px;background:#dc2626;color:#fff;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer">🛠️ تصحيح: خلّي سجل النسبة يطابق '+_pctTxt(+i.profit_share_pct||0)+'</button></div>';
+}
+function _oiPctRepairPlan(i){
+  var psp=+i.profit_share_pct||0,h=_oiPctHistSorted(i),k=-1;
+  for(var x=h.length-1;x>=0;x--){if(Math.abs((+h[x].pct||0)-psp)<0.0001){k=x;break;}}
+  var kept=k>=0?h.slice(0,k+1):h.slice();
+  if(k<0)kept.push({from:today(),pct:psp,prev:_oiPctAt(i,today()),at:new Date().toISOString()});
+  var out=[];kept.forEach(function(e,n){if(n>0&&+e.pct===+out[out.length-1].pct)return;out.push(e);});
+  return {hist:out.length<2?[]:out,removed:h.filter(function(e){return kept.indexOf(e)<0;})};
+}
+function _oiPctRepairAsk(id){
+  var i=(DB.accounts.investors||[]).find(function(x){return x.id===id;});if(!i)return;
+  var pl=_oiPctRepairPlan(i);
+  confirmAction('🛠️ تصحيح نسبة '+i.name+'\n\nالنسبة المسجّلة: '+(+i.profit_share_pct||0)+'%\nسجل النسبة حاليًا بيحسب: '+_oiPctAt(i,today())+'%\n'+(pl.removed.length?'\nهيتشال من السجل: '+pl.removed.map(function(e){return (+e.pct)+'% من '+(e.from?fmtDate(e.from):'الأصلية');}).join('، ')+'\n':'')+'\nبعد التصحيح كل الحسابات بتمشي بـ '+(+i.profit_share_pct||0)+'%. الدورات المحفوظة ما بتتغيّرش. هتتاخد نسخة احتياطية الأول.',function(){_oiPctRepairDo(id);});
+}
+async function _oiPctRepairDo(id){
+  if(_invGuard(null))return;
+  var i=(DB.accounts.investors||[]).find(function(x){return x.id===id;});if(!i)return;
+  var pl=_oiPctRepairPlan(i),before={pct:i.profit_share_pct,hist:(i.pct_hist||[]).slice()};
+  _invBackup('قبل تصحيح تعارض نسبة مستثمر');
+  DB.accounts.investors=DB.accounts.investors.map(function(x){return x.id===id?Object.assign({},x,{pct_hist:pl.hist}):x;});
+  _invAudit('old_investor_edit','old',id,{note:'تصحيح تعارض النسبة — سجل النسبة اتطابق مع النسبة المسجّلة',before:before,after:{pct:i.profit_share_pct,hist:pl.hist}});
+  await persist();closeModal();renderAccounting();
+  showToast('✅ اتصحّحت النسبة — '+(+i.profit_share_pct||0)+'%','#16a34a');
+}
 function _oiPctHistSorted(i){return (i.pct_hist||[]).slice().sort(function(a,b){return String(a.from||'')<String(b.from||'')?-1:String(a.from||'')>String(b.from||'')?1:0;});}
 function _oiPctAt(i,date){
   var h=_oiPctHistSorted(i);if(!h.length)return +i.profit_share_pct||0;
@@ -34974,9 +35367,9 @@ function _oiPctForPeriod(i,from,to){
   to=String(to||today()).slice(0,10);from=from?String(from).slice(0,10):'';
   if(!from||from>=to)return _oiPctAt(i,to);
   var days=_pmDiff(from,to)+1;if(!(days>0))return _oiPctAt(i,to);
-  if(days>2000)from=new Date(Date.parse(to+'T00:00:00')-1999*864e5).toISOString().slice(0,10),days=2000;
-  var acc=0,t=Date.parse(from+'T00:00:00');
-  for(var k=0;k<days;k++){var d=new Date(t+k*864e5).toISOString().slice(0,10);acc+=_oiPctAt(i,d);}
+  if(days>2000)from=_addDaysLocal(to,-1999),days=2000; // ⚠️ v419 — تاريخ محلي (toISOString كان بيرجّع اليوم اللي قبله في القاهرة)
+  var acc=0;
+  for(var k=0;k<days;k++){var d=_addDaysLocal(from,k);acc+=_oiPctAt(i,d);} // ⚠️ v419 — كانت الأيام بتتزحزح يوم لورا (UTC) فآخر يوم في الفترة ما كانش بيتحسب بنسبته
   return Math.round(acc/days*1000)/1000;
 }
 function _oiPctHistHtml(inv){
@@ -35070,20 +35463,10 @@ function openProfitCycleModal(){
     '<div style="background:#f8fafc;border-radius:10px;padding:10px 12px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between">'+
     '<span style="font-size:13px;font-weight:700;color:#374151">وزّع على المستثمرين في الدورة دي؟</span>'+
     '<label style="display:flex;align-items:center;gap:6px;cursor:pointer">'+
-    '<input type="checkbox" id="pc-include-investors" checked onchange="previewProfitCycle()" style="width:18px;height:18px">'+
+    '<input type="checkbox" id="pc-include-investors" checked onchange="_pcRefreshPctBox();previewProfitCycle()" style="width:18px;height:18px">'+
     '</label></div>'+
 
-    // نسب الشركاء
-    '<div style="background:#f8fafc;border-radius:10px;padding:10px 12px;margin-bottom:12px">'+
-    '<div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px">توزيع النسب</div>'+
-    '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;padding-bottom:5px;border-bottom:1px solid #e2e8f0">'+
-    '<span>أنت (صاحب المشروع)</span>'+
-    '<b style="color:#2563eb">'+_pctTxt(100-activeInv.reduce(function(s,i){return s+i.profit_share_pct;},0))+'</b></div>'+
-    activeInv.map(function(i){
-      return '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">'+
-        '<span>'+esc(i.name)+'</span><b style="color:#7c3aed">'+_pctTxt(i.profit_share_pct)+'</b></div>';
-    }).join('')+
-    '</div>'+
+    '<div id="pc-pct-box">'+_pcPctBoxHtml(activeInv,null)+'</div>'+
 
     fld('pc-owner-draw','كام هتسحب من حصتك؟ (ج)','number','0')+
 
@@ -35117,6 +35500,15 @@ function _pcRangeNow(){
   return _periodToRange(_pcPeriod);
 }
 // دورات توزيع متداخلة مع الفترة دي (لمنع حساب نفس الربح مرتين)
+// ⚠️ v422 — المخصوم من دورة متداخلة = نصيب الجزء المتداخل بس (بنسبة ربحه من ربح فترة الدورة)، مش ربحها كله
+function _pcOverlapPart(c,pr){
+  var g=+c.gross_profit||0,cf=c.date_from||'',ct=c.date_to||'';
+  var f=cf>(pr.from||'')?cf:(pr.from||''),t=(pr.to&&(!ct||pr.to<ct))?pr.to:ct;
+  if(f===cf&&t===ct)return g;
+  var whole=_pcRawProfit({from:cf,to:ct});
+  if(whole<=0)return g;
+  return Math.round(g*Math.min(1,_pcRawProfit({from:f,to:t})/whole));
+}
 function _pcOverlapping(pr){
   var a=pr.from||'0000-01-01',b=pr.to||'9999-12-31';
   return (DB.accounts.profit_cycles||[]).filter(function(c){
@@ -35157,6 +35549,7 @@ function _updatePcProfitBox(){
   if(_pcPeriod.mode==='custom'){_pcPeriod.from=_pcPeriod.from||today();_pcPeriod.to=_pcPeriod.to||today();}
   var filterEl=document.getElementById('pc-period-filter');
   if(filterEl)filterEl.innerHTML=renderPeriodFilterHTML('_pcPeriod','_updatePcProfitBox');
+  try{_pcRefreshPctBox();}catch(_ePB){} // ⚠️ v419 — النسب المطبّقة على الفترة
   var r=_periodToRange(_pcPeriod);
   var ps=DB.sales.filter(function(s){return(!r.from||s.date>=r.from)&&(!r.to||s.date<=r.to);});
   var pe=DB.expenses.filter(function(e){return(!r.from||e.date>=r.from)&&(!r.to||e.date<=r.to);});
@@ -35186,7 +35579,7 @@ function _updatePcProfitBox(){
   }
   var rawProfit=_pcRawProfit(r); // ⚠️ v352 — نفس المعادلة القديمة بالظبط لكن في دالة واحدة (بتستخدمها كمان حسبة نصيب الشريك من تاريخ الإيداع)
   // ⚠️ v299 — الفترة اللي اتوزّع منها قبل كده (حتى لو بالنهارده) كانت بترجّع نفس الربح كأنه ما اتوزّعش. بنخصم اللي اتوزّع في الفترات المتداخلة
-  var _distDeduct=_pcOverlapping(r).reduce(function(s,c){return s+(+c.gross_profit||0);},0);
+  var _distDeduct=_pcOverlapping(r).reduce(function(s,c){return s+_pcOverlapPart(c,r);},0);
   var suggestedProfit=Math.max(0,rawProfit-_distDeduct);
   var box=document.getElementById('pc-profit-box');
   if(box)box.innerHTML='<div style="background:#f0fdf4;border-radius:10px;padding:10px 12px;margin-bottom:12px">'+
@@ -35274,6 +35667,22 @@ async function saveProfitCycle(skipOverlap){
   if(pr.from&&pr.to&&pr.from>pr.to)return showToast('⚠️ بداية الفترة بعد نهايتها','#dc2626');
   var _gpR=_pcGoodsPayouts(); // ⚠️ v333 — دفع مستثمري البضاعة: يتفحص قبل أي تعديل
   if(_gpR.bad)return showToast('⛔ دفع مستثمري البضاعة أكبر من المتاح: '+_gpR.bad,'#dc2626');
+  // ⚠️ v422 — رقم ربح مختلف عن المحسوب = سبب إلزامي (قبل أي تعديل على البيانات)
+  var _auto=Math.max(0,_pcRawProfit(pr)-_pcOverlapping(pr).reduce(function(s,c){return s+_pcOverlapPart(c,pr);},0));
+  var _prev=_pcEditId?(DB.accounts.profit_cycles||[]).find(function(c){return c.id===_pcEditId;}):null;
+  var _same=_prev&&+_prev.gross_profit===profit,_why='';
+  if(_same){_why=_prev.adj_reason||'';_auto=_prev.profit_auto!=null?_prev.profit_auto:null;}
+  else if(profit!==_auto){
+    var _in=document.getElementById('pc-adj-reason');
+    if(!_in){
+      _in=document.createElement('input');_in.id='pc-adj-reason';
+      _in.style.cssText='width:100%;box-sizing:border-box;padding:10px;border:2px solid #ea580c;border-radius:10px;margin:6px 0;font-family:inherit';
+      var _pi=document.getElementById('pc-profit');_pi.parentNode.insertBefore(_in,_pi.nextSibling);
+    }
+    _in.placeholder='سبب تعديل الربح (المحسوب '+_auto+' ج)';
+    _why=_in.value.trim();
+    if(!_why){_in.focus();return showToast('⚠️ اكتب سبب تعديل الربح — المحسوب '+fmt(_auto),'#dc2626');}
+  }
   if(skipOverlap!==true){
     var _ovl=_pcOverlapping(pr);
     if(_ovl.length){
@@ -35333,6 +35742,10 @@ async function saveProfitCycle(skipOverlap){
   // ⚠️ v329 — نصيب مستثمري البضاعة اللي اتخصم قبل التوزيع بيتسجّل في الدورة
   var _gsSales=(DB.sales||[]).filter(function(sx){return(!pr.from||sx.date>=pr.from)&&(!pr.to||sx.date<=pr.to);}),_gs=_invSalesShare(_gsSales);
   var _gsDeduct=_invExclOn()?_gs.share:0,_gsList=_invExclOn()?Object.keys(_gs.byInv).map(function(k){return {investor_id:k,name:_gs.byInv[k].name,amount:_gs.byInv[k].share};}):[];
+  // ⚠️ v421 — توزيع أرباح لمستثمر عقده مش معتمد: استثناء موثّق بس
+  var _gateIds={};
+  for(var _gi=0;_gi<_gsList.length;_gi++){var _gv=_invById(_gsList[_gi].investor_id);if(_gv&&_gsList[_gi].amount>0&&!_gateIds[_gv.id]){_gateIds[_gv.id]=1;if(!_invContractGate(_gv,'توزيع أرباح'))return;}}
+  for(var _gj=0;_gj<distributions.length;_gj++){var _go=(typeof _ocFind==='function')?_ocFind(distributions[_gj].investor_id):null;if(_go&&distributions[_gj].amount>0&&!_gateIds[_go.id]){_gateIds[_go.id]=1;if(!_invContractGate(_go,'توزيع أرباح'))return;}}
   // حفظ الدورة
   // (الفترة اتحسبت فوق في pr)
   var _cycId=genId();
@@ -35343,6 +35756,7 @@ async function saveProfitCycle(skipOverlap){
     date_to:pr.to||today(),
     date_created:distDate,
     gross_profit:profit,
+    profit_auto:_auto,adj_reason:_why, // ⚠️ v422
     owner_share:ownerShare,
     owner_draw:actualDraw,
     goods_deduct:_gsDeduct,
@@ -35362,10 +35776,10 @@ async function saveProfitCycle(skipOverlap){
   if(_editOld){ // ⚠️ v306 — تعديل: الدورة القديمة اتشالت والجديدة اتضافت في نفس العملية (persist واحد تحت)
     cycle.edited_from=_editOld.id;cycle.edited_at=new Date().toISOString();
     _invTomb('profit_cycles',_editOld.id);
-    _invAudit('profit_cycle_edit','old',cycle.id,{old:_editOld,gross_old:_editOld.gross_profit,gross:cycle.gross_profit,date:cycle.date_created});
+    _invAudit('profit_cycle_edit','old',cycle.id,{old:_editOld,gross_old:_editOld.gross_profit,gross:cycle.gross_profit,profit_auto:cycle.profit_auto,reason:cycle.adj_reason,date:cycle.date_created});
     _pcEditId=null;
   }else{
-    _invAudit('profit_cycle_create','old',cycle.id,{gross:cycle.gross_profit,owner_share:cycle.owner_share,investors:distributions.map(function(d){return {id:d.investor_id,amount:d.amount};}),date:cycle.date_created});
+    _invAudit('profit_cycle_create','old',cycle.id,{gross:cycle.gross_profit,profit_auto:cycle.profit_auto,reason:cycle.adj_reason,owner_share:cycle.owner_share,investors:distributions.map(function(d){return {id:d.investor_id,amount:d.amount};}),date:cycle.date_created});
   }
 
   // ⚠️ v117 — بدل ما نضيف يدوي فوق القيمة الحالية (اللي ممكن تنحرف مع الوقت لو حصل أي خطأ
@@ -36607,7 +37021,7 @@ function __pjRenderList(){
     return true;
   });
   if(!rows.length){ box.innerHTML='<div style="text-align:center;color:#94a3b8;padding:26px 0;font-size:13px">'+(__pjSt.loaded?'مفيش أوامر شغل هنا':'')+'</div>'; return; }
-  var today=new Date().toISOString().slice(0,10);
+  var today=localISO_(new Date()); // ⚠️ v419 — تاريخ محلي
   box.innerHTML=rows.map(function(r){
     var late=r.due_date&&__pjOpenStage(r)&&r.due_date<today;
     return '<div class="card pj-card" data-pj="'+r.id+'" onclick="__pjOpen(\''+r.id+'\')" style="cursor:pointer">'+
@@ -37165,7 +37579,7 @@ async function renderPrintQuotes(){
     return '<div class="card qt-card" data-qt="'+q.id+'" onclick="__qtOpen(\''+q.id+'\')" style="margin-bottom:8px;cursor:pointer"><div style="display:flex;justify-content:space-between"><b>'+esc(q.code)+'</b><span style="font-size:11px;background:#f1f5f9;border-radius:6px;padding:2px 8px;font-weight:700">'+stl+'</span></div><div style="font-size:13px;margin-top:4px;color:#334155">'+esc(q.description)+(q.machine_id?' — '+esc(__pMName(q.machine_id,ms)):'')+'</div><div style="margin-top:6px;font-size:13px"><b>'+fmt(q.price)+'</b>'+(showCost&&q.cost_snapshot!=null?' <span style="color:#64748b;font-size:11px">(تكلفة '+fmt(q.cost_snapshot)+')</span>':'')+'</div></div>'; }).join(''):__pEmpty('مفيش عروض أسعار'));
 }
 async function __qtForm(){
-  if(!__pCan('quotes_print','can_insert')){ __permDeny('quotes_print','can_insert'); return; } var ms=await __pMachines(true), due=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+  if(!__pCan('quotes_print','can_insert')){ __permDeny('quotes_print','can_insert'); return; } var ms=await __pMachines(true), due=localISO_(new Date(Date.now()+7*864e5)); // ⚠️ v419 — تاريخ محلي
   var h=fld('qt-desc','وصف الشغل','text','','مثال: ٢٠٠ نسخة ملزمة',true)+(__pHide('jobs_print','customer_name')?'':fld('qt-cust','اسم العميل','text','',''))+__pSel('qt-machine','الماكينة',[['','—']].concat(ms.map(function(m){return [m.id,m.name];})),'')+fld('qt-pages','عدد الصفحات','number','','0',true)+__pSel('qt-sides','الوجوه',[['1','وش واحد'],['2','وشّين']],'1')+
     '<div style="display:flex;gap:8px;align-items:flex-end"><div style="flex:1">'+fld('qt-price','السعر','number','','0')+'</div><button class="btn btn-outline" id="qt-calc" style="margin-bottom:12px" onclick="__qtCalc()">🧮 احسب</button></div>'+fld('qt-valid','صالح لحد','date',due,'')+'<button class="btn btn-primary btn-full" id="qt-save" onclick="__qtSave()">💾 حفظ العرض</button>';
   document.getElementById('modal-title').textContent='➕ عرض سعر'; document.getElementById('modal-body').innerHTML=h; openModal();
@@ -37861,7 +38275,7 @@ function _tbState(){
   if(!s.items||typeof s.items!=='object')s.items={};
   if(!s.sel||_TB_DHIKR.indexOf(s.sel)<0&&!s.items[s.sel])s.sel=_TB_DHIKR[0];
   if(s.vib===undefined)s.vib=true;
-  var d=new Date().toISOString().slice(0,10);
+  var d=localISO_(new Date()); // ⚠️ v419 — العدّاد اليومي بيتصفّر منتصف الليل بتوقيتك مش UTC
   if(s.day!==d){s.day=d;s.today=0;}
   return s;
 }
@@ -38068,14 +38482,14 @@ function _goAccExpenses(){
       var last=localStorage.getItem('mc8_last_server_backup'); try{ last=JSON.parse(last); }catch(e){}
       if(daysSince(last)<DAYS) return false;
       var snooze=localStorage.getItem('mc8_bk_remind_day');
-      if(snooze===new Date().toISOString().slice(0,10)) return false;
+      if(snooze===localISO_(new Date())) return false;
       return true;
     }catch(e){ return false; }
   }
   window.__bkRemindShould=shouldRemind;
   window.__bkRemindHide=function(snooze){
     var el=document.getElementById('bk-remind'); if(el) el.remove();
-    if(snooze){ try{ localStorage.setItem('mc8_bk_remind_day',new Date().toISOString().slice(0,10)); }catch(e){} }
+    if(snooze){ try{ localStorage.setItem('mc8_bk_remind_day',localISO_(new Date())); }catch(e){} }
   };
   window.__bkRemindNow=function(){ window.__bkRemindHide(true); try{ exportServerBackup(); }catch(e){} };
   window.__bkRemindShow=function(){
@@ -38113,7 +38527,7 @@ var SCHEMA_EXPECTED=2; // ⚠️ بيتعدّل أوتوماتيك من release.
     el.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#991b1b;margin-bottom:8px">🧬 '+msg+'</div><button type="button" onclick="__schemaWarnHide(true)" style="border:1.5px solid #e2e8f0;background:#fff;color:#64748b;border-radius:10px;padding:7px 14px;font-family:inherit;font-weight:800;font-size:12px">تمام، فاهم</button>';
     document.body.appendChild(el);
   }
-  window.__schemaWarnHide=function(snooze){var e=document.getElementById('schema-warn');if(e)e.remove();if(snooze){try{localStorage.setItem('mc8_schema_warn_day',new Date().toISOString().slice(0,10));}catch(x){}}};
+  window.__schemaWarnHide=function(snooze){var e=document.getElementById('schema-warn');if(e)e.remove();if(snooze){try{localStorage.setItem('mc8_schema_warn_day',localISO_(new Date()));}catch(x){}}};
   // نتيجة الفحص: {ok:true} أو {ok:false,msg}. بتتفصل عن العرض عشان تتختبر.
   window.__schemaCheck=async function(){
     try{
@@ -38136,7 +38550,7 @@ var SCHEMA_EXPECTED=2; // ⚠️ بيتعدّل أوتوماتيك من release.
     clearInterval(iv);
     setTimeout(async function(){
       try{
-        if(localStorage.getItem('mc8_schema_warn_day')===new Date().toISOString().slice(0,10))return;
+        if(localStorage.getItem('mc8_schema_warn_day')===localISO_(new Date()))return;
         var r=await window.__schemaCheck();
         if(r&&r.ok===false)show(r.msg);
       }catch(e){}
