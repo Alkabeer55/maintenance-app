@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v428</title>
+<title>مركز الصيانة v430</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v428 — ٨ رجب ١٤٤٨ هـ";
+});var BUILD_STAMP="v430 — ٨ رجب ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -217,6 +217,8 @@ document.addEventListener('DOMContentLoaded',function(){
         ط) ⚠️ v348 — دمج الأصناف (execMergeProducts): إعادة الربط بتعدّي على __mergeCollect (أي productId/product_id في الجداول المذكورة في __MERGE_REF_COLS + settings.bundles) — ممنوع ترجع لحلقات يدوية لكل جدول.
            أي جدول/بلوب جديد بيخزّن مرجع لصنف لازم يتضاف في __MERGE_REF_COLS. الدمج ممنوع لو صنف أمانة أو مربوط بدفعة مستثمر. «تراجع آخر دمج» (undoLastMerge) نقطته في localStorage على نفس الجهاز بس.
            البحث في الفاتورة بيدوّر في aliases كمان (الأسماء اللي اتحفظت من الدمج).
+    54) ⚠️ v430 — سجل الخصومات (_invDiscLogRows) بيتحسب من الفواتير بنفس معادلة _invBatchStats/_invSalesShare؛ أي تغيير في معادلة الخصم لازم يتغيّر هنا كمان (اختبار tests/t_v430.py بيقارنهم). عمود «نصيبه» في تبويب المبيعات لازم يطرح r.dsc.
+    53) ⚠️ v429 — (١) أي نافذة فرعية من صفحة المستثمر لازم تنادي _ivSub() عشان تقفيلها ترجّع لصفحة المستثمر. (٢) الخصم مع المستثمرين = إعداد DB.settings.invDiscountHist بتاريخ سريان (_invDiscPolAt) في _invBatchStats و_invSalesShare مع بعض — ممنوع حساب نصيب مستثمر من مسار واحد بس. (٣) تبويبات الحسابات سطر واحد بتمرير أفقي. ⚠️ مستني: شاشات المستثمرين لازم تتطابق مع بند ٣٧ (شريط أرقام واحد + 📅 نافذة + ⋮).
     52) ⚠️ v427 — الميزانية: رأس مال مستثمر البضاعة التزام (batchInvCapital) مش حقوق ملكية؛ مجموع الخصوم لازم = اللي مستحق للمستثمر (T.owed) لما مفيش مديونية موردين. اختبار tests/t_v427.py.
     51) ⚠️ v422 — دورة التوزيع: المخصوم من دورة متداخلة = _pcOverlapPart بس (ممنوع gross_profit كله)، وأي ربح مختلف عن المحسوب لازم سبب محفوظ (adj_reason). اختبار tests/t_v422.py.
     50) ⚠️ v421 — محاسبة مستثمر البضاعة (قرارات صاحب المشروع):
@@ -242,7 +244,7 @@ document.addEventListener('DOMContentLoaded',function(){
         أ) الصنف اللي اتشرى من مشترى واحد بس (واتولد منه) وكل كميته في المخزن من نفس المشترى: تكلفته = سعر المشترى الجديد (+ نصيب المصاريف للوحدة) مباشرة. ممنوع تطبّق «الفرق» على تكلفة ممكن تكون منحرفة (السبب الجذري: ١٠٠٠ ← ٩٤٠ ← ٨٨٠ ← ٧٨٠ بدل ١٢٠٠). الأصناف متعددة المشتريات بتفضل بالفرق (متوسط مرجّح) — _purchOnlySource هو الشرط.
         ب) صنف مباع (كمية ٠) وسعر مشتراه اتعدّل: التكلفة ما بتتغيّرش (قاعدة v356). وبعد ما الكمية ترجع (تعديل/حذف فاتورة، مرتجع) بيتعرض على المالك تصحيح التكلفة (__costDriftAfterRestock → __costDriftOffer). مفيش تصحيح صامت أبدًا — دايمًا تأكيد بالأرقام.
         ج) __costDriftList قراءة بس. __costDriftApply بيسجّل «cost_heal» في سجل المراجعة (inv_audit). الفحص التلقائي بعد فتح التطبيق للمالك: مرة في اليوم، وبحد أقصى مرتين لنفس الحالة (LS mc8_costdrift_seen) عشان تكلفة مقصودة ما تزعجش.
-        د) ربح المستثمر بيتحسب من buyPrice سطر الفاتورة (= تكلفة المخزن وقت البيع) مش من تكلفة الدفعة (bi.cost بتحدد رأس المال المسترد بس). فانحراف تكلفة المخزن بيغيّر نصيب المستثمر مباشرة (ربح ٢٠٠٠ صح ← ٢٤٢٠ بالمنحرفة).
+    د) ⚠️ اتعدّل في v421 (قرار صاحب المشروع): ربح المستثمر بيتحسب من تكلفة الدفعة (_invLineCost: الدفعة أولًا، سطر الفاتورة احتياطي) — انحراف تكلفة المخزن ما بيغيّرش نصيبه. ممنوع الرجوع للقاعدة القديمة.
         هـ) فاتورة اتشالت كل أصنافها/خدماتها وفيها مدفوع: saveSale بيسأل الأول (window.__saleEmptyOk) — كانت بتتحفظ فاضية بإجمالي = المدفوع وتزوّد الإيراد والكاش من غير بيع. الفاتورة اللي كانت أصلًا «دفعة بدون بيع» بتتعدّل عادي.
         و) اختبار: tests/t_v417.py (٢٤ فحص). أي تعديل في _purchCostPlan أو _purchOnlySource لازم يعدّي سيناريو سخان ١٠٠٠ ← ١٣٦٠ ← ١٣٠٠ ← ١٣٦٠ ← ١٣٠٠ ← ١٢٠٠.
     45) ⚠️ v398–v401 — قرارات المصروفات والسبحة (من صاحب المشروع، وبتسبق بند 37-ج في المصروفات بس):
@@ -263,6 +265,8 @@ document.addEventListener('DOMContentLoaded',function(){
         الهامش = بعد الخصم (_anSaleF) وبالفصل قطع/خدمات، وأي بند من غير سعر تكلفة بيتحذّر منه. نصيب الشريك في دورة التوزيع = _pcPartnerShare بس (رد رأس المال + الدخول في نص الفترة)، ممنوع Math.round(profit*pct/100) مباشرة.
 ============================================================ */
 /* ===== سجل التعديلات (Changelog) =====
+v430: [📒 سجل الخصومات مع المستثمرين (من الإعدادات ← ⚖️ ومن تبويب المبيعات في صفحة المستثمر) + علامة 🏷️ خصم على صفوف المبيعات + إصلاح عمود «نصيبه» في المبيعات مع طريقة «على المستثمر». ⚠️ لازم يفضلوا.]
+v429: [(١) تبويبات الحسابات سطر واحد • (٢) الرجوع لصفحة المستثمر بعد أي نافذة فرعية (_ivSub) • (٣) الإعدادات ← ⚖️ طريقة الخصم مع المستثمرين (بالنسبة/على المستثمر/على صاحب المشروع) بتاريخ سريان • (٤) تصحيح بند ٤٦-د القديم في الدستور. ⚠️ لازم يفضلوا.]
 v428: [🧹 تبسيط شاشة الحسابات: فلتر الفترة المشترك أصغر (مخصّص: من/إلى/تطبيق في سطر)، سطر «الفترة المعروضة» المكرر اتشال، ومفيش «حدّد الفترة»؛ اتشال عنوان «الحسابات» المكرر؛ تبويب «المستثمرون» الفرعي بقى «القائمة». ⚠️ UI بس، مفيش أي حساب اتغيّر.]
 v427: [🏛️ الميزانية: رأس مال مستثمر البضاعة (batchInvCapital) بقى التزام مش حقوق ملكية، وصف جديد في الخصوم. الشركاء لسه حقوق ملكية (invCapital). التوازن (diff) ثابت. ⚠️ لازم يفضل التزام.]
 v426: [💰 صفحة المستثمر: زرار «توزيع أرباح» (كاش / إعادة استثمار غير نقدية reinv:true / سيبها) + فلتر تاريخ (_ivPeriod) في تبويبي المبيعات والكشف (بيفلتر العرض بس). ⚠️ إعادة الاستثمار = سحب أرباح + إيداع بنفس المبلغ، ممنوع تتسجل كاش.]
@@ -2361,6 +2365,7 @@ body.ls-compact #purchases-list .card.lc-open .lc-x.lc-f{display:flex!important}
 .payment-method-btn.active{border-color:#2563eb;background:#dbeafe;color:#1e40af}
 .payment-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
 .date-filter{display:flex;gap:5px;margin-bottom:8px}
+#screen-accounting .acc-tab{flex:0 0 auto;white-space:nowrap} /* v429: سطر واحد */
 .df-btn{flex:1;padding:6px 4px;border:2px solid #e2e8f0;border-radius:9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;background:#fff;color:#64748b;text-align:center}
 .df-btn.active{border-color:#2563eb;background:#dbeafe;color:#1e40af}
 .period-stat{flex:1;background:#fff;border-radius:12px;padding:12px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
@@ -6297,7 +6302,7 @@ async function __pushBlobSafe(id){
     <div id="screen-ledger" class="screen"></div>
 
     <div id="screen-accounting" class="screen">
-      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
+      <div style="display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-bottom:12px">
         <button id="acc-tab-overview" class="acc-tab tab active" onclick="switchAccTab('overview',this)">نظرة عامة</button>
         <button id="acc-tab-capital" class="acc-tab tab" onclick="switchAccTab('capital',this)">💰 رأس المال</button>
         <button id="acc-tab-assets" class="acc-tab tab" onclick="switchAccTab('assets',this)">🏢 أصول</button>
@@ -6384,7 +6389,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=428;
+var APP_VERSION=430;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -20865,6 +20870,70 @@ function openInvCostDiffReport(){
   openModal();
 }
 function _invLineCost(it,bi){var bc=bi?+bi.cost:0;if(bc>0)return bc;return +(it&&(it.buyPrice||it.buy_price))||0;}
+// ⚠️ v429 — سياسة الخصم مع المستثمرين (الإعدادات ← ⚖️): prop = الخصم بالنسبة (الافتراضي) • investor = المستثمر يتحمّل خصم قطعته كله من نصيبه • owner = صاحب المشروع يتحمّله. بتاريخ سريان (مفيش أثر رجعي): DB.settings.invDiscountHist
+function _invDiscPolAt(d){var h=(DB.settings&&DB.settings.invDiscountHist)||[],p='prop';h.forEach(function(x){if(x.from<=(d||''))p=x.policy;});return p;}
+// ⚠️ v430 — سجل الخصومات مع المستثمرين (قراءة فقط، بيتحسب من الفواتير نفسها فمفيش احتمال يختلف عن الأرقام الفعلية)
+var _idlPeriod=_makePeriodState(),_idlInv='';
+function _invSaleDiscTag(id){var s=(DB.sales||[]).find(function(x){return x.id===id;});return s&&(+s.discount||0)>0?' <span style="font-size:9px;background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 5px">🏷️ خصم '+fmt(+s.discount)+'</span>':'';}
+function _invDiscLogRows(invId){
+  var bm={},out=[],r2=function(x){return Math.round(x*100)/100;};_invBatches().forEach(function(b){bm[b.id]=b;});
+  (DB.sales||[]).forEach(function(s){
+    var sub=(s.items||[]).reduce(function(t,i){return t+(i.qty||0)*(i.price||0);},0),disc=+s.discount||0;
+    if(!(sub>0&&disc>0))return;
+    var f=Math.max(0,sub-disc)/sub,pol=_invDiscPolAt(s.date),m={};
+    (s.items||[]).forEach(function(it){
+      var b=it.inv_batch&&bm[it.inv_batch];if(!b)return;var inv=_invById(b.investor_id);if(!inv||(invId&&inv.id!==invId))return;
+      var bi=(b.items||[]).find(function(x){return x.productId===it.productId;}),uc=_invLineCost(it,bi),q=it.qty||0,full=q*(it.price||0),dI=full*(1-f),pct=_invPctAt(b,s.date);
+      var shOf=function(p){var pr=(p==='prop'?full*f:full)-q*uc,sh=pr*pct/100-(p==='investor'?dI:0);if(pr<0&&q>0){var lr=_invLossRule(inv);if(lr==='investor')sh=pr;else if(lr==='owner')sh=0;}return sh;};
+      var o=m[inv.id]||(m[inv.id]={inv:inv.name,dI:0,ap:0,base:0});o.dI+=dI;o.ap+=shOf(pol);o.base+=shOf('prop');
+    });
+    Object.keys(m).forEach(function(k){var o=m[k];out.push({date:s.date,sale:s.id,customer:s.customer||'',disc:disc,inv:o.inv,dI:r2(o.dI),pol:pol,share:r2(o.ap),diff:r2(o.ap-o.base)});});
+  });
+  out.sort(function(a,b){return (b.date||'')>(a.date||'')?1:-1;});return out;
+}
+function _invDiscLogRender(){
+  var rg=_periodToRange(_idlPeriod),rows=_invDiscLogRows(_idlInv).filter(function(r){return (!rg.from||r.date>=rg.from)&&(!rg.to||r.date<=rg.to);}),r2=function(x){return Math.round(x*100)/100;};
+  var tD=r2(rows.reduce(function(t,r){return t+r.dI;},0)),tS=r2(rows.reduce(function(t,r){return t+r.share;},0)),tF=r2(rows.reduce(function(t,r){return t+r.diff;},0)),sg=function(x){return (x>0?'+':x<0?'−':'')+fmt(Math.abs(x));};
+  var inv=_idlInv?_invById(_idlInv):null;
+  document.getElementById('modal-title').textContent='📒 سجل الخصومات'+(inv?' — '+inv.name:' مع المستثمرين');
+  document.getElementById('modal-body').innerHTML=
+    renderPeriodFilterHTML('_idlPeriod','_invDiscLogRender')+
+    '<div style="background:#f1f5f9;border-radius:11px;padding:9px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.9">'+rows.length+' فاتورة • خصم على قطع المستثمرين <b>'+fmt(tD)+'</b> • نصيبهم <b>'+fmt(tS)+'</b><br>أثر الطريقة المطبّقة عن «بالنسبة»: عليهم <b style="color:'+(tF<0?'#dc2626':'#15803d')+'">'+sg(tF)+'</b> • عليك <b style="color:'+(tF>0?'#dc2626':'#15803d')+'">'+sg(-tF)+'</b></div>'+
+    (rows.length?rows.map(function(r){return '<div style="display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px;margin-bottom:6px"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:800">'+esc(fmtDate(r.date))+' — '+esc(r.customer||'بدون اسم')+'</div><div style="font-size:11px;color:#64748b">'+esc(r.inv)+' • خصم '+fmt(+r.disc)+' (على قطعه '+fmt(r.dI)+') • '+__INVD[r.pol][0]+'</div></div><div style="text-align:center"><div style="font-size:10px;color:#64748b">نصيبه</div><b style="font-size:14px">'+fmt(r.share)+'</b>'+(r.diff?'<div style="font-size:10px;color:'+(r.diff<0?'#dc2626':'#15803d')+'">'+sg(r.diff)+' عن بالنسبة</div>':'')+'</div></div>';}).join(''):'<div style="text-align:center;color:#64748b;padding:18px 0">مفيش فواتير فيها خصم على قطع مستثمرين في الفترة دي</div>')+
+    '<div style="font-size:10.5px;color:#64748b;margin-top:6px;line-height:1.8">الأرقام بتتحسب من الفواتير نفسها بنفس معادلة الكشف وتوزيع الأرباح. «الفرق عن بالنسبة» بيتصفّر لو الطريقة بالنسبة.</div>'+
+    '<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">تمام</button></div>';
+}
+function openInvDiscLog(invId){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  _idlInv=invId||'';_idlPeriod=_makePeriodState();_invDiscLogRender();openModal();if(_idlInv)_ivSub(); // بعد openModal عشان ما يمسحش الرجوع
+}
+var __INVD={"prop": ["⚖️ بالنسبة (الافتراضي)", "الخصم بيتوزّع على كل قطعة بنسبة سعرها، وربح المستثمر بيتحسب بعد خصم نصيب قطعته، وبعدين بيتقسم بنسبة العقد. المستثمر بيتحمل من الخصم بقدر نسبته من الربح.", "مثال: فاتورة فيها قطعة مستثمر (٢٠٠، تكلفتها ١٠٠) وقطعتك (٢٠٠، تكلفتها ١٠٠)، خصم ٤٠، عقد ٥٠٪ ← نصيبه ٤٠ ونصيبك ١٢٠.", "الأعدل لو العقد ٥٠/٥٠ والخصم قرار تجاري مشترك."], "investor": ["👤 على المستثمر كله", "المستثمر بيتحمل خصم قطعته كاملًا من نصيبه، وإنت بتاخد نسبتك من الربح قبل الخصم.", "نفس المثال ← نصيبه ٣٠ (٥٠ − ٢٠) ونصيبك ١٣٠.", "⚠️ قاسي على المستثمر: لو خصم قطعته أكبر من نصيبه نصيبه بيبقى بالسالب (أرباحه المتبقية بتنزل تحت صفر وبتتخصم من أرباحه الجاية). لازم يكون مكتوب وموافق عليه في العقد."], "owner": ["🏪 على صاحب المشروع كله", "المستثمر بياخد نصيبه من الربح كأن مفيش خصم على قطعته، وإنت اللي بتتحمل الخصم كله.", "نفس المثال ← نصيبه ٥٠ ونصيبك ١١٠.", "⚠️ بيقلل ربحك إنت. الخصومات الكبيرة ممكن تقلل ربحك أو تعمل خسارة عليك."]};
+function __invDiscSettingsHtml(){
+  var h=(DB.settings&&DB.settings.invDiscountHist)||[],cur=_invDiscPolAt(today());
+  return __settingsSectionHeader('⚖️ طريقة الخصم مع المستثمرين')+
+    '<div style="font-size:12px;color:#334155;margin-bottom:8px">الحالية: <b>'+__INVD[cur][0]+'</b>'+(h.length?' • آخر تغيير يسري من '+fmtDate(h[h.length-1].from):'')+'</div>'+
+    '<select id="invd-pol" onchange="document.getElementById(\'invd-desc\').innerHTML=__invdDesc(this.value)" style="width:100%;padding:10px;border:2px solid #e2e8f0;border-radius:10px;font-family:inherit;margin-bottom:8px">'+
+    Object.keys(__INVD).map(function(k){return '<option value="'+k+'"'+(k===cur?' selected':'')+'>'+__INVD[k][0]+'</option>';}).join('')+'</select>'+
+    '<div id="invd-desc">'+__invdDesc(cur)+'</div>'+
+    dateField('invd-from','يسري من تاريخ',today())+
+    '<div style="font-size:11px;color:#b45309;background:#fef3c7;border-radius:9px;padding:8px;margin:8px 0">⚠️ بيسري على الفواتير من التاريخ ده وبعده بس، والقديمة والدورات المحفوظة ما بتتغيّرش. ما بيغطّيش «الخصم عند السداد» (لسه مش موجود). راجع العقد مع المستثمر ومحاسبك قبل التغيير.</div>'+
+    '<button class="settings-btn success" onclick="__runOnce(this,saveInvDiscountPolicy)">💾 حفظ طريقة الخصم</button>'+
+    '<button class="settings-btn" style="margin-top:8px" onclick="openInvDiscLog()">📒 سجل الخصومات مع المستثمرين</button>';
+}
+function __invdDesc(k){var d=__INVD[k];return '<div style="font-size:12px;line-height:1.7;background:#f1f5f9;border-radius:10px;padding:10px"><div>'+d[1]+'</div><div style="margin-top:6px;color:#0f172a">'+d[2]+'</div><div style="margin-top:6px;color:#475569">'+d[3]+'</div></div>';}
+async function saveInvDiscountPolicy(){
+  if(!window.__isOwner)return showToast('⚠️ للمالك فقط','#dc2626');
+  var pol=v('invd-pol'),from=v('invd-from')||today();
+  if(!__INVD[pol])return;
+  if(_invGuard(from))return;
+  var ok=await new Promise(function(r){confirmAction('هتغيّر طريقة الخصم لـ«'+__INVD[pol][0]+'» من '+fmtDate(from)+'. نصيب المستثمرين في الفواتير من التاريخ ده هيتحسب بالطريقة الجديدة. نسخة احتياطية هتتاخد الأول. تكمل؟',function(){r(true);});setTimeout(function(){r(false);},60000);});
+  if(!ok)return;
+  _invBackup('قبل تغيير طريقة الخصم');
+  DB.settings=DB.settings||{};var h=(DB.settings.invDiscountHist||[]).filter(function(x){return x.from!==from;});
+  h.push({from:from,policy:pol});h.sort(function(a,b){return a.from<b.from?-1:1;});DB.settings.invDiscountHist=h;
+  _invAudit('disc_policy','settings','invDiscount',{policy:pol,from:from});
+  await persist();showToast('✅ اتحفظت طريقة الخصم','#16a34a');renderSettings();
+}
 function _invBatchStats(b,excludeSaleId,asOf){
   var items=(b.items||[]).map(function(x){return {productId:x.productId,name:x.name,qty:+x.qty||0,cost:+x.cost||0,sold:0,rev:0};});
   var rows=[],revenue=0,soldCost=0,capSold=0;
@@ -20872,22 +20941,22 @@ function _invBatchStats(b,excludeSaleId,asOf){
     if(excludeSaleId&&s.id===excludeSaleId)return;
     if(asOf&&(s.date||'')>asOf)return;
     var sub=(s.items||[]).reduce(function(t,i){return t+(i.qty||0)*(i.price||0);},0);
-    var f=sub>0?Math.max(0,sub-(s.discount||0))/sub:1;
+    var f=sub>0?Math.max(0,sub-(s.discount||0))/sub:1,pol=_invDiscPolAt(s.date);
     (s.items||[]).forEach(function(it){
       if(it.inv_batch!==b.id)return;
       var bi=items.find(function(x){return x.productId===it.productId;});
-      var q=it.qty||0,rv=q*(it.price||0)*f;
+      var q=it.qty||0,rv=q*(it.price||0)*(pol==='prop'?f:1),dsc=pol==='investor'?q*(it.price||0)*(1-f):0;
       var uc=_invLineCost(it,bi); // ⚠️ v421 — تكلفة الدفعة هي الأساس (قرار صاحب المشروع)، وتكلفة سطر الفاتورة احتياطي + سجل مراجعة (lineCost)
       var c=q*uc;
       if(bi){bi.sold+=q;bi.rev+=rv;capSold+=q*bi.cost;}
       revenue+=rv;soldCost+=c;
-      rows.push({date:s.date,sale:s.id,customer:s.customer,name:it.name,qty:q,rev:rv,cost:c,profit:rv-c,lineCost:+(it.buyPrice||it.buy_price||0)});
+      rows.push({date:s.date,sale:s.id,customer:s.customer,name:it.name,qty:q,rev:rv,cost:c,profit:rv-c,dsc:dsc,lineCost:+(it.buyPrice||it.buy_price||0)});
     });
   });
   var deployed=money(items.reduce(function(t,x){return t+(+x.qty||0)*(+x.cost||0);},0));
-  var profit=revenue-soldCost,pct=+b.pct||0,share=Math.round(profit*pct)/100;
+  var profit=revenue-soldCost,pct=+b.pct||0,share=Math.round(profit*pct-rows.reduce(function(t,r){return t+(r.dsc||0)*100;},0))/100;
   if(b.pct_hist&&b.pct_hist.length){ // ⚠️ v306 — نسبة الدفعة بتاريخ البيع (من غير pct_hist النتيجة هي نفس v305)
-    var _sx=0;rows.forEach(function(r){_sx+=r.profit*_invPctAt(b,r.date);});share=Math.round(_sx)/100;
+    var _sx=0;rows.forEach(function(r){_sx+=r.profit*_invPctAt(b,r.date)-(r.dsc||0)*100;});share=Math.round(_sx)/100;
   }
   // ⚠️ v320 — قاعدة الخسارة في العقد (افتراضي 'ratio' = نفس السلوك القديم بالظبط): لو صافي الدفعة خسارة → investor: المستثمر يتحمّلها كلها • owner: صاحب المشروع يتحملها
   if(profit<0){var _lr=_invLossRule(_invById(b.investor_id));if(_lr==='investor')share=Math.round(profit*100)/100;else if(_lr==='owner')share=0;}
@@ -20963,13 +21032,13 @@ function _invSalesShare(sales){
   var out={share:0,profit:0,rev:0,byInv:{}};
   (sales||[]).forEach(function(s){
     var sub=(s.items||[]).reduce(function(t,i){return t+(i.qty||0)*(i.price||0);},0);
-    var f=sub>0?Math.max(0,sub-(s.discount||0))/sub:1; // ⚠️ v356 — المرتجع (sub<0) بيعكس الربح بنفس السعر
+    var f=sub>0?Math.max(0,sub-(s.discount||0))/sub:1,pol=_invDiscPolAt(s.date); // ⚠️ v356 — المرتجع (sub<0) بيعكس الربح بنفس السعر
     (s.items||[]).forEach(function(it){
       if(!it.inv_batch)return;
       var b=bm[it.inv_batch];if(!b)return;
       var bi=(b.items||[]).find(function(x){return x.productId===it.productId;});
       var uc=_invLineCost(it,bi); // ⚠️ v421 — نفس تكلفة _invBatchStats
-      var q=it.qty||0,rv=q*(it.price||0)*f,pr=rv-q*uc,sh=pr*_invPctAt(b,s.date)/100;
+      var q=it.qty||0,rv=q*(it.price||0)*(pol==='prop'?f:1),pr=rv-q*uc,sh=pr*_invPctAt(b,s.date)/100-(pol==='investor'?q*(it.price||0)*(1-f):0);
       if(pr<0&&q>0){var _lr2=_invLossRule(_invById(b.investor_id));if(_lr2==='investor')sh=pr;else if(_lr2==='owner')sh=0;} // ⚠️ v320
       out.profit+=pr;out.rev+=rv;out.share+=sh;
       var inv=_invById(b.investor_id);if(!inv){out.orph=(out.orph||0)+sh;return;}
@@ -21039,12 +21108,14 @@ function _renderInvList(){
         '<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:5px;color:#475569"><span>رأس المال <b>'+fmt(s.capRem)+'</b></span><span>أرباح متبقية <b style="color:#7c3aed">'+fmt(s.profRem)+'</b></span><span>له <b style="color:#047857">'+fmt(s.owed)+'</b></span><span>متاح للشراء <b style="color:'+(s.capCash<-0.001?'#dc2626':'#047857')+'">'+fmt(s.capCash)+'</b></span></div></div>';
     }).join(''):'<div class="empty">'+(_invListArch?'مفيش مؤرشفين':'مفيش مستثمرين لسه — اضغط ➕ مستثمر جديد')+'</div>');
 }
+// ⚠️ v429 — أي نافذة فرعية فتحتها من صفحة المستثمر (إيداع/دفع/دفعة/توزيع/تعديل/فاتورة) لما تتقفل ترجع لصفحة المستثمر مش للقايمة (بيعدّي على __onModalClose بتاع v399)
+function _ivSub(){var id=_invId;if(!id||!_invById(id))return;window.__onModalClose=function(){setTimeout(function(){var a=document.getElementById('screen-accounting');if(a&&a.classList.contains('active')&&_invById(id))openInvestor(id);},0);};}
 var _ivPeriod=_makePeriodState(); // ⚠️ v426 — فلتر تاريخ صفحة المستثمر (المبيعات + الكشف). بيفلتر العرض بس، مبيغيّرش أي رصيد.
 function _ivInR(d){var rg=_periodToRange(_ivPeriod);d=d||'';return (!rg.from||d>=rg.from)&&(!rg.to||d<=rg.to);}
-function _ivPeriodBar(){return renderPeriodFilterHTML('_ivPeriod','_renderInv')+'<div style="font-size:10.5px;color:#64748b;margin:-2px 2px 8px">الفلتر بيعرض حركات الفترة بس. الأرصدة والمربعات فوق دايمًا لحد النهارده.</div>';}
+function _ivPeriodBar(){return (_invView==='sales'?'<button type="button" onclick="openInvDiscLog(_invId)" style="width:100%;padding:8px;margin-bottom:8px;border:none;border-radius:9px;background:#fef3c7;color:#92400e;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer">📒 سجل الخصومات لمستثمر ده</button>':'')+renderPeriodFilterHTML('_ivPeriod','_renderInv')+'<div style="font-size:10.5px;color:#64748b;margin:-2px 2px 8px">الفلتر بيعرض حركات الفترة بس. الأرصدة والمربعات فوق دايمًا لحد النهارده.</div>';}
 function _invSalesView(inv,S){
   var rows=[];
-  S.bs.forEach(function(x){x.st.rows.forEach(function(r){var sh=Math.round(r.profit*(+x.b.pct||0))/100;rows.push({date:r.date,sale:r.sale,customer:r.customer,name:r.name,qty:r.qty,rev:r.rev,cost:r.cost,profit:r.profit,share:sh,proj:r.profit-sh,batch:x.b.title||'دفعة',bid:x.b.id});});});
+  S.bs.forEach(function(x){x.st.rows.forEach(function(r){var sh=Math.round(r.profit*(+x.b.pct||0)-(r.dsc||0)*100)/100;rows.push({date:r.date,sale:r.sale,customer:r.customer,name:r.name,qty:r.qty,rev:r.rev,cost:r.cost,profit:r.profit,share:sh,proj:r.profit-sh,batch:x.b.title||'دفعة',bid:x.b.id});});});
   rows.sort(function(a,b){return (b.date||'')>(a.date||'')?1:(b.date||'')<(a.date||'')?-1:0;});
   var f=window.__invSalesBatch||'';
   var chip=function(id,l,n){var a=(f===id);return '<button type="button" onclick="_invSalesFilter(\''+id+'\')" style="padding:5px 11px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;border:2px solid '+(a?'#047857':'#e2e8f0')+';background:'+(a?'#d1fae5':'#fff')+';color:#047857">'+l+' ('+n+')</button>';};
@@ -21054,11 +21125,11 @@ function _invSalesView(inv,S){
   var th='padding:6px 3px;background:#f1f5f9;border:1px solid #cbd5e1;font-size:10px;text-align:center;white-space:nowrap',td='padding:5px 3px;border:1px solid #e2e8f0;font-size:11px;text-align:center';
   var N=function(x){return fmt(Math.round(x*100)/100);};
   return chips+(shown.length?'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th style="'+th+'">التاريخ</th><th style="'+th+'">الصنف</th><th style="'+th+'">كمية</th><th style="'+th+'">العميل</th><th style="'+th+'">البيع</th><th style="'+th+'">التكلفة</th><th style="'+th+'">الربح</th><th style="'+th+'">نصيبه</th><th style="'+th+'">المشروع</th></tr></thead><tbody>'+
-    shown.map(function(r){return '<tr onclick="closeModal();openSaleModal('+jsStr(r.sale)+')" style="cursor:pointer"><td style="'+td+'">'+esc(fmtDate(r.date))+'</td><td style="'+td+';text-align:right">'+esc(r.name)+(f?'':'<div style="font-size:9px;color:#94a3b8">'+esc(r.batch)+'</div>')+'</td><td style="'+td+'">'+fmtQty(r.qty)+'</td><td style="'+td+'">'+esc(r.customer||'')+'</td><td style="'+td+'">'+N(r.rev)+'</td><td style="'+td+'">'+N(r.cost)+'</td><td style="'+td+'">'+N(r.profit)+'</td><td style="'+td+';color:#7c3aed;font-weight:700">'+N(r.share)+'</td><td style="'+td+';color:#047857">'+N(r.proj)+'</td></tr>';}).join('')+
+    shown.map(function(r){return '<tr onclick="closeModal();_ivSub();openSaleModal('+jsStr(r.sale)+')" style="cursor:pointer"><td style="'+td+'">'+esc(fmtDate(r.date))+'</td><td style="'+td+';text-align:right">'+esc(r.name)+_invSaleDiscTag(r.sale)+(f?'':'<div style="font-size:9px;color:#94a3b8">'+esc(r.batch)+'</div>')+'</td><td style="'+td+'">'+fmtQty(r.qty)+'</td><td style="'+td+'">'+esc(r.customer||'')+'</td><td style="'+td+'">'+N(r.rev)+'</td><td style="'+td+'">'+N(r.cost)+'</td><td style="'+td+'">'+N(r.profit)+'</td><td style="'+td+';color:#7c3aed;font-weight:700">'+N(r.share)+'</td><td style="'+td+';color:#047857">'+N(r.proj)+'</td></tr>';}).join('')+
     '</tbody><tfoot><tr style="background:#fef3c7;font-weight:900"><td style="'+td+'" colspan="2">الإجمالي</td><td style="'+td+'">'+fmtQty(tot.q)+'</td><td style="'+td+'"></td><td style="'+td+'">'+N(tot.rev)+'</td><td style="'+td+'">'+N(tot.c)+'</td><td style="'+td+'">'+N(tot.p)+'</td><td style="'+td+'">'+N(tot.s)+'</td><td style="'+td+'">'+N(tot.j)+'</td></tr></tfoot></table></div><div style="font-size:10px;color:#94a3b8;margin-top:5px">التكلفة = تكلفة الصنف في الفاتورة (نفس نظام تكلفة التطبيق). اضغط على أي سطر لفتح الفاتورة.</div>':'<div class="empty">لسه ما اتباعش حاجة من دفعاته</div>');
 }
 // ===== دفع للمستثمر: أرباح / رد رأس مال / تلقائي =====
-function _invMoney(type){if(type==='payout')return _invPayModal();
+function _invMoney(type){_ivSub();if(type==='payout')return _invPayModal();
   var inv=_invById(_invId);if(!inv)return;
   document.getElementById('modal-title').textContent='➕ إيداع من '+inv.name;
   document.getElementById('modal-body').innerHTML=
@@ -21074,7 +21145,7 @@ function _invPaySplit(T,amt,mode){
   else if(cp>T.capRem+0.001)err='المبلغ أكبر من المستحق له'+(mode==='capital'?' من رأس المال (':' (')+fmt(mode==='capital'?T.capRem:pr+T.capRem)+')';
   return {pf:Math.round(pf*100)/100,cp:Math.round(cp*100)/100,err:err};
 }
-function _invPayModal(){
+function _invPayModal(){_ivSub();
   var inv=_invById(_invId);if(!inv)return;var T=_invStats(inv).T;
   document.getElementById('modal-title').textContent='💸 دفع لـ '+inv.name;
   document.getElementById('modal-body').innerHTML=
@@ -21097,6 +21168,7 @@ function _invPayPreview(){
 }
 // ⚠️ v426 — توزيع أرباح مستثمر بضاعة: كاش (سحب أرباح) | إعادة استثمار (حركة غير نقدية: سحب أرباح + إيداع رأس مال بنفس المبلغ والتاريخ) | سيبها (مفيش تسجيل)
 function _invDistModal(){
+  _ivSub();
   var inv=_invById(_invId);if(!inv)return;var T=_invStats(inv).T,av=Math.max(0,Math.round(T.profRem*100)/100);
   document.getElementById('modal-title').textContent='💰 توزيع أرباح — '+inv.name;
   document.getElementById('modal-body').innerHTML=
@@ -21309,6 +21381,7 @@ function _invContractPreview(){
     '• المستحق له = رأس المال (مودع − مردود) + أرباحه − اللي اتصرف له.';
 }
 function _invForm(id){
+  if(id&&id===_invId)_ivSub();
   var i=id?_invById(id):null,c=(i&&i.contract)||{};
   var ctype=c.type||'mudaraba',sel='width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit';
   var sec=function(ttl,h){return '<div style="border:1.5px solid #e2e8f0;border-radius:12px;padding:10px 12px;margin-bottom:10px"><div style="font-size:12.5px;font-weight:900;color:#0f172a;margin-bottom:8px">'+ttl+'</div>'+h+'</div>';};
@@ -21447,7 +21520,7 @@ async function _invArchive(id){var i=_invById(id);if(!i)return;if(_invGuard(null
 // ===== صفحة المستثمر =====
 function openInvestor(id){
   var inv=_invById(id);if(!inv)return;
-  _invId=id;_invView='batches';_ivPeriod=_makePeriodState();
+  _invId=id;_invView='batches';_ivPeriod=_makePeriodState();window.__onModalClose=null;
   document.getElementById('modal-title').textContent='🤝 '+inv.name;
   document.getElementById('modal-body').innerHTML='<div id="iv-top"></div><div id="iv-list"></div>'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+
@@ -21601,6 +21674,7 @@ function _invFreeStock(productId,excludeBatchId){
   return Math.max(0,(p.qty||0)-alloc);
 }
 function _invBatchForm(batchId){
+  _ivSub();
   _invBatchEditId=batchId;
   var inv=_invById(_invId),b=batchId?_invBatches().find(function(x){return x.id===batchId;}):null;
   if(!inv)return;
@@ -26033,11 +26107,12 @@ var SETTINGS_CATEGORIES=[
   {key:'account',icon:'👤',label:'حسابي',desc:'بيانات جلستك، سجل النشاط، تسجيل الخروج'},
   {key:'general',icon:'📱',label:'عام',desc:'اسم التطبيق، شكل الشاشات (جديد/قديم)، الفلاتر الافتراضية، التصنيفات'},
   {key:'finance',icon:'💰',label:'المالية',desc:'التقارير، الحسابات، عرض المصروفات'},
+  {key:'invDisc',icon:'⚖️',label:'الخصم مع المستثمرين',desc:'إزاي الخصم على الفاتورة يتوزّع بينك وبين المستثمر (بتاريخ سريان)'},
   {key:'sync',icon:'☁️',label:'المزامنة والتخزين والنسخ الاحتياطي',desc:'مساحة السيرفر، Offline، نسخة JSON، تصدير PDF/Excel'},
   {key:'clearSection',icon:'🧹',label:'مسح البيانات',desc:'مسح قسم محدد، أو تصفير العداد، أو مسح كل البيانات'}
 ];
 function openSettingsSection(key){
-  if((key==='employees'||key==='clearSection')&&!window.__isOwner){showToast('🚫 القسم ده للمالك بس','#dc2626');return;}
+  if((key==='employees'||key==='clearSection'||key==='invDisc')&&!window.__isOwner){showToast('🚫 القسم ده للمالك بس','#dc2626');return;}
   _settingsSection=key;renderSettings();window.scrollTo(0,0);var sb=document.getElementById('settings-body');if(sb)sb.scrollTop=0;
 }
 function backToSettingsMenu(){_settingsSection=null;renderSettings();}
@@ -26673,7 +26748,7 @@ function renderSettings(){
     ):'')+
     '</div>';
 
-  var sectionsMap={employees:employeesSection,privacy:privacySection,account:accountSection,general:generalSection,finance:financeSection,sync:syncSection,clearSection:clearSectionSection};
+  var sectionsMap={employees:employeesSection,privacy:privacySection,account:accountSection,general:generalSection,finance:financeSection,invDisc:(window.__isOwner?__invDiscSettingsHtml():'<div class="card">🚫 للمالك فقط</div>'),sync:syncSection,clearSection:clearSectionSection};
   if(_settingsSection&&sectionsMap[_settingsSection]){
     var catMeta=SETTINGS_CATEGORIES.find(function(c){return c.key===_settingsSection;});
     el.innerHTML=
