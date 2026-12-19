@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v427</title>
+<title>مركز الصيانة v428</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v427 — ٨ رجب ١٤٤٨ هـ";
+});var BUILD_STAMP="v428 — ٨ رجب ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -263,6 +263,7 @@ document.addEventListener('DOMContentLoaded',function(){
         الهامش = بعد الخصم (_anSaleF) وبالفصل قطع/خدمات، وأي بند من غير سعر تكلفة بيتحذّر منه. نصيب الشريك في دورة التوزيع = _pcPartnerShare بس (رد رأس المال + الدخول في نص الفترة)، ممنوع Math.round(profit*pct/100) مباشرة.
 ============================================================ */
 /* ===== سجل التعديلات (Changelog) =====
+v428: [🧹 تبسيط شاشة الحسابات: فلتر الفترة المشترك أصغر (مخصّص: من/إلى/تطبيق في سطر)، سطر «الفترة المعروضة» المكرر اتشال، ومفيش «حدّد الفترة»؛ اتشال عنوان «الحسابات» المكرر؛ تبويب «المستثمرون» الفرعي بقى «القائمة». ⚠️ UI بس، مفيش أي حساب اتغيّر.]
 v427: [🏛️ الميزانية: رأس مال مستثمر البضاعة (batchInvCapital) بقى التزام مش حقوق ملكية، وصف جديد في الخصوم. الشركاء لسه حقوق ملكية (invCapital). التوازن (diff) ثابت. ⚠️ لازم يفضل التزام.]
 v426: [💰 صفحة المستثمر: زرار «توزيع أرباح» (كاش / إعادة استثمار غير نقدية reinv:true / سيبها) + فلتر تاريخ (_ivPeriod) في تبويبي المبيعات والكشف (بيفلتر العرض بس). ⚠️ إعادة الاستثمار = سحب أرباح + إيداع بنفس المبلغ، ممنوع تتسجل كاش.]
 v425: [📅 قايمة المستثمرين: فلتر التاريخ (_gfPeriod) فوق القايمة، وكل كارت بيعرض «نصيبه في الفترة». الفلتر مبيأثرش على الأرصدة. ⚠️ لازم يفضل ظاهر برّه الـdetails.]
@@ -2359,8 +2360,8 @@ body.ls-compact #purchases-list .card.lc-open .lc-x.lc-f{display:flex!important}
 .payment-method-btn{flex:1;padding:9px 6px;border:2px solid #e2e8f0;border-radius:11px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;background:#f8fafc;color:#374151;text-align:center}
 .payment-method-btn.active{border-color:#2563eb;background:#dbeafe;color:#1e40af}
 .payment-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #f1f5f9;font-size:12px}
-.date-filter{display:flex;gap:5px;margin-bottom:11px}
-.df-btn{flex:1;padding:8px 4px;border:2px solid #e2e8f0;border-radius:9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;background:#fff;color:#64748b;text-align:center}
+.date-filter{display:flex;gap:5px;margin-bottom:8px}
+.df-btn{flex:1;padding:6px 4px;border:2px solid #e2e8f0;border-radius:9px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;background:#fff;color:#64748b;text-align:center}
 .df-btn.active{border-color:#2563eb;background:#dbeafe;color:#1e40af}
 .period-stat{flex:1;background:#fff;border-radius:12px;padding:12px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .period-stat-val{font-size:15px;font-weight:900;margin-top:3px}
@@ -6296,7 +6297,6 @@ async function __pushBlobSafe(id){
     <div id="screen-ledger" class="screen"></div>
 
     <div id="screen-accounting" class="screen">
-      <div style="font-size:19px;font-weight:900;margin-bottom:12px">🏦 الحسابات</div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px">
         <button id="acc-tab-overview" class="acc-tab tab active" onclick="switchAccTab('overview',this)">نظرة عامة</button>
         <button id="acc-tab-capital" class="acc-tab tab" onclick="switchAccTab('capital',this)">💰 رأس المال</button>
@@ -6384,7 +6384,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=427;
+var APP_VERSION=428;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -22951,11 +22951,11 @@ function renderPeriodFilterHTML(stateKey,onChangeFn){
       years.map(function(y){return '<option value="'+y+'"'+(state.hYear===y?' selected':'')+'>سنة '+y+' هـ</option>';}).join('')+
       '</select></div>';
   } else if(state.mode==='custom'){
-    detailBar='<div style="display:flex;gap:6px;margin-bottom:10px">'+
-      '<div style="flex:1">'+dateField(stateKey+'-from','من',state.from||today())+'</div>'+
-      '<div style="flex:1">'+dateField(stateKey+'-to','إلى',state.to||today())+'</div>'+
-      '</div>'+
-      '<button onclick="_applyPeriodCustom(\''+stateKey+'\',\''+onChangeFn+'\')" style="width:100%;margin-bottom:10px;padding:8px;background:#dbeafe;color:#1e40af;border:none;border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer">تطبيق</button>';
+  // ⚠️ v428 — من/إلى/تطبيق في سطر واحد بدل ٣ صفوف
+  detailBar='<div style="display:flex;gap:6px;margin-bottom:8px;align-items:flex-end">'+
+  '<div style="flex:1;min-width:0">'+dateField(stateKey+'-from','من',state.from||today())+'</div>'+
+  '<div style="flex:1;min-width:0">'+dateField(stateKey+'-to','إلى',state.to||today())+'</div>'+
+  '<button onclick="_applyPeriodCustom(\''+stateKey+'\',\''+onChangeFn+'\')" style="padding:0 12px;height:44px;margin-bottom:11px;background:#dbeafe;color:#1e40af;border:none;border-radius:9px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer">تطبيق</button></div>';
   }
 
   var r=_periodToRange(state);
@@ -22964,12 +22964,13 @@ function renderPeriodFilterHTML(stateKey,onChangeFn){
     state.mode==='year'?'سنة '+state.hYear+' هـ':
     (r.from&&r.to?fmtDate(r.from)+' ← '+fmtDate(r.to):'حدّد الفترة');
 
-  return modeBar+detailBar+
-    '<div style="font-size:11px;color:#64748b;margin-bottom:10px">📅 الفترة المعروضة: <b>'+labelText+'</b></div>';
+  // ⚠️ v428 — اتشال سطر «الفترة المعروضة» (كان بيكرر نفس التاريخ/الزرار المختار)
+  return modeBar+detailBar+'';
 }
 
 function _setPeriodMode(stateKey,mode,onChangeFn){
   window[stateKey].mode=mode;
+ if(mode==='custom'&&!(window[stateKey].from&&window[stateKey].to)){window[stateKey].from=today();window[stateKey].to=today();} // ⚠️ v428 — مفيش «حدّد الفترة» تاني
   window[onChangeFn]();
 }
 function _setPeriodHMonth(stateKey,val,onChangeFn){
@@ -33145,7 +33146,7 @@ function _invDistBodyHtml(){
         cycles.slice().sort(function(a,b){var x=(a.date_created||'')+'|'+(a.date_to||''),y=(b.date_created||'')+'|'+(b.date_to||'');return x<y?1:x>y?-1:0;}).map(function(c){return _cycleCard(c);}).join(''):'<div class="empty">مفيش توزيعات لسه</div>');
 }
 function _invMvHtml(){
-  var head=_invChips(_invsMv,[['all','الكل'],['dist','📊 توزيعات'],['wd','💸 سحوبات']],'_invsMvSet');
+  var head=_invChips(_invsMv,[['all','كل الحركات'],['dist','📊 توزيعات'],['wd','💸 سحوبات']],'_invsMvSet');
   if(_invsMv==='dist')return head+_invDistBodyHtml();
   if(_invsMv==='wd')return head+'<div id="wl-filter"></div><div id="wl-list"></div>';
   return head+'<div id="mv-box"></div>';
@@ -33174,7 +33175,7 @@ function renderInvestors(){
   var totalInvCap=inv.reduce(function(s,i){return s+(i.capital_contributions||[]).reduce(function(ss,c){return ss+c.amount;},0);},0);
   var totalDistributed=cycles.reduce(function(s,c){return s+(c.distributions||[]).reduce(function(ss,d){return ss+d.amount;},0);},0);
   var totalInvRetained=Object.values(re.investors||{}).reduce(function(s,v){return s+v;},0);
-  var tabs=[['ov','📊 عامة'],['people','👥 المستثمرون'],['mv','💰 الحركات']];
+  var tabs=[['ov','📊 عامة'],['people','👥 القائمة'],['mv','💰 الحركات']];
   var tabsHtml='<div style="display:flex;gap:6px;margin-bottom:12px">'+tabs.map(function(t){var a=_invsTab===t[0];return '<button type="button" onclick="_invsSetTab(\''+t[0]+'\')" style="flex:1;white-space:nowrap;padding:9px 4px;border:none;border-radius:10px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;background:'+(a?'#0f172a':'#f1f5f9')+';color:'+(a?'#fff':'#64748b')+'">'+t[1]+'</button>';}).join('')+'</div>';
   var body='';
   if(_invsTab==='ov'){
