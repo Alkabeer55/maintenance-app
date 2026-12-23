@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v442</title>
+<title>مركز الصيانة v443</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v442 — ١٢ رجب ١٤٤٨ هـ";
+});var BUILD_STAMP="v443 — ١٢ رجب ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -217,6 +217,7 @@ document.addEventListener('DOMContentLoaded',function(){
         ط) ⚠️ v348 — دمج الأصناف (execMergeProducts): إعادة الربط بتعدّي على __mergeCollect (أي productId/product_id في الجداول المذكورة في __MERGE_REF_COLS + settings.bundles) — ممنوع ترجع لحلقات يدوية لكل جدول.
            أي جدول/بلوب جديد بيخزّن مرجع لصنف لازم يتضاف في __MERGE_REF_COLS. الدمج ممنوع لو صنف أمانة أو مربوط بدفعة مستثمر. «تراجع آخر دمج» (undoLastMerge) نقطته في localStorage على نفس الجهاز بس.
            البحث في الفاتورة بيدوّر في aliases كمان (الأسماء اللي اتحفظت من الدمج).
+67) ⚠️ v443 — المشتريات بنمط بند 37: عنوان فيه ⋮ بس، زر فترة نحيف + 🔍 + 🎚️، الملخص مخفي (خيار في ⋮ وجوه الفلتر)، الصف = مورد + سطر صغير + مبلغ، الضغط = قايمة (الأصناف/تعديل/نسخ/سداد/حذف)، ＋ عايم (#purch-fab) فيه مشترى/ماكينة اسكراب/صورة/كرر مشترى. أطقم الشراء مطوية. 📋 نسخ الصنف في الفورم. ⚠️ لازم يفضل: الإضافة بـ＋ عايم، والملخص مخفي افتراضيًا.
 66) ⚠️ v442 — سداد مكرر في debt.payments (مجموع الدفعات > paid): أداة معاينة تشيل التكرار المتطابق من القايمة بس، من غير ما تغيّر paid ولا الفاتورة ولا الكاش. ما تستخدمش 🗑 (delDebtPay) على تكرار، لأنه بيرجّع paid.
 65) ⚠️ v441 — خصم على دين يدوي: عميل = مصروف source=debt_discount مش كاش (بيقلل الربح) والمرجع في payment.ref، مورد بنوع «مصروف مستحق» = بينقّص المصروف المستحق. باقي الموردين اليدوي ممنوع (مفيش مكان للمكسب). المسح بيعكس بالظبط.
 64) ⚠️ v440 — نوع الدين اليدوي (debt.kind): customer: loan سلفة (كاش بيخرج وقت التسجيل) | old رصيد قديم (بيتقابل بحقوق ملكية). supplier: expense مصروف مستحق (مصروف source=accrued_expense مش كاش، بيتشال مع الدين) | loan سلفة أخدتها (كاش بيدخل) | old. الديون القديمة من غير kind بتفضل زي ما هي بالظبط (مفيش أثر). الخصم على اليدوي لسه مش موجود.
@@ -6208,22 +6209,16 @@ async function __pushBlobSafe(id){
     <div id="screen-movements-report" class="screen"><div id="movements-report-body"></div></div>
 
     <div id="screen-purchases" class="screen">
-      <div class="screen-header"><div class="screen-title">🛒 المشتريات</div>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end">
-          <button class="btn-add" style="background:#7c3aed;padding:8px 10px;font-size:12px" onclick="openPurchImportModal()">📷 صورة/PDF</button>
-          <button class="btn-add" style="background:#dc2626;padding:8px 10px;font-size:12px" onclick="openAddScrapMachineModal(true)">🔩 ماكينة</button>
-          <button class="btn-add" style="padding:8px 10px;font-size:12px" onclick="openPurchaseModal()">+ مشترى</button>
-          <button class="btn-add" style="background:#64748b;padding:8px 10px;font-size:12px" onclick="openPurchMore()">⋯</button>
-        </div>
-      </div>
-      <div id="purch-ms-toolbar" style="display:none;align-items:center;gap:8px;background:#f1f5f9;border-radius:11px;padding:10px 12px;margin-bottom:10px"></div>
+      <div class="screen-header"><div class="screen-title">🛒 المشتريات</div><div style="display:flex;gap:5px"><button class="btn-add" style="background:#64748b;padding:8px 14px;font-size:16px" onclick="openPurchMore()">⋮</button></div></div>
+<div id="purch-ms-toolbar" style="display:none;align-items:center;gap:8px;background:#f1f5f9;border-radius:11px;padding:10px 12px;margin-bottom:10px"></div>
       <!-- ⚠️ v410 — نفس نمط المبيعات/المخزون: بحث + زر فلتر (الفترة/مين سجّل/الحالة/الترتيب/التجميع جوه الورقة) + سطر الفلاتر النشطة. ⚠️ لازم يفضل. -->
       <div style="position:sticky;top:0;z-index:5;background:#f1f5f9;padding-top:2px;margin-top:-2px">
-        <div class="inv-bar"><input type="text" class="search-input" placeholder="🔍 بحث بالمورد أو الصنف..." id="purch-search" oninput="_purchPage=0;renderPurchases()"><button class="inv-fbtn" id="purch-fbtn" onclick="openPurchFilter()">🎚️ فلتر</button></div>
+        <div class="inv-bar" style="gap:6px"><button class="inv-fbtn" id="purch-pbtn" onclick="openPurchFilter()" style="flex:1;max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📅 كل الفترات</button><input type="text" class="search-input" placeholder="🔍 بحث بالمورد أو الصنف..." id="purch-search" style="display:none;flex:1" oninput="_purchPage=0;renderPurchases()"><button class="inv-fbtn" id="purch-sbtn" onclick="purchToggleSearch()">🔍</button><button class="inv-fbtn" id="purch-fbtn" onclick="openPurchFilter()">🎚️</button></div>
       </div>
       <div id="purchases-period-filter"></div>
       <input type="file" id="purch-import-file" accept="image/*,application/pdf" style="display:none" onchange="onPurchImportFileChosen(this)">
       <div id="purchases-list"></div>
+<button type="button" id="purch-fab" title="إضافة" onclick="openPurchAdd()" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;border:none;background:#7c3aed;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(124,58,237,.45)">＋</button>
     </div>
 
     <div id="screen-debts" class="screen">
@@ -6403,7 +6398,7 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=442;
+var APP_VERSION=443;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
 var BUILD_STAMP='v'+APP_VERSION+' — ١٢ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
@@ -14402,10 +14397,12 @@ function _purchRenderChips(n){
   if(_purchF!=='all')chips.push(['status',_purchF==='debt'?'💳 عليها دين':'✅ مدفوعة']);
   if(_purchSort!=='newest')chips.push(['sort',_purchSort==='alpha'?'أ-ي':'💰 الأعلى']);
   if(_purchGroup)chips.push(['group','🏭 بالمورد']);
-  var fb=document.getElementById('purch-fbtn');
-  if(fb){fb.innerHTML='🎚️ فلتر'+(chips.length?'<b>'+chips.length+'</b>':'');fb.className='inv-fbtn'+(chips.length?' on':'');}
+  var _pb=document.getElementById('purch-pbtn');if(_pb)_pb.textContent='📅 '+(chips.length&&chips[0][0]==='period'?chips[0][1]:'كل الفترات');
+var fb=document.getElementById('purch-fbtn');
+  if(fb){fb.innerHTML='🎚️'+(chips.length?'<b>'+chips.length+'</b>':'');fb.className='inv-fbtn'+(chips.length?' on':'');}
   var el=document.getElementById('purchases-period-filter');
-  if(el)el.innerHTML='<div class="inv-chips"><span style="font-weight:800;color:#0f172a">🛒 '+n+' مشترى</span>'+chips.map(function(c){return '<span class="inv-chip" onclick="purchClearF(\''+c[0]+'\')">'+esc(c[1])+' ✕</span>';}).join('')+'</div>';
+  if(el)el.innerHTML='<div class="inv-chips">'+(_purchSumOn()?'<span style=\"font-weight:800;color:#0f172a\">🛒 '+n+' مشترى</span>':'')+''+chips.map(function(c){return '<span class="inv-chip" onclick="purchClearF(\''+c[0]+'\')">'+esc(c[1])+' ✕</span>';}).join('')+'</div>';
+if(el&&!chips.length&&!_purchSumOn())el.innerHTML='';
 }
 function openPurchFilter(){document.getElementById('modal-title').textContent='🎚️ فلترة وترتيب المشتريات';_purchFilterRender();openModal();}
 function _purchFilterRender(){
@@ -14413,7 +14410,7 @@ function _purchFilterRender(){
   var sec=function(t,inner){return '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px">'+t+'</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+inner+'</div></div>';};
   var who=_whoSelectHTML('purchases',DB.purchases,'_purchFltChanged');
   var pinned=DB.settings&&DB.settings.purchDefaultFilter;
-  document.getElementById('modal-body').innerHTML='<div id="purch-flt-body">'+
+  document.getElementById('modal-body').innerHTML='<div id="purch-flt-body">'+(_purchSumLast?'<div style="background:#f8fafc;border-radius:10px;padding:6px 10px;margin-bottom:10px">'+_purchSumLast+'</div>':'')+
     '<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:6px">📅 الفترة</div>'+renderPeriodFilterHTML('_purchPeriod','_purchFltChanged')+'</div>'+
     (who?'<div style="margin-bottom:12px"><div style="font-size:12px;font-weight:800;color:#64748b;margin-bottom:0">👥 مين سجّل</div>'+who+'</div>':'')+
     sec('الحالة',[['all','الكل'],['debt','💳 عليها دين'],['paid','✅ مدفوعة']].map(function(x){return chip(_purchF===x[0],x[1],"setPurchF('"+x[0]+"')");}).join(''))+
@@ -14430,39 +14427,72 @@ function openPurchMore(){
   var row=function(icon,title,sub,click,bg){return '<button type="button" onclick="closeModal();'+click+'" style="display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:11px 12px;margin-bottom:7px;border:none;border-radius:12px;background:'+bg+';font-family:inherit;cursor:pointer"><span style="font-size:20px">'+icon+'</span><span style="flex:1"><span style="display:block;font-weight:800;font-size:13px;color:#0f172a">'+title+'</span><span style="display:block;font-size:11px;color:#64748b">'+sub+'</span></span></button>';};
   var h='';
   if(!_multiSelect)h+=row('☑️','تحديد متعدد','اختار مشتريات للطباعة أو الحذف',"startMultiSelect('purchases','purch-ms-toolbar')",'#f1f5f9');
-  h+=row('🏭','الموردين','قايمة الموردين وأرصدتهم وكشف الحساب',"navigate('suppliers')",'#fff7ed');
+  h+=row('📊',_purchSumOn()?'إخفاء الملخص':'إظهار الملخص','إجمالي ومدفوع وديون فوق القايمة',"purchToggleSum()",'#f1f5f9');
+h+=row('🏭','الموردين','قايمة الموردين وأرصدتهم وكشف الحساب',"navigate('suppliers')",'#fff7ed');
   document.getElementById('modal-title').textContent='⋯ المزيد — المشتريات';
   document.getElementById('modal-body').innerHTML=h;
   openModal();
 }
 function _purchCardHtml(p){
-  var tot=(p.total||0)+(p.extra_cost||0),paid=p.paid||0,rem=Math.max(0,tot-paid),st=_purchStatusOf(p);
-  var sc=st==='مدفوع'?'#16a34a':st==='جزئي'?'#ca8a04':'#dc2626',sbg=st==='مدفوع'?'#dcfce7':st==='جزئي'?'#fef9c3':'#fee2e2';
-  var hSup=__isFieldHidden('purchases','supplier'),hTot=__isFieldHidden('purchases','total'),hPaid=__isFieldHidden('purchases','paid'),hExtra=__isFieldHidden('purchases','extra_cost'),hItems=__isFieldHidden('purchases','items');
-  var inner=
-    '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">'+
-    '<span title="رقم الفاتورة" style="background:#0f172a;color:#fff;border-radius:4px;padding:1px 5px;font-size:9.5px;font-weight:800;flex-shrink:0;margin-top:2px;direction:ltr">#'+_saleNo(p)+'</span>'+
-    '<div style="flex:1;min-width:0">'+
-    '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px">'+
-    (hSup?'<span style="font-weight:900;font-size:14px;color:#94a3b8">🔒 مورد</span>':'<span style="font-weight:900;font-size:14px;color:#0f172a">'+esc(p.supplier||'—')+'</span>')+
-    ((hTot&&hPaid)?'':'<span style="font-size:10px;background:'+sbg+';color:'+sc+';border-radius:6px;padding:2px 8px;font-weight:700">'+st+'</span>')+
-    '<span style="font-size:10.5px;color:#94a3b8">'+esc(fmtDate(p.date))+
-    (window.__isOwner&&p.created_by&&window.__currentProfile&&p.created_by!==window.__currentProfile.id?' <span style="background:#ede9fe;color:#6d28d9;border-radius:6px;padding:1px 6px;font-weight:700">👤 '+esc(_employeeNameById(p.created_by)||'موظف')+'</span>':'')+'</span>'+
-    '</div>'+
-    ((p.items||[]).length&&!hItems?'<div class="lc-x lc-f" style="font-size:11px;color:#64748b;display:flex;flex-wrap:wrap;gap:4px;margin-top:2px">'+(p.items||[]).map(function(i){return '<span style="background:#f1f5f9;border-radius:5px;padding:1px 6px">'+esc(i.name)+' ×'+i.qty+'</span>';}).join('')+'</div>':'')+
-    (p.extra_cost&&!hExtra?'<div class="lc-x" style="font-size:11px;color:#ea580c;margin-top:2px">📦 تكاليف إضافية: '+fmt(p.extra_cost)+'</div>':'')+
-    (p.note?'<div class="lc-x" style="font-size:11px;color:#94a3b8;margin-top:2px">📝 '+esc(p.note)+'</div>':'')+
-    '</div>'+
-    '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0">'+
-    (hTot?'':'<div style="font-weight:900;font-size:16px;color:#7c3aed">'+fmt(tot)+'</div>')+
-    (rem>0&&!hTot&&!hPaid?'<div style="font-size:11px;color:#dc2626;font-weight:700">باقي: '+fmt(rem)+'</div>':'')+
-    '</div></div>'+
-    '<div class="lc-x lc-f" style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px;padding-top:4px;border-top:1px solid #f1f5f9">'+
-    '<button class="btn-ic" style="background:#ede9fe;padding:3px 14px" onclick="openPurchaseModal(\''+p.id+'\')">✏️</button>'+
-    '<button class="btn-ic" style="background:#fee2e2;padding:3px 14px" onclick="delPurchaseAsk(\''+p.id+'\')">🗑️</button>'+
-    '</div>';
-  return msCard(p.id,inner);
+var tot=(p.total||0)+(p.extra_cost||0),rem=Math.max(0,tot-(p.paid||0)),st=_purchStatusOf(p);
+var sc=st==='مدفوع'?'#16a34a':st==='جزئي'?'#ca8a04':'#dc2626',sbg=st==='مدفوع'?'#dcfce7':st==='جزئي'?'#fef9c3':'#fee2e2';
+var hSup=__isFieldHidden('purchases','supplier'),hTot=__isFieldHidden('purchases','total'),hPaid=__isFieldHidden('purchases','paid'),hItems=__isFieldHidden('purchases','items');
+var its=p.items||[],names=its.slice(0,2).map(function(i){return esc(i.name);}).join('، ')+(its.length>2?' +'+(its.length-2):'');
+var who=(window.__isOwner&&p.created_by&&window.__currentProfile&&p.created_by!==window.__currentProfile.id)?' • 👤 '+esc(_employeeNameById(p.created_by)||'موظف'):'';
+var inner='<div data-id="'+p.id+'" onclick="_purchRowTap(this.dataset.id)" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px">'+
+'<div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px"><span style="font-weight:900;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:'+(hSup?'#94a3b8':'#0f172a')+'">'+(hSup?'🔒 مورد':esc(p.supplier||'—'))+'</span>'+((hTot&&hPaid)?'':'<span style="font-size:9.5px;background:'+sbg+';color:'+sc+';border-radius:5px;padding:1px 6px;font-weight:700;flex-shrink:0">'+st+'</span>')+'</div>'+
+'<div style="font-size:11px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(fmtDate(p.date))+(its.length&&!hItems?' • '+its.length+' صنف — '+names:'')+(p.note?' • 📝 '+esc(p.note):'')+who+'</div></div>'+
+'<div style="text-align:left;flex-shrink:0">'+(hTot?'':'<div style="font-weight:900;font-size:15px;color:#7c3aed">'+fmt(tot)+'</div>')+(rem>0&&!hTot&&!hPaid?'<div style="font-size:10.5px;color:#dc2626;font-weight:700">باقي '+fmt(rem)+'</div>':'')+'</div></div>';
+return msCard(p.id,inner).replace('margin-bottom:10px','margin-bottom:6px;padding:9px 12px');
 }
+var _purchSumLast='';
+function _purchSumOn(){return LS.get('mc8_purch_sum','0')==='1';}
+function purchToggleSum(){LS.set('mc8_purch_sum',_purchSumOn()?'0':'1');renderPurchases();showToast(_purchSumOn()?'📊 الملخص ظاهر':'الملخص مخفي','#0891b2');}
+function purchToggleSearch(){var e=document.getElementById('purch-search');if(!e)return;var show=e.style.display==='none';e.style.display=show?'block':'none';if(show)e.focus();else{e.value='';_purchPage=0;renderPurchases();}}
+function _purchRowTap(id){if(_multiSelect)return toggleSelect(id);openPurchRowMenu(id);}
+function _purchSheetRow(icon,title,sub,click,bg){return '<button type="button" onclick="closeModal();'+click+'" style="display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:11px 12px;margin-bottom:7px;border:none;border-radius:12px;background:'+bg+';font-family:inherit;cursor:pointer"><span style="font-size:20px">'+icon+'</span><span style="flex:1"><span style="display:block;font-weight:800;font-size:13.5px;color:#0f172a">'+title+'</span>'+(sub?'<span style="display:block;font-size:11px;color:#64748b">'+sub+'</span>':'')+'</span></button>';}
+function openPurchAdd(){
+  document.getElementById('modal-title').textContent='➕ إضافة';
+  document.getElementById('modal-body').innerHTML=_purchSheetRow('🛒','مشترى جديد','أصناف من المخزن أو أصناف جديدة','openPurchaseModal()','#ede9fe')+_purchSheetRow('🔩','ماكينة اسكراب','شراء ماكينة بتتفكّ قطع','openAddScrapMachineModal(true)','#fee2e2')+_purchSheetRow('🔁','كرر مشترى سابق','يفتح فورم جديد بنفس المورد والأصناف','openPurchRepeat()','#dcfce7')+_purchSheetRow('📷','من صورة أو PDF','قراءة فاتورة مورد','openPurchImportModal()','#f1f5f9');
+  openModal();
+}
+function openPurchRepeat(){
+  var l=DB.purchases.slice().sort(function(a,b){return (b.date||'')>(a.date||'')?1:-1;}).filter(function(p){return (p.items||[]).some(function(i){return !i.scrapMachineId;});}).slice(0,10);
+  document.getElementById('modal-title').textContent='🔁 كرر مشترى سابق';
+  document.getElementById('modal-body').innerHTML=l.map(function(p){return '<button type="button" data-id="'+p.id+'" onclick="closeModal();openPurchaseCopy(this.dataset.id)" style="display:block;width:100%;text-align:right;padding:10px 12px;margin-bottom:6px;border:none;border-radius:11px;background:#f1f5f9;font-family:inherit;cursor:pointer"><b>'+esc(p.supplier||'—')+'</b> <span style="font-size:11px;color:#64748b">'+esc(fmtDate(p.date))+' • '+(p.items||[]).length+' صنف • '+fmt((p.total||0)+(p.extra_cost||0))+'</span></button>';}).join('')||'<div class="empty">لا توجد مشتريات</div>';
+  openModal();
+}
+function _purchCopyInto(items,supplier){
+  openPurchaseModal();var skipped=0;
+  _purchItems=(items||[]).map(function(it){if(it.scrapMachineId)return null;var pid=(it.productId&&it.productId!=='__new__')?it.productId:_purchLegacyPid(it);var pr=pid?DB.products.find(function(x){return x.id===pid;}):null;if(!pr){skipped++;return null;}
+    return {productId:pr.id,name:pr.name,qty:it.qty,price:it.price,sellPrice:+pr.sell_price||0,wholesalePrice:+pr.wholesale_price||0};}).filter(Boolean);
+  renderPurchBody({supplier:supplier||'',date:null,paid:0,note:'',extra_cost:0,items:_purchItems});
+  showToast(skipped?'⚠️ '+skipped+' صنف ما اتنسخش (مش موجود في المخزن)':'📋 اتنسخ — راجع الأسعار والمدفوع','#7c3aed');
+}
+function openPurchaseCopy(id){var p=DB.purchases.find(function(x){return x.id===id;});if(p)_purchCopyInto(p.items,p.supplier);}
+function openPurchRowMenu(id){
+  var p=DB.purchases.find(function(x){return x.id===id;});if(!p)return;
+  var rem=Math.max(0,(p.total||0)+(p.extra_cost||0)-(p.paid||0)),d=rem>0.005?DB.debts.find(function(x){return x.source_purchase_id===id&&x.total-(x.paid||0)>0.005;}):null;
+  document.getElementById('modal-title').textContent=(p.supplier||'مشترى')+' — '+fmtDate(p.date);
+  document.getElementById('modal-body').innerHTML=_purchSheetRow('📦','الأصناف ('+(p.items||[]).length+')','عرض ونسخ صنف',"openPurchItems('"+id+"')",'#f1f5f9')+_purchSheetRow('✏️','تعديل','',"openPurchaseModal('"+id+"')",'#ede9fe')+_purchSheetRow('📋','نسخ المشترى','فورم جديد بنفس الأصناف',"openPurchaseCopy('"+id+"')",'#dcfce7')+(d?_purchSheetRow('💳','سداد','باقي '+fmt(rem),"openPayDebtModal('"+d.id+"')",'#fef9c3'):'')+_purchSheetRow('🗑️','حذف','',"delPurchaseAsk('"+id+"')",'#fee2e2');
+  openModal();
+}
+function openPurchItems(id){
+  var p=DB.purchases.find(function(x){return x.id===id;});if(!p)return;
+  document.getElementById('modal-title').textContent='📦 أصناف '+(p.supplier||'');
+  document.getElementById('modal-body').innerHTML=(p.items||[]).map(function(i,k){return '<div style="display:flex;align-items:center;gap:8px;background:#f8fafc;border-radius:10px;padding:8px 10px;margin-bottom:6px"><div style="flex:1;min-width:0;font-size:13px"><b>'+esc(i.name)+'</b><div style="font-size:11px;color:#64748b">×'+fmtQty(i.qty)+' • '+fmt(i.price)+' = '+fmt((i.qty||0)*(i.price||0))+'</div></div>'+(i.scrapMachineId?'':'<button class="btn btn-outline" style="padding:4px 10px" data-id="'+id+'" data-k="'+k+'" onclick="closeModal();openPurchItemCopy(this.dataset.id,+this.dataset.k)">📋</button>')+'</div>';}).join('')+'<div class="modal-actions"><button class="btn btn-primary btn-full" onclick="openPurchaseModal(\''+id+'\')">✏️ تعديل المشترى</button></div>';
+  openModal();
+}
+function openPurchItemCopy(id,k){var p=DB.purchases.find(function(x){return x.id===id;});if(p&&p.items[k])_purchCopyInto([p.items[k]],p.supplier);}
+function cpPurchItem(i){
+  var it=_purchItems[i];if(!it)return;if(it.scrapMachineId)return showToast('الماكينة ما تتنسخش','#d97706');
+  var pr=it.productId?DB.products.find(function(x){return x.id===it.productId;}):null,inp=document.getElementById('purch-prod-input');if(!inp)return;
+  inp.value=it.name+' (نسخة)';filterPurchProds();
+  var f=function(id,val){var e=document.getElementById(id);if(e&&val!==undefined&&val!==null&&val!=='')e.value=val;};
+  f('new-prod-price',it.price);f('new-prod-qty',it.qty);f('new-prod-sell',(pr&&pr.sell_price)||it.sellPrice);f('new-prod-wholesale',(pr&&pr.wholesale_price)||it.wholesalePrice);f('new-prod-company',pr&&pr.company);f('new-prod-tech-type',pr&&pr.tech_type);
+  inp.focus();showToast('📋 غيّر الاسم واضغط «أضف»','#7c3aed');
+}
+function _purchKitDet(){var h=purchKitChips();return h?'<details'+(window._pkd?' open':'')+' ontoggle="window._pkd=this.open" style="margin-bottom:10px"><summary style="font-size:12px;font-weight:800;color:#7c3aed;cursor:pointer;padding:6px 0">🧩 أطقم (شراء طقم جاهز)</summary>'+h+'</details>':'';}
 // ⚠️ v411 — شكل المشتريات: «الجديد» (ق.م) أو «القديم» (مجمّعة بالمورد + شرايح فوق) — بتختاره من الإعدادات ← 🎨 شكل الشاشات، وبيتفتكر على الجهاز. ⚠️ لازم يفضل: أي شكل جديد ليه رجوع للقديم.
 function getPurchLayout(){ return LS.get('mc8_purch_layout','new')==='old'?'old':'new'; }
 function applyPurchLayout(){ try{ document.body.classList.toggle('pl-old',getPurchLayout()==='old'); }catch(e){} }
@@ -14541,7 +14571,7 @@ function renderPurchasesNew(){
   if(!list.length){el.innerHTML='<div class="empty">لا توجد مشتريات</div>';return;}
   var tTot=0,tPaid=0;list.forEach(function(p){var t=(p.total||0)+(p.extra_cost||0);tTot+=t;tPaid+=Math.min(p.paid||0,t);});
   var supDebt=(DB.suppliers||[]).filter(function(s){try{return _supplierStats(s).debtBalance>0;}catch(e){return false;}}).length;
-  var sumHtml='<div style="font-size:11px;color:#64748b;margin:2px 2px 8px;line-height:1.7">إجمالي <b style="color:#0f172a">'+fmt(Math.round(tTot))+'</b> • مدفوع <b style="color:#15803d">'+fmt(Math.round(tPaid))+'</b> • ديون للموردين <b style="color:#dc2626">'+fmt(Math.round(Math.max(0,tTot-tPaid)))+'</b>'+(supDebt?' • 🏭 '+supDebt+' مورد عليهم رصيد':'')+'</div>';
+  _purchSumLast=(function(){return '';})();var sumHtml=(_purchSumOn()?'':'')+'<div style="font-size:11px;color:#64748b;margin:2px 2px 8px;line-height:1.7">إجمالي <b style="color:#0f172a">'+fmt(Math.round(tTot))+'</b> • مدفوع <b style="color:#15803d">'+fmt(Math.round(tPaid))+'</b> • ديون للموردين <b style="color:#dc2626">'+fmt(Math.round(Math.max(0,tTot-tPaid)))+'</b>'+(supDebt?' • 🏭 '+supDebt+' مورد عليهم رصيد':'')+'</div>';
   if(_purchGroup){
     var grouped={};
     list.forEach(function(p){var key=normalizeAr(p.supplier);if(!grouped[key])grouped[key]={supplier:p.supplier,purchases:[],totalAmount:0,totalPaid:0,lastDate:p.date||''};var g=grouped[key];g.purchases.push(p);g.totalAmount+=(p.total||0)+(p.extra_cost||0);g.totalPaid+=(p.paid||0);if((p.date||'')>(g.lastDate||''))g.lastDate=p.date;});
@@ -14549,13 +14579,13 @@ function renderPurchasesNew(){
     if(_purchSort==='alpha')groups.sort(function(a,b){return(a.supplier||'').localeCompare(b.supplier||'','ar');});
     else if(_purchSort==='amount')groups.sort(function(a,b){return b.totalAmount-a.totalAmount;});
     else groups.sort(function(a,b){return(b.lastDate||'')>(a.lastDate||'')?1:-1;});
-    el.innerHTML=sumHtml+groups.map(function(g){return _supplierGroupCard(g);}).join('');
+    _purchSumLast=sumHtml;sumHtml=_purchSumOn()?sumHtml:'';el.innerHTML=sumHtml+groups.map(function(g){return _supplierGroupCard(g);}).join('');
     return;
   }
   var PP=(typeof SALES_PER_PAGE!=='undefined'&&SALES_PER_PAGE>0)?SALES_PER_PAGE:30;
   var totalPages=Math.ceil(list.length/PP);if(_purchPage>=totalPages)_purchPage=Math.max(0,totalPages-1);
   var pageItems=list.slice(_purchPage*PP,_purchPage*PP+PP);
-  el.innerHTML=sumHtml+pageItems.map(_purchCardHtml).join('')+(totalPages>1?
+  _purchSumLast=sumHtml;sumHtml=_purchSumOn()?sumHtml:'';el.innerHTML=sumHtml+pageItems.map(_purchCardHtml).join('')+(totalPages>1?
     '<div style="display:flex;justify-content:center;align-items:center;gap:10px;padding:12px 0">'+
     (_purchPage>0?'<button class="btn btn-outline btn-sm" onclick="_purchPage--;renderPurchases()">← السابق</button>':'')+
     '<span style="font-size:12px;color:#64748b">'+(_purchPage+1)+' / '+totalPages+'</span>'+
@@ -15006,7 +15036,8 @@ function renderPurchBody(p){
           '<span onclick="editPurchItemQtyPrompt('+i+')" style="font-weight:900;font-size:14px;min-width:22px;text-align:center;cursor:pointer;text-decoration:underline dotted" title="دوس لتحديد كمية كسرية">'+fmtQty(it.qty)+'</span>'+
           '<button onclick="chgPurchQty('+i+',1)" style="background:#dcfce7;border:none;border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:14px;font-weight:900;color:#16a34a">+</button>')+
           '<input type="number" step="any" id="pi-price-'+i+'" value="'+it.price+'" style="width:65px;padding:4px 6px;border:2px solid #e2e8f0;border-radius:7px;font-size:13px;font-family:inherit;text-align:center" oninput="updPurchPrice('+i+',this.value)" onchange="refreshPurchKeep()">'+
-          '<button onclick="rmPurchItem('+i+')" style="background:#fee2e2;border:none;border-radius:6px;padding:2px 6px;cursor:pointer;font-size:11px;color:#dc2626">✕</button>'+
+          '<button onclick=\"cpPurchItem('+i+')\" title=\"نسخ الصنف\" style=\"background:#ede9fe;border:none;border-radius:6px;padding:2px 6px;cursor:pointer;font-size:11px\">📋</button>'+
+'<button onclick="rmPurchItem('+i+')" style="background:#fee2e2;border:none;border-radius:6px;padding:2px 6px;cursor:pointer;font-size:11px;color:#dc2626">✕</button>'+
           '</div>'+
           (function(){
             if(it.scrapMachineId)return '';
@@ -15032,7 +15063,7 @@ function renderPurchBody(p){
   document.getElementById('modal-body').innerHTML=
     acField('purch-supplier','المورد','text',p?p.supplier:'','','suppliers',true)+
 
-    purchKitChips()+
+    _purchKitDet()+
     // ===== خانة واحدة موحدة لإضافة منتج (موجود أو جديد) =====
     '<div class="field"><label>📦 أضف منتج (اكتب الاسم — موجود أو جديد)</label>'+
     '<input id="purch-prod-input" type="text" placeholder="اكتب اسم المنتج..." oninput="filterPurchProds()" autocomplete="off" style="width:100%;padding:10px 13px;border:2px solid #3b82f6;border-radius:11px;font-size:14px;font-family:inherit;direction:rtl;background:#f8fafc;outline:none;margin-bottom:6px">'+
