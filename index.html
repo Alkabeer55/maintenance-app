@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v431</title>
+<title>مركز الصيانة v442</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v431 — ٨ رجب ١٤٤٨ هـ";
+});var BUILD_STAMP="v442 — ١٢ رجب ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -217,6 +217,17 @@ document.addEventListener('DOMContentLoaded',function(){
         ط) ⚠️ v348 — دمج الأصناف (execMergeProducts): إعادة الربط بتعدّي على __mergeCollect (أي productId/product_id في الجداول المذكورة في __MERGE_REF_COLS + settings.bundles) — ممنوع ترجع لحلقات يدوية لكل جدول.
            أي جدول/بلوب جديد بيخزّن مرجع لصنف لازم يتضاف في __MERGE_REF_COLS. الدمج ممنوع لو صنف أمانة أو مربوط بدفعة مستثمر. «تراجع آخر دمج» (undoLastMerge) نقطته في localStorage على نفس الجهاز بس.
            البحث في الفاتورة بيدوّر في aliases كمان (الأسماء اللي اتحفظت من الدمج).
+66) ⚠️ v442 — سداد مكرر في debt.payments (مجموع الدفعات > paid): أداة معاينة تشيل التكرار المتطابق من القايمة بس، من غير ما تغيّر paid ولا الفاتورة ولا الكاش. ما تستخدمش 🗑 (delDebtPay) على تكرار، لأنه بيرجّع paid.
+65) ⚠️ v441 — خصم على دين يدوي: عميل = مصروف source=debt_discount مش كاش (بيقلل الربح) والمرجع في payment.ref، مورد بنوع «مصروف مستحق» = بينقّص المصروف المستحق. باقي الموردين اليدوي ممنوع (مفيش مكان للمكسب). المسح بيعكس بالظبط.
+64) ⚠️ v440 — نوع الدين اليدوي (debt.kind): customer: loan سلفة (كاش بيخرج وقت التسجيل) | old رصيد قديم (بيتقابل بحقوق ملكية). supplier: expense مصروف مستحق (مصروف source=accrued_expense مش كاش، بيتشال مع الدين) | loan سلفة أخدتها (كاش بيدخل) | old. الديون القديمة من غير kind بتفضل زي ما هي بالظبط (مفيش أثر). الخصم على اليدوي لسه مش موجود.
+63) ⚠️ v439 — خصم عند السداد: عميل (دين مربوط بفاتورة) = sale.discount+=خ و sale.total-=خ فيقلّ الربح، مش مصروف ومش كاش. مورد (دين مربوط بمشترى) = purchase.extra_cost-=خ فتقلّ تكلفة الصنف بنفس خطة _purchCostPlan زي مصاريف النقل. كله بسبب إلزامي، ومش بيلمس paid (فالكاش ثابت). السداد الجماعي بيدعمه. حذف سداد (delDebtPay) بيعكس كل حاجة بالظبط. دين يدوي ما ليهوش خصم.
+62) ⚠️ v438 — أسطر بيع/شرا بكود صنف قديم (mc_...): بتتربط بالاسم بس لو بيطابق صنف واحد بالظبط (_oldIdLines). بتغيّر productId بس، مفيش مبلغ أو كمية.
+61) ⚠️ v437 — رأس مال كان بضاعة = opening_inventory_value مش كاش. ماكينات أول المدة المتسجلة «اسكراب (تسجيل لاحق)» مدفوعة كانت بتخصم من النقدية. التصحيح: معاينة بالأرقام ← نسخة ← تنفيذ بموافقة المالك.
+60) ⚠️ v436 — سطر شرا productId=__new__ واسمه مش مطابق لأي صنف (اتغيّر اسمه): المالك يختار الصنف بنفسه. مفيش ربط تلقائي بالتخمين، ومفيش تغيير في كمية أو سعر أو نقدية.
+59) ⚠️ v435 — لو أقدم عملية في طابور المزامنة عدّت 30 دقيقة، شارة الطابور تبقى حمرا وتقول «المزامنة واقفة». العمر من first (مش ts اللي بيتجدد مع كل تعديل).
+58) ⚠️ v434 — (أ) مدفوع أكبر من الإجمالي لازم تأكيد صريح قبل الحفظ. (ب) أداة «فواتير من غير دين»: معاينة، وكل دين بيتسجل بضغطة وتأكيد من المالك، مفيش تسجيل تلقائي.
+57) ⚠️ v433 — (أ) «دفع له» لازم يعدّي على _invContractGate زي توزيع الأرباح. (ب) قاعدة الخسارة على صافي الدفعة كلها (_invLossByBatch) في الحساب والتوزيع والسجل والمبيعات، مش على كل قطعة. (ج) نافذة الدفع تفرّق بين المستحق والمتاح بعد التحصيل. (د) «رجوع» في نوافذ الدفع/الإيداع/التوزيع = _invAfter. (هـ) تصحيح نسبة الدفعة: معاينة ← نسخة ← تنفيذ.
+    56) ⚠️ v432 — قايمة المستثمرين بنمط بند ٣٧ (شريط واحد يعرض «قبل التحصيل» و«بعد التحصيل»، ⋮، 🔍، 📅 نافذة، ＋ عايم، الضغط على الكارت = قايمة خيارات سحب/دفع/إيداع). أي إجراء بيتفتح من القايمة (__ivFromList) لازم يخلّص بـ_invAfter() مش openInvestor مباشرة. أداة openCycleRelinkPreview: معاينة ← نسخة احتياطية ← تنفيذ، مبتغيّرش أرقام.
     55) ⚠️ v431 — الدفع الجزئي (مختلط): _invSaleCollRatio بيحسب المتحصّل من s.paid + الدين المربوط (source_sale_id، type=customer). T.profAvail/T.profUncoll في _invStats. أي سحب/توزيع أرباح أكتر من T.profAvail لازم يعدّي على _invCollGate (سبب مسجّل override_collection). ممنوع تغيّر T.share/profRem (الربح بيتسجل عند البيع).
     54) ⚠️ v430 — سجل الخصومات (_invDiscLogRows) بيتحسب من الفواتير بنفس معادلة _invBatchStats/_invSalesShare؛ أي تغيير في معادلة الخصم لازم يتغيّر هنا كمان (اختبار tests/t_v430.py بيقارنهم). عمود «نصيبه» في تبويب المبيعات لازم يطرح r.dsc.
     53) ⚠️ v429 — (١) أي نافذة فرعية من صفحة المستثمر لازم تنادي _ivSub() عشان تقفيلها ترجّع لصفحة المستثمر. (٢) الخصم مع المستثمرين = إعداد DB.settings.invDiscountHist بتاريخ سريان (_invDiscPolAt) في _invBatchStats و_invSalesShare مع بعض — ممنوع حساب نصيب مستثمر من مسار واحد بس. (٣) تبويبات الحسابات سطر واحد بتمرير أفقي. ⚠️ مستني: شاشات المستثمرين لازم تتطابق مع بند ٣٧ (شريط أرقام واحد + 📅 نافذة + ⋮).
@@ -266,6 +277,7 @@ document.addEventListener('DOMContentLoaded',function(){
         الهامش = بعد الخصم (_anSaleF) وبالفصل قطع/خدمات، وأي بند من غير سعر تكلفة بيتحذّر منه. نصيب الشريك في دورة التوزيع = _pcPartnerShare بس (رد رأس المال + الدخول في نص الفترة)، ممنوع Math.round(profit*pct/100) مباشرة.
 ============================================================ */
 /* ===== سجل التعديلات (Changelog) =====
+v432: [👥 قايمة المستثمرين بنمط بند ٣٧ + شريط «قبل/بعد التحصيل» + قايمة خيارات على الكارت (توزيع/دفع/إيداع/دفعة/تعديل) + 🔗 أداة معاينة لإصلاح ربط دفعات الدورات. ⚠️ لازم يفضلوا.]
 v431: [⏳ الدفع الجزئي (مختلط): نصيب المستثمر المتاح للسحب بنسبة المتحصّل (T.profAvail/T.profUncoll)، بوابة سبب للسحب قبل التحصيل (_invCollGate)، إعداد في الإعدادات ← ⚖️ (مختلط/عند البيع)، سطرين في كشف المستثمر. ⚠️ الأرقام المسجّلة (share/profRem) ما اتغيّرتش.]
 v430: [📒 سجل الخصومات مع المستثمرين (من الإعدادات ← ⚖️ ومن تبويب المبيعات في صفحة المستثمر) + علامة 🏷️ خصم على صفوف المبيعات + إصلاح عمود «نصيبه» في المبيعات مع طريقة «على المستثمر». ⚠️ لازم يفضلوا.]
 v429: [(١) تبويبات الحسابات سطر واحد • (٢) الرجوع لصفحة المستثمر بعد أي نافذة فرعية (_ivSub) • (٣) الإعدادات ← ⚖️ طريقة الخصم مع المستثمرين (بالنسبة/على المستثمر/على صاحب المشروع) بتاريخ سريان • (٤) تصحيح بند ٤٦-د القديم في الدستور. ⚠️ لازم يفضلوا.]
@@ -6391,9 +6403,9 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=431;
+var APP_VERSION=442;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
-var BUILD_STAMP='v'+APP_VERSION+' — ١ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
+var BUILD_STAMP='v'+APP_VERSION+' — ١٢ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
 try{document.title=document.title.replace(/v\d+\s*$/,'v'+APP_VERSION);}catch(_eT){}
 
@@ -7000,7 +7012,7 @@ function __queueForSync(table, id, op){
   }else{
     var base=null;
     try{ var r0=(DB[table]||[]).find(function(x){return x&&x.id===id;}); base=(r0&&r0.updated_at)||null; }catch(e){}
-    __syncQueue.push({table:table, id:id, op:op, ts:Date.now(), uid:uid, offline:offlineNow||undefined, base:base});
+    __syncQueue.push({table:table, id:id, op:op, ts:Date.now(), first:Date.now(), uid:uid, offline:offlineNow||undefined, base:base});
   }
   __saveSyncQueue();
 }
@@ -7026,8 +7038,13 @@ function __renderQueueBadge(){
   }
   el.style.display='block';
   el.textContent = n ? ('🔄 '+n+' بانتظار المزامنة') : '🔄 بانتظار المزامنة'; // ⚠️ v410 — النص اتقصّر عشان ما يغطيش زراير تحته (الضغط عليه بيفتح التفاصيل)
+  // ⚠️ v435 — تنبيه المزامنة الواقفة
+  var __age=Math.floor((Date.now()-Math.min.apply(null,__syncQueue.map(function(q){return q.first||q.ts||Date.now();})))/60000);
+  el.style.background=__age>=30?'#dc2626':'#1e293b';el.style.color=__age>=30?'#fff':'#fbbf24';
+  if(__age>=30)el.textContent='⚠️ المزامنة واقفة من '+(__age>=120?Math.floor(__age/60)+' ساعة':__age+' دقيقة');
 }
 var __draining = false;
+setInterval(function(){try{if(__syncQueue.length)__renderQueueBadge();}catch(e){}},60000); // ⚠️ v435
 // ⚠️ v309 — حجز عملية (مش حذف): بتتشال من طابور الرفع وتتحط في قايمة المحجوزة بقرار واضح للمستخدم. نسخة الجهاز بتفضل زي ما هي ومحمية من الاستبدال.
 function __holdOp(q, kind, reason, row, serverRow){
   var rec={kind:kind, table:q.table, id:q.id, op:q.op, uid:q.uid||(window.__currentProfile&&window.__currentProfile.id)||null, ts:Date.now(), orig_ts:q.ts, reason:reason, offline:!!q.offline};
@@ -7905,7 +7922,9 @@ async function delItem(table, id, cb){
     return;
   }
   if(table==='expenses'){var __r332=(DB.expenses||[]).find(function(x){return x&&x.id===id;});if(__r332&&_blockIfClosedMonth(__r332.date))return;} // ⚠️ v332 — الحذف الفردي كان بيتخطى قفل الشهر (الحذف المتعدد كان محمي)
-  var __oldRow = (DB[table]||[]).find(function(x){return x&&x.id===id;}); // v129 — نلقط نسخة الصف كاملة قبل ما نشيلها، عشان سجل النشاط يحفظها
+  if(table==='expenses'){var __ax=(DB.expenses||[]).find(function(x){return x&&x.id===id;});if(__ax&&(__ax.source==='accrued_expense'||__ax.source==='debt_discount')&&(DB.debts||[]).some(function(d){return d.id===__ax.debt_id;})){showToast('🚫 ده مصروف مستحق مرتبط بدين. امسح الدين من شاشة الديون','#dc2626');return;}} // ⚠️ v440
+if(table==='debts'){var __ex=(DB.expenses||[]).filter(function(x){return (x.source==='accrued_expense'||x.source==='debt_discount')&&x.debt_id===id;});for(var __q=0;__q<__ex.length;__q++){DB.expenses=DB.expenses.filter(function(x){return x.id!==__ex[__q].id;});await dbDelete('expenses',__ex[__q].id,__ex[__q]);}} // ⚠️ v440
+var __oldRow = (DB[table]||[]).find(function(x){return x&&x.id===id;}); // v129 — نلقط نسخة الصف كاملة قبل ما نشيلها، عشان سجل النشاط يحفظها
   DB[table]=DB[table].filter(function(x){return x.id!==id;});
   await dbDelete(table,id,__oldRow);
   if(cb)cb();
@@ -13373,6 +13392,9 @@ async function saveSale(){
     }
   }
   window.__saleEmptyOk=false;
+  // ⚠️ v434 — مدفوع أكبر من الإجمالي (كان بيتحفظ ساكت ويزوّد الكاش)
+  if((_saleItems.length||_saleServices.length)&&paid>total+0.005&&!window.__saleOverOk)return confirmAction('⚠️ المدفوع '+fmt(paid)+' أكبر من إجمالي الفاتورة '+fmt(total)+'.\nالزيادة '+fmt(paid-total)+' هتدخل الكاش. تحفظ كده؟',function(){window.__saleOverOk=true;saveSale();});
+  window.__saleOverOk=false;
   var isVisitOnly=!_saleItems.length&&!_saleServices.length&&!paid; // سجل زيارة بدون بيع
   if(!_saleItems.length&&!_saleServices.length&&paid)total=paid;
   var __credit=0;
@@ -16421,7 +16443,8 @@ function openDebtModal(type){
     fld('debt-desc','البيان','text','','مثال: فاتورة صيانة')+
     fld('debt-total','المبلغ الكلي (ج)','number','','',true)+
     fld('debt-paid','المدفوع الآن (ج)','number','0')+
-    dateField('debt-date','📅 التاريخ',null)+
+    '<div class="field"><label>نوع الدين (إجباري)</label><select id="debt-kind" style="width:100%;padding:11px;font-family:inherit;border-radius:10px;border:1.5px solid #e2e8f0"><option value="">— اختار —</option>'+(type==='customer'?'<option value="loan">سلفة: إديته فلوس (بتنزل من النقدية)</option><option value="old">رصيد قديم قبل التطبيق</option>':'<option value="expense">مصروف مستحق (إيجار، كهربا...)</option><option value="loan">سلفة: أخدت منه فلوس (بتزيد النقدية)</option><option value="old">رصيد قديم قبل التطبيق</option>')+'</select><div style="font-size:11px;color:#94a3b8;margin-top:3px">بضاعة أو شغل؟ سجّله من الفواتير أو المشتريات مش من هنا.</div></div>'+
+dateField('debt-date','📅 التاريخ',null)+
     '<div class="modal-actions"><button class="btn btn-'+(type==='customer'?'primary':'red')+' btn-full" onclick="__runOnce(this,function(){return saveDebt(\''+type+'\')})">إضافة</button><button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>';
   initAC('debt-name',type==='customer'?'customers':'suppliers');
   openModal();
@@ -16435,14 +16458,17 @@ async function saveDebt(type){
   if(_blockIfClosedMonth(v('debt-date')))return;
   var paid=+v('debt-paid')||0;
   if(paid<0||paid>total+0.005)return showToast('⚠️ المدفوع لازم يكون بين صفر وإجمالي الدين ('+fmt(total)+')','#dc2626'); // ⚠️ v308
-  var descVal=v('debt-desc');
-  var obj={id:genId(),type:type,name:name,desc:descVal,details:descVal,total:total,paid:paid,date:v('debt-date'),payments:paid>0?[{amount:paid,date:v('debt-date')}]:[]};
+  var _kind=v('debt-kind');if(!_kind)return showToast('⚠️ اختار نوع الدين','#dc2626');
+var descVal=v('debt-desc');
+  var obj={id:genId(),type:type,name:name,desc:descVal,details:descVal,total:total,paid:paid,date:v('debt-date'),payments:paid>0?[{amount:paid,date:v('debt-date')}]:[],kind:_kind};
+var _accExp=null;if(type==='supplier'&&_kind==='expense'){_accExp={id:genId(),label:'مصروف مستحق — '+name,amount:total,type:'مصروف مستحق',note:descVal||'',date:v('debt-date'),source:'accrued_expense',debt_id:obj.id};DB.expenses.unshift(_accExp);} // ⚠️ v440
   DB.debts.unshift(obj);
   await persist();
   // إصلاح جذري v102: الدين اليدوي (اللي مش جايّ من فاتورة بيع أو مشترى) كان بيتحفظ محليًا بس
   // من غير ما يتبعت للسيرفر أبدًا (dbUpsert كانت ناقصة هنا) — يعني بيختفي تمامًا من أي جهاز
   // تاني، وأي "تفريغ" (Pull) لاحق من السيرفر كان ممكن يرجّع النسخة الناقصة. اتصلح نهائيًا.
   await dbUpsert('debts',obj);
+if(_accExp)await dbUpsert('expenses',_accExp);
   addArchive(type==='customer'?'customers':'suppliers',name);
   await persist();
   closeModal();renderDebts();
@@ -16472,6 +16498,7 @@ async function saveEditDebt(id){
     if(!confirm('⚠️ الدين ده مرتبط بـ'+(__oldDebtForGuard.source_purchase_id?'مشترى':'فاتورة بيع')+'.\nتغيير إجماليه من هنا (من '+fmt(__oldDebtForGuard.total||0)+' إلى '+fmt(__newTotE)+') مش بيغيّر '+(__oldDebtForGuard.source_purchase_id?'المشترى':'الفاتورة')+' نفسها، فالأرقام ممكن تختلف.\nالأفضل تعدّل '+(__oldDebtForGuard.source_purchase_id?'المشترى':'الفاتورة')+' نفسها.\n\nتكمل برضه؟'))return;
   }
   var update={name:v('debt-name-e'),desc:v('debt-desc-e'),details:v('debt-desc-e'),total:__newTotE};
+var _ae=(DB.expenses||[]).find(function(x){return x.source==='accrued_expense'&&x.debt_id===id;});if(_ae){DB.expenses=patchRow(DB.expenses,_ae.id,{amount:__newTotE});await dbUpdate('expenses',_ae.id,{amount:__newTotE});} // ⚠️ v440
   DB.debts=patchRow(DB.debts,id,update);
   await persist();
   // إصلاح جذري v102: نفس مشكلة saveDebt — التعديل كان بيتحفظ محليًا بس وميتبعتش للسيرفر.
@@ -16491,7 +16518,8 @@ function openPayDebtModal(id){
     '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="color:#64748b">مدفوع سابقاً</span><b style="color:#16a34a">'+fmt(d.paid||0)+'</b></div>'+
     '<div style="display:flex;justify-content:space-between;font-size:15px;font-weight:900;border-top:1px solid #e2e8f0;padding-top:7px"><span>المتبقي</span><b style="color:#dc2626">'+fmt(rem)+'</b></div></div>'+
     fld('pay-amount','مبلغ السداد (ج)','number',rem)+
-    dateField('pay-date','📅 تاريخ السداد',null)+
+(_dscEligible(d)?fld('pay-disc','خصم عند السداد (ج) — اختياري','number','')+fld('pay-disc-reason','سبب الخصم (إجباري لو فيه خصم)','text',''):'<div style="font-size:11px;color:#94a3b8;margin-bottom:6px">الخصم متاح لديون العملاء، وللموردين المربوطين بفاتورة شرا أو «مصروف مستحق»</div>')+
+    dateField('pay-date','📅 تاريخ السداد',null)+_debtPayHist(d)+
     '<div class="modal-actions"><button class="btn btn-green btn-full" onclick="__runOnce(this,function(){return payDebt(\''+id+'\');})">✅ تأكيد</button><button class="btn btn-outline btn-full" onclick="closeModal()">إلغاء</button></div>';
   openModal();
 }
@@ -16506,8 +16534,17 @@ async function payDebt(id){
     showToast('🚫 مفيش صلاحية سداد ديون. كلم المالك.', '#dc2626');
     return;
   }
-  var amount=+v('pay-amount');
-  if(!amount||amount<=0)return showToast('⚠️ المبلغ غير صحيح','#dc2626');
+  var amount=+v('pay-amount'),_disc=money(+v('pay-disc')||0),_dr=(v('pay-disc-reason')||'').trim();
+if((!amount||amount<=0)&&!(_disc>0))return showToast('⚠️ المبلغ غير صحيح','#dc2626');
+if(_disc>0){ // ⚠️ v439 — خصم عند السداد
+  var _d0=DB.debts.find(function(x){return x.id===id;});if(!_d0)return;
+  if(!_dscEligible(_d0))return showToast('⚠️ الخصم مش متاح للدين ده (مورد يدوي من غير فاتورة شرا أو مصروف مستحق)','#dc2626');
+  if(!_dr)return showToast('⚠️ اكتب سبب الخصم','#dc2626');
+  if(_blockIfClosedMonth(v('pay-date')))return;
+  if((amount>0?amount:0)+_disc>money(_d0.total-(_d0.paid||0))+0.005)return showToast('⚠️ السداد + الخصم أكبر من المتبقي','#dc2626');
+  await _dscDebtStep(id,_disc,v('pay-date'),_dr);
+  if(!(amount>0)){await persist();closeModal();renderDebts();renderHome();showToast('✅ اتسجل الخصم '+fmt(_disc),'#16a34a');return;}
+}
   // ⚠️ v175 — سداد بتاريخ داخل شهر مقفول بيغيّر رصيد الكاش المقفول تاريخيًا، فممنوع برضه
   if(_blockIfClosedMonth(v('pay-date')))return;
   var d=DB.debts.find(function(x){return x.id===id;});if(!d)return;
@@ -16574,6 +16611,7 @@ function openPayGroupDebt(name,type){
         '<b style="color:#dc2626">'+fmt(rem)+'</b></div>';
     }).join('')+'</div>'+
     fld('group-pay-amount','مبلغ السداد (ج)','number',totalRem)+
+fld('group-pay-disc','خصم عند السداد (ج) — اختياري (للديون المربوطة بفواتير)','number','')+fld('group-pay-disc-reason','سبب الخصم (إجباري لو فيه خصم)','text','')+
     dateField('group-pay-date','📅 تاريخ السداد',null)+
     '<div class="modal-actions">'+
     '<button class="btn btn-green btn-full" onclick="__runOnce(this,function(){return payGroupDebts('+jsStr(name)+',\''+type+'\');})">✅ تأكيد السداد</button>'+
@@ -16586,19 +16624,22 @@ async function payGroupDebts(name,type){
     showToast('🚫 مفيش صلاحية سداد ديون. كلم المالك.', '#dc2626');
     return;
   }
-  var amount=+v('group-pay-amount');
-  if(!amount||amount<=0)return showToast('⚠️ المبلغ غير صحيح','#dc2626');
+  var amount=+v('group-pay-amount'),discLeft=money(+v('group-pay-disc')||0),_gr=(v('group-pay-disc-reason')||'').trim();
+if((!amount||amount<=0)&&!(discLeft>0))return showToast('⚠️ المبلغ غير صحيح','#dc2626');
+if(discLeft>0&&!_gr)return showToast('⚠️ اكتب سبب الخصم','#dc2626');
+amount=amount>0?amount:0;
   var payDate=v('group-pay-date');
   if(_blockIfClosedMonth(payDate))return; // ⚠️ v308 — حارس الإقفال على السداد الجماعي (كان ناقص — payDebt الفردي عنده)
   var debts=DB.debts.filter(function(d){
     return normalizeAr(d.name)===normalizeAr(name)&&d.type===type&&(d.total-(d.paid||0))>0;
   }).sort(function(a,b){return (a.date||'')>(b.date||'')?1:-1;});
   var remaining=amount,updated=0;
-  for(var i=0;i<debts.length&&remaining>0;i++){
+  for(var i=0;i<debts.length&&(remaining>0||discLeft>0);i++){
     var d=debts[i];
     var _lk2=_autoLinkDebtSync(d); // v252
     var rem=d.total-(d.paid||0);
-    var toAdd=Math.min(remaining,rem);
+    if(discLeft>0&&_dscEligible(d)){var _td=Math.min(discLeft,rem);await _dscDebtStep(d.id,_td,payDate,_gr);discLeft=money(discLeft-_td);updated++;d=DB.debts.find(function(x){return x.id===d.id;});rem=d.total-(d.paid||0);}
+var toAdd=Math.min(remaining,rem);if(toAdd<=0)continue;
     var newPaid=(d.paid||0)+toAdd;
     var newPayments=(d.payments||[]).concat([{amount:toAdd,date:payDate,collected_by:(window.__currentProfile?window.__currentProfile.id:null)}]); // ⚠️ v308 — مين حصّل (زي payDebt)
     DB.debts=patchRow(DB.debts,d.id,{paid:newPaid,payments:newPayments});
@@ -16628,7 +16669,8 @@ async function payGroupDebts(name,type){
   await persist();
   closeModal();renderDebts();renderHome();
   // ⚠️ v308 — الرسالة بتعرض المبلغ اللي اتوزّع فعلًا مش المطلوب (التسجيل نفسه كان صح بالمتبقي لكل دين)
-  var __dist=money(amount-remaining);
+  if(discLeft>0.005)showToast('ℹ️ خصم '+fmt(discLeft)+' ما اتطبقش (مفيش ديون مربوطة بفواتير)','#2563eb');
+var __dist=money(amount-remaining);
   if(!updated) showToast('ℹ️ مفيش ديون متبقية على الاسم ده — مفيش حاجة اتسجّلت','#2563eb');
   else if(remaining>0.005) showToast('ℹ️ اتسجّل '+fmt(__dist)+' بس على '+updated+' فاتورة — الباقي '+fmt(money(remaining))+' زيادة عن المتبقي ومش اتسجّل','#2563eb');
   else showToast('✅ تم سداد '+fmt(__dist)+' على '+updated+' فاتورة','#16a34a');
@@ -20371,6 +20413,198 @@ function _invVerifyCycleSnapshots(){
   if(orphan>0.5)out.push({lvl:'warn',msg:'💸 مدفوع لمستثمري البضاعة '+fmt(orphan)+' مربوط بدورة توزيع مش موجودة'});
   return out;
 }
+// ⚠️ v432 — أداة إصلاح: دفعات أرباح مستثمري بضاعة مربوطة بدورة اتعوّضت (cycle_id مش موجود). معاينة ← نسخة احتياطية ← تنفيذ. مبتغيّرش أي رقم، بيربط الدفعة بالدورة الحالية اللي بتغطي تاريخها وفيها المستثمر في goods_shares ومفيهاش الدفعة دي.
+function _invRelinkPlan(){
+  var cycles=(DB.accounts&&DB.accounts.profit_cycles)||[],ids={},plan=[],skipped=[];cycles.forEach(function(c){ids[c.id]=c;});
+  _invList().forEach(function(inv){(inv.ledger||[]).forEach(function(e){
+    if(e.type!=='profit'||!e.cycle_id||ids[e.cycle_id])return;
+    var cand=cycles.filter(function(c){return (c.date_from||'')<=e.date&&e.date<=(c.date_to||'9999')&&(c.goods_shares||[]).some(function(g){return g.investor_id?g.investor_id===inv.id:g.name===inv.name;})&&!(c.goods_payouts||[]).some(function(p){return p.entry_id===e.id;});});
+    if(cand.length===1)plan.push({inv:inv,e:e,c:cand[0],old:e.cycle_id});else skipped.push({inv:inv,e:e,n:cand.length});
+  });});
+  return {plan:plan,skipped:skipped};
+}
+// ⚠️ v433 — دفعات نسبتها متقرّبة (33 بدل 33.333333): معاينة ← نسخة احتياطية ← تنفيذ
+function _invPctFixPlan(){return _invBatches().map(function(b){var i=_invById(b.investor_id);if(!i||(b.pct_hist&&b.pct_hist.length))return null;var d=Math.abs((+i.pct||0)-(+b.pct||0));return d>0.0001&&d<0.5?{b:b,inv:i,from:+b.pct,to:+i.pct}:null;}).filter(Boolean);}
+function openPctFixPreview(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var plan=_invPctFixPlan();
+  document.getElementById('modal-title').textContent='🎯 تصحيح نسبة الدفعات';
+  document.getElementById('modal-body').innerHTML=(plan.length?'<div style="font-size:12px;margin-bottom:8px">معاينة بس. الدورات المحفوظة مش هتتغيّر.</div>'+plan.map(function(x){var cur=_invBatchStats(x.b).share,nw=_invBatchStats(Object.assign({},x.b,{pct:x.to})).share;return '<div style="background:#f1f5f9;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:12.5px;line-height:1.8"><b>'+esc(x.inv.name)+'</b> — '+esc(x.b.title||'دفعة')+'<br>النسبة '+x.from+'% ← '+x.to+'%<br>نصيبه '+fmt(cur)+' ← <b>'+fmt(nw)+'</b></div>';}).join('')+'<button class="btn btn-primary btn-full" onclick="__runOnce(this,execPctFix)">✅ نفّذ التصحيح</button>':'<div style="text-align:center;padding:14px">✅ كل الدفعات مطابقة لنسبة المستثمر</div>')+'<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">رجوع</button></div>';
+  openModal();
+}
+async function execPctFix(){
+  if(_invGuard(null))return;var plan=_invPctFixPlan();if(!plan.length)return;
+  _invBackup('قبل تصحيح نسبة الدفعات');
+  plan.forEach(function(x){x.b.pct=x.to;_invAudit('pct_fix','batch',x.b.id,{investor:x.inv.name,from:x.from,to:x.to});});
+  await persist();showToast('✅ اتصححت '+plan.length+' دفعة','#16a34a');openPctFixPreview();
+}
+// ⚠️ v434 — فواتير عليها باقي ومالهاش دين
+function _noDebtSales(){return DB.sales.filter(function(s){return (s.total||0)-(s.paid||0)>0.005&&!DB.debts.some(function(d){return d.source_sale_id===s.id;});});}
+function openNoDebtSales(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var l=_noDebtSales();
+  document.getElementById('modal-title').textContent='🧾 فواتير من غير دين';
+  document.getElementById('modal-body').innerHTML=(l.length?l.map(function(s){var other=DB.debts.filter(function(d){return d.type==='customer'&&d.name===s.customer&&(d.total||0)-(d.paid||0)>0.005;}).reduce(function(t,d){return t+d.total-(d.paid||0);},0);
+    return '<div style="background:#f1f5f9;border-radius:10px;padding:8px 11px;margin-bottom:8px;font-size:12.5px;line-height:1.8"><b>'+esc(s.customer||'بدون اسم')+'</b><br>'+esc(s.date)+' — الباقي <b>'+fmt(s.total-(s.paid||0))+'</b>'+(other?'<br>⚠️ عليه ديون تانية '+fmt(other)+'، اتأكد إنها مش نفس المبلغ':'')+'<button class="btn btn-primary btn-full" data-sid="'+esc(s.id)+'" onclick="addMissingDebt(this.dataset.sid)">➕ سجّل دين</button></div>';}).join('')+'<div style="font-size:12px">لو العميل دفع فعلًا، ما تسجلش دين، وعدّل «المدفوع» في الفاتورة.</div>':'<div style="text-align:center;padding:14px">✅ كل الفواتير اللي عليها باقي ليها دين</div>')+'<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">رجوع</button></div>';
+  openModal();
+}
+function addMissingDebt(id){
+  if(_invGuard(null))return;var s=_noDebtSales().find(function(x){return String(x.id)===String(id);});if(!s)return;
+  confirmAction('تسجيل دين '+fmt(s.total-(s.paid||0))+' على '+(s.customer||'بدون اسم')+'؟',async function(){
+    if(!_noDebtSales().some(function(x){return x.id===s.id;}))return;
+    var debt={id:genId(),type:'customer',name:s.customer,
+          desc:'فاتورة'+(s.serial?' — '+s.serial:''),
+          details:'فاتورة'+(s.serial?' — '+s.serial:''),
+          total:s.total-(s.paid||0),paid:0,date:s.date,payments:[],source_sale_id:s.id};
+    DB.debts.unshift(debt);await dbUpsert('debts',debt);await persist();showToast('✅ اتسجل الدين','#16a34a');openNoDebtSales();
+  });
+}
+// ⚠️ v436 — أسطر شرا قديمة مش مربوطة بصنف (اسم الصنف اتغيّر بعد الشرا)
+function _unlinkedBuys(){var nm=function(x){return normalizeAr(String(x||'')).replace(/\s+/g,' ').trim();},have={};DB.products.forEach(function(p){have[nm(p.name)]=1;});var o=[];
+  DB.purchases.forEach(function(pu){(pu.items||[]).forEach(function(it,i){if(it.productId==='__new__'&&it.addToStock!==false&&!it.scrapMachineId&&!have[nm(it.name)])o.push({pu:pu,it:it,i:i});});});return o;}
+function openUnlinkedBuys(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var l=_unlinkedBuys();
+  document.getElementById('modal-title').textContent='🔗 مشتريات مش مربوطة بصنف';
+  document.getElementById('modal-body').innerHTML=(l.length?l.map(function(x){var w=normalizeAr(x.it.name||'').split(/\s+/);
+    var sc=function(p){var n=normalizeAr(p.name||'');return w.filter(function(t){return t.length>1&&n.indexOf(t)>=0;}).length;};
+    var one=DB.products.filter(function(p){var n=normalizeAr(p.name||'').trim().split(/\s+/);return n.length===w.length+1&&w.every(function(t){return n.indexOf(t)>=0;});});var sug=one.length===1?one[0]:null;
+    var opts=DB.products.slice().sort(function(a,b){return sc(b)-sc(a);}).map(function(p){return '<option value="'+esc(p.id)+'"'+(p===sug?' selected':'')+'>'+esc(p.name)+'</option>';}).join('');
+    return '<div style="background:#f1f5f9;border-radius:10px;padding:8px 11px;margin-bottom:8px;font-size:12.5px;line-height:1.8"><b>'+esc(x.it.name)+'</b> × '+fmtQty(x.it.qty)+'<br>'+esc(x.pu.date)+'<select class="ub-sel" data-pu="'+esc(x.pu.id)+'" data-i="'+x.i+'" style="width:100%;padding:8px;font-family:inherit"><option value="">— اختار الصنف (أو سيبه) —</option>'+opts+'</select></div>';}).join('')+'<button class="btn btn-primary btn-full" onclick="saveUnlinkedBuys()">🔗 اربط اللي اخترته</button>':'<div style="text-align:center;padding:14px">✅ كل المشتريات مربوطة</div>')+'<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">رجوع</button></div>';
+  openModal();
+}
+function saveUnlinkedBuys(){
+  if(_invGuard(null))return;
+  var pick=[].slice.call(document.querySelectorAll('.ub-sel')).filter(function(e){return e.value;}).map(function(e){var x=_unlinkedBuys().find(function(u){return String(u.pu.id)===e.dataset.pu&&u.i===+e.dataset.i;});var p=DB.products.find(function(q){return String(q.id)===e.value;});return x&&p?{x:x,p:p}:null;}).filter(Boolean);
+  if(!pick.length)return showToast('اختار صنف واحد على الأقل','#d97706');
+  confirmAction('تربط؟\n'+pick.map(function(k){return k.x.it.name+' ← '+k.p.name;}).join('\n'),async function(){
+    for(var k of pick){k.x.it.productId=k.p.id;await dbUpsert('purchases',k.x.pu);}
+    await persist();showToast('✅ اتربط '+pick.length,'#16a34a');openUnlinkedBuys();
+  });
+}
+// ⚠️ v437 — تصحيح النقدية من أول المدة
+function _lateScrapBuys(){return DB.purchases.filter(function(p){return String(p.supplier||'').indexOf('تسجيل لاحق')>=0&&(+p.paid||0)>0;});}
+function _capSum(){return (DB.accounts.capital||[]).reduce(function(t,c){return t+(+c.amount||0);},0);}
+function openStartFix(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var day1=(DB.accounts.capital||[]).map(function(c){return c.date;}).sort()[0]||'';
+  var val=(+DB.accounts.opening_inventory_value)||_capSum();
+  document.getElementById('modal-title').textContent='🧮 تصحيح نقدية أول المدة';
+  document.getElementById('modal-body').innerHTML='<div style="font-size:12.5px;margin-bottom:6px">رأس المال اللي كان <b>بضاعة</b> مش كاش:</div><input id="sf-val" type="number" value="'+val+'" oninput="_startFixPreview()" style="width:100%;padding:9px;font-family:inherit;text-align:center">'+
+    '<div style="font-size:12.5px;margin:8px 0 4px">ماكينات متسجلة إنها مدفوعة كاش. علّم اللي <b>كانت عندك من قبل</b>:</div>'+_lateScrapBuys().map(function(p){return '<label style="display:block;font-size:12.5px;background:#f1f5f9;border-radius:8px;padding:6px 9px;margin-bottom:4px"><input type="checkbox" class="sf-p" value="'+esc(p.id)+'"'+(p.date===day1?' checked':'')+' onchange="_startFixPreview()"> '+esc((p.items&&p.items[0]&&p.items[0].name)||'')+' — '+fmt(p.paid)+' — '+esc(p.date)+'</label>';}).join('')+
+    '<div id="sf-out" style="background:#fef3c7;border-radius:10px;padding:8px 11px;margin:8px 0;font-size:13px;line-height:1.9"></div><button class="btn btn-primary btn-full" onclick="execStartFix()">✅ نفّذ</button><div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">رجوع</button></div>';
+  openModal();_startFixPreview();
+}
+function _startFixPicked(){var ids=[].slice.call(document.querySelectorAll('.sf-p:checked')).map(function(e){return e.value;});return _lateScrapBuys().filter(function(p){return ids.indexOf(String(p.id))>=0;});}
+function _startFixPreview(){
+  var B=_computeBalanceSheet(),back=_startFixPicked().reduce(function(t,p){return t+(+p.paid||0);},0),after=B.cash+back-((+v('sf-val')||0)-(+DB.accounts.opening_inventory_value||0));
+  document.getElementById('sf-out').innerHTML='النقدية دلوقتي: <b>'+fmt(B.cash)+'</b><br>النقدية بعد التصحيح: <b>'+fmt(after)+'</b>'+(after<0?'<br>⚠️ لسه بالسالب: فيه غلط تاني غير دول.':'');
+}
+function execStartFix(){
+  if(_invGuard(null))return;var val=+v('sf-val')||0,list=_startFixPicked();
+  confirmAction('هيتمسح '+list.length+' سجل شرا ماكينات (الماكينات وقطعها تفضل)، وقيمة بضاعة أول المدة تبقى '+fmt(val)+'. خدت نسخة احتياطية؟',async function(){
+    _invBackup('قبل تصحيح نقدية أول المدة');
+    var old=+DB.accounts.opening_inventory_value||0;
+    for(var p of list){var mids=(p.items||[]).map(function(i){return i.scrapMachineId;}).filter(Boolean);await delPurchaseExec(p.id,false);mids.forEach(function(m){_scrapPatchMachine(m,{no_purchase:true});});}
+    DB.accounts.opening_inventory_value=val;_invAudit('start_cash_fix','accounts','opening',{from:old,to:val,removed:list.map(function(p){return {id:p.id,paid:p.paid};})});
+    await persist();showToast('✅ اتصحح','#16a34a');openStartFix();
+  });
+}
+// ⚠️ v438 — أسطر قديمة بكود صنف مش موجود: ربط بالاسم لو صنف واحد بالظبط
+function _oldIdLines(){var nm=function(x){return normalizeAr(String(x||'')).replace(/\s+/g,' ').trim();},ids={},byn={},o=[];
+  DB.products.forEach(function(p){ids[p.id]=1;var k=nm(p.name);(byn[k]=byn[k]||[]).push(p);});
+  var scan=function(tb,rows){rows.forEach(function(r){(r.items||[]).forEach(function(it){if(!it.productId||it.productId==='__new__'||ids[it.productId]||it.scrapMachineId)return;var m=byn[nm(it.name)];o.push({tb:tb,r:r,it:it,p:m&&m.length===1?m[0]:null});});});};
+  scan('sales',DB.sales);scan('purchases',DB.purchases);return o;}
+function openOldIdLines(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var l=_oldIdLines(),ok=l.filter(function(x){return x.p;});
+  document.getElementById('modal-title').textContent='🧷 أسطر بكود صنف قديم';
+  document.getElementById('modal-body').innerHTML='<div style="font-size:13px;line-height:1.9;background:#f1f5f9;border-radius:10px;padding:8px 11px;margin-bottom:8px">هتتربط بالاسم: <b>'+ok.length+'</b><br>مش هتتربط (اسم مش لاقيه أو متكرر): <b>'+(l.length-ok.length)+'</b><br>بيتغيّر كود الصنف بس، مفيش مبلغ ولا كمية.</div>'+
+    ok.slice(0,40).map(function(x){return '<div style="font-size:12px;padding:3px 0;border-bottom:1px solid #e2e8f0">'+esc(x.r.date)+' — '+esc(x.it.name)+'</div>';}).join('')+
+    (ok.length?'<button class="btn btn-primary btn-full" style="margin-top:8px" onclick="execOldIdLines()">✅ اربط '+ok.length+'</button>':'<div style="text-align:center;padding:10px">✅ مفيش حاجة تتربط</div>')+'<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">رجوع</button></div>';
+  openModal();
+}
+function execOldIdLines(){
+  if(_invGuard(null))return;var ok=_oldIdLines().filter(function(x){return x.p;});if(!ok.length)return;
+  confirmAction('تربط '+ok.length+' سطر بالاسم؟ خدت نسخة احتياطية؟',async function(){
+    _invBackup('قبل ربط أكواد الأصناف');var rows=[];
+    ok.forEach(function(x){x.it.productId=x.p.id;if(rows.indexOf(x)<0&&!rows.some(function(y){return y.r===x.r;}))rows.push(x);});
+    for(var x of rows)await dbUpsert(x.tb,x.r);
+    await persist();showToast('✅ اتربط '+ok.length,'#16a34a');openOldIdLines();
+  });
+}
+// ⚠️ v439 — خصم عند السداد + حذف سداد
+function _dscAcc(d){return (DB.expenses||[]).find(function(x){return x.source==='accrued_expense'&&x.debt_id===d.id;});}
+function _dscManual(d){return (d.type==='customer'&&!d.source_sale_id)||(d.type==='supplier'&&!d.source_purchase_id&&d.kind==='expense'&&!!_dscAcc(d));}
+function _dscEligible(d){return _dscManual(d)||(d.type==='customer'?!!(d.source_sale_id&&DB.sales.some(function(x){return x.id===d.source_sale_id;})):!!(d.source_purchase_id&&DB.purchases.some(function(x){return x.id===d.source_purchase_id;})));}
+async function _dscManualApply(d,D,date,ref){
+  if(d.type==='customer'){
+    if(D>0){var ex={id:genId(),label:'خصم/تنازل — '+d.name,amount:D,type:'خصم عند السداد',note:'',date:date||new Date().toISOString().slice(0,10),source:'debt_discount',debt_id:d.id};DB.expenses.unshift(ex);await dbUpsert('expenses',ex);return ex.id;}
+    var old=(DB.expenses||[]).find(function(x){return x.id===ref;});if(old){DB.expenses=DB.expenses.filter(function(x){return x.id!==ref;});await dbDelete('expenses',ref,old);}return null;}
+  var ac=_dscAcc(d),na=money(ac.amount-D);DB.expenses=patchRow(DB.expenses,ac.id,{amount:na});await dbUpdate('expenses',ac.id,{amount:na});return null;}
+async function _dscApply(d,disc,sign,date,ref){var D=money(disc)*(sign||1);
+  if(_dscManual(d))return await _dscManualApply(d,D,date,ref);
+  if(d.type==='customer'){var sl=DB.sales.find(function(x){return x.id===d.source_sale_id;});var ns={discount:Math.max(0,money((sl.discount||0)+D)),total:money(sl.total-D)};ns.status=_saleStatusOf(Object.assign({},sl,ns));DB.sales=patchRow(DB.sales,sl.id,ns);await dbUpdate('sales',sl.id,ns);}
+  else{var pu=DB.purchases.find(function(x){return x.id===d.source_purchase_id;});var ex=money((pu.extra_cost||0)-D),plan=_purchCostPlan(pu,pu.items||[],ex);DB.purchases=patchRow(DB.purchases,pu.id,{extra_cost:ex});await dbUpdate('purchases',pu.id,{extra_cost:ex});
+    for(var i=0;i<plan.length;i++){var pl=plan[i],up={};if(Math.abs(pl.B1-pl.B0)>=0.005)up.buy_price=pl.B1;if(Math.abs(pl.L1-pl.L0)>=0.005)up.landed_cost=pl.L1;if(Object.keys(up).length){DB.products=patchRow(DB.products,pl.pid,up);await dbUpdate('products',pl.pid,up);}}}}
+async function _dscDebtStep(id,disc,date,reason){var d=DB.debts.find(function(x){return x.id===id;});
+  var _ref=await _dscApply(d,disc,1,date);var upd={total:money(d.total-disc),payments:(d.payments||[]).concat([{amount:0,discount:money(disc),reason:reason,date:date,kind:'discount',ref:_ref||null,non_cash:true,collected_by:(window.__currentProfile?window.__currentProfile.id:null)}])};
+  DB.debts=patchRow(DB.debts,id,upd);await dbUpdate('debts',id,upd);}
+function _debtPayHist(d){var h=(d.payments||[]).map(function(p,i){return '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:5px 0;border-bottom:1px solid #e2e8f0"><span>'+esc(p.date||'')+' — '+(p.kind==='discount'?'خصم '+fmt(p.discount)+' ('+esc(p.reason||'')+')':fmt(p.amount))+'</span><button class="btn btn-outline" style="padding:2px 9px" data-d="'+esc(d.id)+'" data-i="'+i+'" onclick="delDebtPay(this.dataset.d,+this.dataset.i)">🗑</button></div>';}).join('');return h?'<div style="margin-top:10px;font-size:12px;font-weight:800">سدادات سابقة (امسح الغلط وسجّله تاني)</div>'+h:'';}
+function delDebtPay(id,idx){
+  var d=DB.debts.find(function(x){return x.id===id;});if(!d)return;var p=(d.payments||[])[idx];if(!p)return;
+  if(!window.__isOwner&&!__hasPerm('debts','can_delete'))return showToast('🚫 مفيش صلاحية','#dc2626');
+  if(_blockIfClosedMonth(p.date))return;
+  confirmAction('تمسح '+(p.kind==='discount'?'الخصم '+fmt(p.discount):'السداد '+fmt(p.amount))+' بتاريخ '+(p.date||'')+'؟',async function(){
+    var d=DB.debts.find(function(x){return x.id===id;}),p=(d.payments||[])[idx];if(!p)return;var rest=d.payments.filter(function(_,i){return i!==idx;});
+    if(p.kind==='discount'){await _dscApply(d,p.discount,-1,p.date,p.ref);var u={total:money(d.total+p.discount),payments:rest};DB.debts=patchRow(DB.debts,id,u);await dbUpdate('debts',id,u);}
+    else{var a=p.amount||0,u2={paid:Math.max(0,money((d.paid||0)-a)),payments:rest};DB.debts=patchRow(DB.debts,id,u2);await dbUpdate('debts',id,u2);
+      if(d.source_sale_id){var sl=DB.sales.find(function(x){return x.id===d.source_sale_id;});if(sl){var sp={paid:Math.max(0,money((sl.paid||0)-a))};sp.status=_saleStatusOf(Object.assign({},sl,sp));DB.sales=patchRow(DB.sales,sl.id,sp);await dbUpdate('sales',sl.id,sp);}}
+      if(d.source_purchase_id){var pu=DB.purchases.find(function(x){return x.id===d.source_purchase_id;});if(pu){var pp={paid:Math.max(0,money((pu.paid||0)-a))};DB.purchases=patchRow(DB.purchases,pu.id,pp);await dbUpdate('purchases',pu.id,pp);}}}
+    await persist();showToast('✅ اتمسح','#16a34a');renderDebts();renderHome();openPayDebtModal(id);
+  });
+}
+// ⚠️ v442 — دفعات مكررة (مجموع الدفعات أكبر من المدفوع)
+function _dupPays(){var o=[];DB.debts.forEach(function(d){var ps=d.payments||[],sum=ps.reduce(function(t,p){return t+(p.kind==='discount'?0:(+p.amount||0));},0),extra=money(sum-(d.paid||0));if(extra<=0.5)return;
+  var keep=[],drop=[],seen={};ps.forEach(function(p){var k=[p.date,p.amount,p.collected_by||''].join('|');if(p.kind!=='discount'&&seen[k]&&extra-drop.reduce(function(t,x){return t+(+x.amount||0);},0)>=(+p.amount||0)-0.005)drop.push(p);else{seen[k]=1;keep.push(p);}});
+  if(drop.length)o.push({d:d,keep:keep,drop:drop});});return o;}
+function openDupPays(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var l=_dupPays();
+  document.getElementById('modal-title').textContent='🧹 دفعات مكررة';
+  document.getElementById('modal-body').innerHTML=(l.length?'<div style="font-size:12px;margin-bottom:8px">بيشيل التكرار من سجل الدفعات بس. المدفوع والفاتورة والكاش ما بيتغيروش.</div>'+l.map(function(x){return '<div style="background:#f1f5f9;border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:12.5px;line-height:1.8"><b>'+esc(x.d.name)+'</b> — المدفوع '+fmt(x.d.paid)+'<br>هيتشال: '+x.drop.map(function(p){return fmt(p.amount)+' ('+esc(p.date||'')+')';}).join('، ')+'</div>';}).join('')+'<button class="btn btn-primary btn-full" onclick="execDupPays()">✅ نظّف '+l.length+'</button>':'<div style="text-align:center;padding:14px">✅ مفيش دفعات مكررة</div>')+'<div class="modal-actions"><button class="btn btn-outline btn-full" onclick="closeModal()">رجوع</button></div>';
+  openModal();
+}
+function execDupPays(){
+  if(_invGuard(null))return;var l=_dupPays();if(!l.length)return;
+  confirmAction('تشيل '+l.reduce(function(t,x){return t+x.drop.length;},0)+' دفعة مكررة؟ خدت نسخة احتياطية؟',async function(){
+    _invBackup('قبل تنضيف الدفعات المكررة');
+    for(var x of l){DB.debts=patchRow(DB.debts,x.d.id,{payments:x.keep});await dbUpdate('debts',x.d.id,{payments:x.keep});}
+    await persist();showToast('✅ اتنضف','#16a34a');openDupPays();
+  });
+}
+function openCycleRelinkPreview(){
+  if(!window.__isOwner)return showToast('🚫 للمالك بس','#dc2626');
+  var r=_invRelinkPlan(),sum=function(a){return (a||[]).reduce(function(t,x){return t+(+x.amount||0);},0);};
+  document.getElementById('modal-title').textContent='🔗 إصلاح ربط دفعات المستثمرين بالدورات';
+  document.getElementById('modal-body').innerHTML=
+    '<div style="font-size:12px;line-height:1.8;background:#f1f5f9;border-radius:10px;padding:10px;margin-bottom:8px">معاينة بس — مفيش حاجة اتغيّرت. التنفيذ بيعمل نسخة احتياطية الأول، ومبيغيّرش أي رصيد أو ربح، بيربط الدفعة بالدورة الصح ويضيفها في «المدفوع لمستثمري البضاعة» جوه الدورة.</div>'+
+    (r.plan.length?r.plan.map(function(x){return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:11px;padding:9px 11px;margin-bottom:6px;font-size:12.5px;line-height:1.8"><b>'+esc(x.inv.name)+'</b> — '+fmt(+x.e.amount)+' ج ('+fmtDate(x.e.date)+')<br>مربوطة بدورة مش موجودة <span style="color:#94a3b8">'+esc(String(x.old).slice(0,8))+'</span> ← هتتربط بدورة '+fmtDate(x.c.date_from)+' إلى '+fmtDate(x.c.date_to)+'<br>المدفوع لمستثمري البضاعة في الدورة: '+fmt(sum(x.c.goods_payouts))+' ← <b>'+fmt(sum(x.c.goods_payouts)+(+x.e.amount))+'</b> (خصم البضاعة المسجّل '+fmt(+x.c.goods_deduct||0)+')</div>';}).join('')+'<button type="button" class="btn btn-primary btn-full" style="margin-top:6px" onclick="__runOnce(this,execCycleRelink)">✅ نفّذ الإصلاح ('+r.plan.length+')</button>':'<div style="text-align:center;color:#15803d;padding:14px 0">✅ مفيش دفعات يتيمة</div>')+
+    (r.skipped.length?'<div style="font-size:11.5px;color:#b45309;margin-top:8px">⚠️ '+r.skipped.length+' دفعة ملهاش دورة مناسبة واحدة محددة ('+r.skipped.map(function(x){return esc(x.inv.name)+' '+fmt(+x.e.amount);}).join('، ')+') — ما بتتلمسش.</div>':'')+
+    '<button type="button" class="btn btn-outline btn-full" style="margin-top:8px" onclick="closeModal()">إغلاق</button>';
+  openModal();
+}
+async function execCycleRelink(){
+  if(!window.__isOwner)return;var r=_invRelinkPlan();if(!r.plan.length)return;
+  _invBackup('قبل إصلاح ربط دفعات المستثمرين بالدورات');
+  r.plan.forEach(function(x){
+    x.e.cycle_id=x.c.id;(x.c.goods_payouts=x.c.goods_payouts||[]).push({name:x.inv.name,amount:+x.e.amount,entry_id:x.e.id,investor_id:x.inv.id});
+    _invAudit('cycle_relink','ledger',x.e.id,{investor:x.inv.name,amount:+x.e.amount,from_cycle:x.old,to_cycle:x.c.id});
+    _invAudit('profit_cycle_edit','cycle',x.old,{replaced_by:x.c.id,reason:'إصلاح ربط دفعات (v432)'});
+    _invAudit('cycle_snapshot','cycle',x.c.id,{period:[x.c.date_from,x.c.date_to],figures:_invCycleFigures(x.c),note:'بعد إصلاح الربط'});
+  });
+  await persist();showToast('✅ اتربط '+r.plan.length+' دفعة','#16a34a');openCycleRelinkPreview();
+}
 function _invTakeSnapshot(hKey,note){
   if(!_invList().length&&!((DB.accounts||{}).investors||[]).length)return null;
   var p=window.__currentProfile||{};
@@ -20878,7 +21112,7 @@ function _invDiscPolAt(d){var h=(DB.settings&&DB.settings.invDiscountHist)||[],p
 var _idlPeriod=_makePeriodState(),_idlInv='';
 function _invSaleDiscTag(id){var s=(DB.sales||[]).find(function(x){return x.id===id;});return s&&(+s.discount||0)>0?' <span style="font-size:9px;background:#fef3c7;color:#92400e;border-radius:6px;padding:1px 5px">🏷️ خصم '+fmt(+s.discount)+'</span>':'';}
 function _invDiscLogRows(invId){
-  var bm={},out=[],r2=function(x){return Math.round(x*100)/100;};_invBatches().forEach(function(b){bm[b.id]=b;});
+  var _lc={},bm={},out=[],r2=function(x){return Math.round(x*100)/100;};_invBatches().forEach(function(b){bm[b.id]=b;});
   (DB.sales||[]).forEach(function(s){
     var sub=(s.items||[]).reduce(function(t,i){return t+(i.qty||0)*(i.price||0);},0),disc=+s.discount||0;
     if(!(sub>0&&disc>0))return;
@@ -20886,7 +21120,7 @@ function _invDiscLogRows(invId){
     (s.items||[]).forEach(function(it){
       var b=it.inv_batch&&bm[it.inv_batch];if(!b)return;var inv=_invById(b.investor_id);if(!inv||(invId&&inv.id!==invId))return;
       var bi=(b.items||[]).find(function(x){return x.productId===it.productId;}),uc=_invLineCost(it,bi),q=it.qty||0,full=q*(it.price||0),dI=full*(1-f),pct=_invPctAt(b,s.date);
-      var shOf=function(p){var pr=(p==='prop'?full*f:full)-q*uc,sh=pr*pct/100-(p==='investor'?dI:0);if(pr<0&&q>0){var lr=_invLossRule(inv);if(lr==='investor')sh=pr;else if(lr==='owner')sh=0;}return sh;};
+      var shOf=function(p){var pr=(p==='prop'?full*f:full)-q*uc,sh=pr*pct/100-(p==='investor'?dI:0);if(q){var lr=_invLossByBatch(b,_lc);if(lr==='investor')sh=pr;else if(lr==='owner')sh=0;}return sh;};
       var o=m[inv.id]||(m[inv.id]={inv:inv.name,dI:0,ap:0,base:0});o.dI+=dI;o.ap+=shOf(pol);o.base+=shOf('prop');
     });
     Object.keys(m).forEach(function(k){var o=m[k];out.push({date:s.date,sale:s.id,customer:s.customer||'',disc:disc,inv:o.inv,dI:r2(o.dI),pol:pol,share:r2(o.ap),diff:r2(o.ap-o.base)});});
@@ -21054,8 +21288,10 @@ function _invLedger(inv,S){
   var bal=0;E.forEach(function(e){bal+=e.credit-e.debit;e.bal=bal;});
   return E;
 }
+// ⚠️ v433 — مصدر واحد لقاعدة الخسارة: صافي الدفعة كلها (مش القطعة)
+function _invLossByBatch(b,cache){if(!(b.id in cache))cache[b.id]=_invBatchStats(b).profit<0?_invLossRule(_invById(b.investor_id)):'ratio';return cache[b.id];}
 function _invSalesShare(sales){
-  var bm={};_invBatches().forEach(function(b){bm[b.id]=b;});
+  var _lc={},bm={};_invBatches().forEach(function(b){bm[b.id]=b;});
   var out={share:0,profit:0,rev:0,byInv:{}};
   (sales||[]).forEach(function(s){
     var sub=(s.items||[]).reduce(function(t,i){return t+(i.qty||0)*(i.price||0);},0);
@@ -21066,7 +21302,7 @@ function _invSalesShare(sales){
       var bi=(b.items||[]).find(function(x){return x.productId===it.productId;});
       var uc=_invLineCost(it,bi); // ⚠️ v421 — نفس تكلفة _invBatchStats
       var q=it.qty||0,rv=q*(it.price||0)*(pol==='prop'?f:1),pr=rv-q*uc,sh=pr*_invPctAt(b,s.date)/100-(pol==='investor'?q*(it.price||0)*(1-f):0);
-      if(pr<0&&q>0){var _lr2=_invLossRule(_invById(b.investor_id));if(_lr2==='investor')sh=pr;else if(_lr2==='owner')sh=0;} // ⚠️ v320
+      if(q){var _lr2=_invLossByBatch(b,_lc);if(_lr2==='investor')sh=pr;else if(_lr2==='owner')sh=0;} // ⚠️ v320
       out.profit+=pr;out.rev+=rv;out.share+=sh;
       var inv=_invById(b.investor_id);if(!inv){out.orph=(out.orph||0)+sh;return;}
       var o=out.byInv[inv.id]||(out.byInv[inv.id]={name:inv.name,share:0,profit:0});
@@ -21136,13 +21372,13 @@ function _renderInvList(){
     }).join(''):'<div class="empty">'+(_invListArch?'مفيش مؤرشفين':'مفيش مستثمرين لسه — اضغط ➕ مستثمر جديد')+'</div>');
 }
 // ⚠️ v429 — أي نافذة فرعية فتحتها من صفحة المستثمر (إيداع/دفع/دفعة/توزيع/تعديل/فاتورة) لما تتقفل ترجع لصفحة المستثمر مش للقايمة (بيعدّي على __onModalClose بتاع v399)
-function _ivSub(){var id=_invId;if(!id||!_invById(id))return;window.__onModalClose=function(){setTimeout(function(){var a=document.getElementById('screen-accounting');if(a&&a.classList.contains('active')&&_invById(id))openInvestor(id);},0);};}
+function _ivSub(){if(window.__ivFromList)return;var id=_invId;if(!id||!_invById(id))return;window.__onModalClose=function(){setTimeout(function(){var a=document.getElementById('screen-accounting');if(a&&a.classList.contains('active')&&_invById(id))openInvestor(id);},0);};}
 var _ivPeriod=_makePeriodState(); // ⚠️ v426 — فلتر تاريخ صفحة المستثمر (المبيعات + الكشف). بيفلتر العرض بس، مبيغيّرش أي رصيد.
 function _ivInR(d){var rg=_periodToRange(_ivPeriod);d=d||'';return (!rg.from||d>=rg.from)&&(!rg.to||d<=rg.to);}
 function _ivPeriodBar(){return (_invView==='sales'?'<button type="button" onclick="openInvDiscLog(_invId)" style="width:100%;padding:8px;margin-bottom:8px;border:none;border-radius:9px;background:#fef3c7;color:#92400e;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer">📒 سجل الخصومات لمستثمر ده</button>':'')+renderPeriodFilterHTML('_ivPeriod','_renderInv')+'<div style="font-size:10.5px;color:#64748b;margin:-2px 2px 8px">الفلتر بيعرض حركات الفترة بس. الأرصدة والمربعات فوق دايمًا لحد النهارده.</div>';}
 function _invSalesView(inv,S){
   var rows=[];
-  S.bs.forEach(function(x){x.st.rows.forEach(function(r){var sh=Math.round(r.profit*_invPctAt(x.b,r.date)-(r.dsc||0)*100)/100;rows.push({date:r.date,sale:r.sale,customer:r.customer,name:r.name,qty:r.qty,rev:r.rev,cost:r.cost,profit:r.profit,share:sh,proj:r.profit-sh,batch:x.b.title||'دفعة',bid:x.b.id});});});
+  S.bs.forEach(function(x){x.st.rows.forEach(function(r){var sh=Math.round(r.profit*_invPctAt(x.b,r.date)-(r.dsc||0)*100)/100;var _l=x.st.profit<0?_invLossRule(inv):'ratio';if(_l==='investor')sh=r.profit;else if(_l==='owner')sh=0;rows.push({date:r.date,sale:r.sale,customer:r.customer,name:r.name,qty:r.qty,rev:r.rev,cost:r.cost,profit:r.profit,share:sh,proj:r.profit-sh,batch:x.b.title||'دفعة',bid:x.b.id});});});
   rows.sort(function(a,b){return (b.date||'')>(a.date||'')?1:(b.date||'')<(a.date||'')?-1:0;});
   var f=window.__invSalesBatch||'';
   var chip=function(id,l,n){var a=(f===id);return '<button type="button" onclick="_invSalesFilter(\''+id+'\')" style="padding:5px 11px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;border:2px solid '+(a?'#047857':'#e2e8f0')+';background:'+(a?'#d1fae5':'#fff')+';color:#047857">'+l+' ('+n+')</button>';};
@@ -21163,12 +21399,12 @@ function _invMoney(type){_ivSub();if(type==='payout')return _invPayModal();
     fld('iv-amt','المبلغ اللي استلمته (رأس مال)','number','','',true)+
     dateField('iv-date','التاريخ',null)+
     fld('iv-mnote','ملاحظة','text','')+
-    '<div class="modal-actions"><button class="btn btn-primary btn-full" onclick="__runOnce(this,function(){return _invMoneySave(\'deposit\')})">💾 حفظ</button><button class="btn btn-outline btn-full" onclick="openInvestor('+jsStr(_invId)+')">رجوع</button></div>';
+    '<div class="modal-actions"><button class="btn btn-primary btn-full" onclick="__runOnce(this,function(){return _invMoneySave(\'deposit\')})">💾 حفظ</button><button class="btn btn-outline btn-full" onclick="_invAfter()">رجوع</button></div>';
 }
 function _invPaySplit(T,amt,mode){
   var pr=Math.max(0,T.profRem),pf,cp,err='';
   if(mode==='profit'){pf=amt;cp=0;}else if(mode==='capital'){pf=0;cp=amt;}else{pf=Math.min(amt,pr);cp=amt-pf;}
-  if(pf>pr+0.001)err='المبلغ أكبر من الأرباح المتاحة ('+fmt(pr)+')';
+  if(pf>pr+0.001)err='المبلغ أكبر من الأرباح المستحقة ('+fmt(pr)+')';
   else if(cp>T.capRem+0.001)err='المبلغ أكبر من المستحق له'+(mode==='capital'?' من رأس المال (':' (')+fmt(mode==='capital'?T.capRem:pr+T.capRem)+')';
   return {pf:Math.round(pf*100)/100,cp:Math.round(cp*100)/100,err:err};
 }
@@ -21176,7 +21412,8 @@ function _invPayModal(){_ivSub();
   var inv=_invById(_invId);if(!inv)return;var T=_invStats(inv).T;
   document.getElementById('modal-title').textContent='💸 دفع لـ '+inv.name;
   document.getElementById('modal-body').innerHTML=
-    '<div style="display:flex;gap:6px;margin-bottom:10px"><div style="flex:1;background:#ede9fe;border-radius:10px;padding:8px;text-align:center"><div style="font-size:10px;color:#6d28d9;font-weight:800">أرباح متاحة للسحب</div><b style="color:#6d28d9;font-size:15px">'+fmt(Math.max(0,T.profRem))+'</b></div>'+
+    '<div style="display:flex;gap:6px;margin-bottom:10px"><div style="flex:1;background:#ede9fe;border-radius:10px;padding:8px;text-align:center"><div style="font-size:10px;color:#6d28d9;font-weight:800">أرباحه المستحقة</div><b style="color:#6d28d9;font-size:15px">'+fmt(Math.max(0,T.profRem))+'</b></div>'+
+    '<div style="flex:1;background:#fef3c7;border-radius:10px;padding:8px;text-align:center"><div style="font-size:10px;color:#92400e;font-weight:800">متاح للسحب دلوقتي</div><b style="color:#92400e;font-size:15px">'+fmt(T.profAvail)+'</b></div>'+
     '<div style="flex:1;background:#dbeafe;border-radius:10px;padding:8px;text-align:center"><div style="font-size:10px;color:#1d4ed8;font-weight:800">رأس مال متبقي</div><b style="color:#1d4ed8;font-size:15px">'+fmt(T.capRem)+'</b></div></div>'+
     fld('iv-amt','المبلغ اللي دفعته له','number','','',true)+
     '<div class="field"><label>نوع الدفع</label><select id="iv-ptype" onchange="_invPayPreview()" style="width:100%;padding:10px 13px;border:2px solid #e2e8f0;border-radius:11px;font-size:14px;font-family:inherit">'+
@@ -21184,7 +21421,7 @@ function _invPayModal(){_ivSub();
     '<div id="iv-pprev" style="font-size:12px;border-radius:10px;padding:8px 11px;margin-bottom:10px;background:#f8fafc;color:#475569;line-height:1.8">اكتب المبلغ لتظهر المعاينة</div>'+
     dateField('iv-date','التاريخ',null)+
     fld('iv-mnote','ملاحظة','text','')+
-    '<div class="modal-actions"><button class="btn btn-primary btn-full" onclick="__runOnce(this,_invPaySave)">💾 حفظ</button><button class="btn btn-outline btn-full" onclick="openInvestor('+jsStr(_invId)+')">رجوع</button></div>';
+    '<div class="modal-actions"><button class="btn btn-primary btn-full" onclick="__runOnce(this,_invPaySave)">💾 حفظ</button><button class="btn btn-outline btn-full" onclick="_invAfter()">رجوع</button></div>';
   var a=document.getElementById('iv-amt');if(a)a.oninput=_invPayPreview;
 }
 function _invPayPreview(){
@@ -21203,12 +21440,12 @@ function _invDistModal(){
     (T.profUncoll>0.005&&_invCollMode()==='hybrid'?'<div style="background:#fef3c7;color:#92400e;border-radius:10px;padding:8px 11px;margin-bottom:8px;font-size:12px;line-height:1.8">⏳ المتاح للسحب بعد التحصيل: <b>'+fmt(T.profAvail)+'</b> • لسه متحصّلش من العملاء: <b>'+fmt(T.profUncoll)+'</b>. السحب أكتر من المتاح محتاج سبب.</div>':'')+fld('iv-amt','المبلغ','number',dflt||'','',true)+
     '<div class="field"><label>هتعمل إيه فيها؟</label><select id="iv-dtype"><option value="cash">💵 ادفعها كاش</option><option value="reinvest">🔁 أعد استثمارها (رأس مال، من غير كاش)</option><option value="leave">🕓 سيبها في حسابه</option></select></div>'+
     dateField('iv-date','التاريخ',null)+fld('iv-mnote','ملاحظة','text','')+
-    '<div class="modal-actions"><button class="btn btn-primary btn-full" onclick="__runOnce(this,_invDistSave)">💾 تنفيذ</button><button class="btn btn-outline btn-full" onclick="openInvestor('+jsStr(_invId)+')">رجوع</button></div>';
+    '<div class="modal-actions"><button class="btn btn-primary btn-full" onclick="__runOnce(this,_invDistSave)">💾 تنفيذ</button><button class="btn btn-outline btn-full" onclick="_invAfter()">رجوع</button></div>';
 }
 async function _invDistSave(){
   var inv=_invById(_invId),amt=Math.round((+v('iv-amt')||0)*100)/100,t=v('iv-dtype')||'cash';
   if(!inv)return;
-  if(t==='leave'){showToast('🕓 فضلت في أرباحه المستحقة — مفيش تسجيل','#475569');return openInvestor(_invId);}
+  if(t==='leave'){showToast('🕓 فضلت في أرباحه المستحقة — مفيش تسجيل','#475569');return _invAfter();}
   var T=_invStats(inv).T,av=Math.max(0,Math.round(T.profRem*100)/100);
   if(!(amt>0))return showToast('⚠️ اكتب مبلغ صحيح','#dc2626');
   if(amt>av+0.001)return showToast('⚠️ أكبر من أرباحه المستحقة ('+fmt(av)+')','#dc2626');
@@ -21227,7 +21464,7 @@ async function _invDistSave(){
     inv.ledger.push({id:genId(),type:'profit',amount:amt,date:date,note:note,grp:grp});
     _invAudit('pay','ledger',inv.id,{investor:inv.name,amount:amt,profit:amt,capital:0,date:date,grp:grp,override_collection:window.__collWhy||undefined});
   }
-  await persist();showToast(t==='reinvest'?'✅ اتعاد استثمار '+fmt(amt)+' (من غير كاش)':'✅ اتسجّل سحب أرباح '+fmt(amt),'#16a34a');openInvestor(_invId);
+  await persist();showToast(t==='reinvest'?'✅ اتعاد استثمار '+fmt(amt)+' (من غير كاش)':'✅ اتسجّل سحب أرباح '+fmt(amt),'#16a34a');_invAfter();
 }
 function _invCollGate(T,pf){
   window.__collWhy='';
@@ -21247,12 +21484,13 @@ async function _invPaySave(){
  if(_invCollGate(T,sp.pf))return; // ⚠️ v431
   var date=v('iv-date')||today(),note=v('iv-mnote'),grp=genId();
   if(_invGuard(date))return; // ⚠️ v306 — مالك بس + شهر مقفول
+  if(_invCStatus(inv)!=='approved'&&!_invContractGate(inv,'دفع للمستثمر'))return; // ⚠️ v433
   _invBackup('قبل دفع — '+inv.name);
   inv.ledger=inv.ledger||[];
   if(sp.pf>0)inv.ledger.push({id:genId(),type:'profit',amount:sp.pf,date:date,note:note,grp:grp});
   if(sp.cp>0)inv.ledger.push({id:genId(),type:'capital_return',amount:sp.cp,date:date,note:note,grp:grp});
   _invAudit('pay','ledger',inv.id,{investor:inv.name,amount:amt,profit:sp.pf,capital:sp.cp,date:date,grp:grp,override_collection:window.__collWhy||undefined,uncollected:T.profUncoll});
-  await persist();showToast('✅ اتسجّل: أرباح '+fmt(sp.pf)+' • رأس مال '+fmt(sp.cp),'#16a34a');openInvestor(_invId);
+  await persist();showToast('✅ اتسجّل: أرباح '+fmt(sp.pf)+' • رأس مال '+fmt(sp.cp),'#16a34a');_invAfter();
 }
 
 function _invPrint(){
@@ -21546,7 +21784,7 @@ async function _invLedEditSave(eid){
   var bef={amount:e.amount,date:e.date,note:e.note};
   e.amount=amt;e.date=date;e.note=v('le-note');
   _invAudit('ledger_edit','ledger',inv.id,{investor:inv.name,entry:eid,before:bef,after:{amount:amt,date:date,note:e.note}});
-  await persist();showToast('✅ اتعدّل','#16a34a');openInvestor(_invId);_invSetView('ledger');
+  await persist();showToast('✅ اتعدّل','#16a34a');_invAfter();_invSetView('ledger');
 }
 // ⚠️ v316 — 📜 عقد مستثمر البضاعة: نسبة بالكسور (ربع/ثلث/نص...) + تاريخ العقد + رأس المال المتفق + شرح محاسبي مباشر. المعادلات المحاسبية نفسها ما اتغيّرتش.
 var _INV_FRACS=[['ربع',25],['ثلث',100/3],['نص',50],['ثلثين',200/3],['ثلاثة أرباع',75]];
@@ -21559,7 +21797,7 @@ async function _invArchive(id){var i=_invById(id);if(!i)return;if(_invGuard(null
 // ===== صفحة المستثمر =====
 function openInvestor(id){
   var inv=_invById(id);if(!inv)return;
-  _invId=id;_invView='batches';_ivPeriod=_makePeriodState();window.__onModalClose=null;
+  _invId=id;_invView='batches';_ivPeriod=_makePeriodState();window.__onModalClose=null;window.__ivFromList=false;
   document.getElementById('modal-title').textContent='🤝 '+inv.name;
   document.getElementById('modal-body').innerHTML='<div id="iv-top"></div><div id="iv-list"></div>'+
     '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">'+
@@ -21699,7 +21937,7 @@ async function _invMoneySave(type){
   var ent={id:genId(),type:type,amount:amt,date:date,note:v('iv-mnote')};
   (inv.ledger=inv.ledger||[]).push(ent);
   _invAudit(type==='deposit'?'deposit':'payout','ledger',inv.id,{investor:inv.name,amount:amt,date:date,note:ent.note,entry:ent.id});
-  await persist();showToast('✅ اتسجّل','#16a34a');openInvestor(_invId);
+  await persist();showToast('✅ اتسجّل','#16a34a');_invAfter();
 }
 // ===== دفعة بضاعة =====
 function _invFreeStock(productId,excludeBatchId){
@@ -21851,7 +22089,7 @@ async function _invBatchSave(){
     _invAudit('batch_create','batch',rec.id,{investor:inv.name,title:rec.title,pct:rec.pct,date:rec.date,items:rec.items.map(function(x){return {name:x.name,qty:x.qty,cost:x.cost};})});
   }
   window.__invPurchId=null;
-  await persist();showToast('✅ اتحفظت الدفعة'+_pctMsg,'#16a34a');openInvestor(_invId);
+  await persist();showToast('✅ اتحفظت الدفعة'+_pctMsg,'#16a34a');_invAfter();
 }
 // ⚠️ v359 — شرح زرار «قفل الدفعة» (كان من غير أي توضيح)
 function _invBatchCloseHelp(){
@@ -21876,7 +22114,7 @@ function _invBatchDel(id){
     _invBackup('قبل حذف دفعة');
     _invAudit('batch_delete','batch',id,{title:b0.title||'',pct:b0.pct,items:(b0.items||[]).map(function(x){return {name:x.name,qty:x.qty,cost:x.cost};})});
     DB.inv_batches=_invBatches().filter(function(x){return x.id!==id;});
-    await persist();openInvestor(_invId);
+    await persist();_invAfter();
   });
 }
 // ===== طباعة ومشاركة =====
@@ -24322,11 +24560,13 @@ function _computeBalanceSheet(asOfDate){
   // خصمناها تاني هنا كمصروف، يبقى بنخصم نفس الفلوس مرتين من الكاش. فبنستبعدها من حساب
   // الكاش بس (وبتفضل متحسوبة كخسارة حقيقية في تقرير الأرباح totalExp تحت، لأنها فعلاً
   // خسارة اقتصادية حتى لو مش حدث نقدي جديد وقت تسجيلها).
-  var totalPaidOutCash=expenses.filter(function(x){return x.source!=='damaged_item'&&x.source!=='scrap_writeoff';}).reduce(function(s,x){return s+x.amount;},0); // ⚠️ v298 — خسارة الاسكراب مش حدث نقدي (التكلفة اتدفعت وقت شراء الماكينة)
+  var totalPaidOutCash=expenses.filter(function(x){return x.source!=='damaged_item'&&x.source!=='scrap_writeoff'&&x.source!=='accrued_expense'&&x.source!=='debt_discount';}).reduce(function(s,x){return s+x.amount;},0); // ⚠️ v298 — خسارة الاسكراب مش حدث نقدي (التكلفة اتدفعت وقت شراء الماكينة)
   // رصيد افتتاحي — أي مبلغ كان موجوداً فعلياً في الخزنة قبل بدء استخدام النظام
   // (بديل صحيح محاسبياً عن كتابة "أرباح محتجزة" داخل رأس المال، لأن الرصيد الافتتاحي
   // ليس ربحاً من عمليات مسجّلة هنا ولا رأس مال جديد، فلا يجب أن يدخل في totalHistoricalProfit)
-  var openingBalance=acc.opening_balance||0; // ثابت دائماً بغض النظر عن asOfDate — سابق لأي عملية مسجّلة
+  var _dk=function(t,k){return debts.filter(function(d){return d.type===t&&d.kind===k&&(!asOfDate||(d.date||'')<=asOfDate);}).reduce(function(x,d){return x+(d.total||0)+(d.payments||[]).reduce(function(q,y){return q+(y.kind==='discount'?(y.discount||0):0);},0);},0);};
+var loansOut=_dk('customer','loan'),loansIn=_dk('supplier','loan'),openDebtsEq=_dk('customer','old')-_dk('supplier','old'); // ⚠️ v440
+var openingBalance=acc.opening_balance||0; // ثابت دائماً بغض النظر عن asOfDate — سابق لأي عملية مسجّلة
   // ⚠️ إعداد جديد v106: قيمة أي مخزون اتضاف يدويًا (من غير عملية "مشترى" مسجّلة) — تمثّل
   // فلوس فعلية خرجت من الخزنة في وقتها بس مش مسجّلة في totalInventoryCashOut. بتتعامل
   // بالظبط زي totalInventoryCashOut (خصم من الكاش)، ثابتة دائماً زي الرصيد الافتتاحي.
@@ -24428,7 +24668,7 @@ function _computeBalanceSheet(asOfDate){
     (_on('totalCollected')?totalCollected:0)
     +(_on('capitalIn')?capitalIn:0)
     +(_on('custCollected')?custCollected:0)
-    +(_on('openingBalance')?openingBalance:0)
+    +(_on('openingBalance')?openingBalance:0)-loansOut+loansIn
     -(_on('totalInventoryCashOut')?totalInventoryCashOut:0)
     -(_on('openingInventoryValue')?openingInventoryValue:0)
     -(cfs.custDebtTotalEver===true?custDebtTotalEver:0) // v99: افتراضي متعطّل الآن — شوف الشرح فوق
@@ -24495,7 +24735,7 @@ function _computeBalanceSheet(asOfDate){
   var equityAdj=(acc.equity_adjustments||[]).filter(function(a){return!asOfDate||(a.date||'')<=asOfDate;}).reduce(function(s,a){return s+a.amount;},0);
 
   totalLiabilities+=invRetained; // v260 — أرباح المستثمرين المستحقة (شراكة) بقت التزام، مش حقوق ملكية
-  var totalEquity=ownerCapital+retainedEarnings+invCapital+ownerRetained+equityAdj;
+  var totalEquity=ownerCapital+retainedEarnings+invCapital+ownerRetained+equityAdj+openDebtsEq;
   var totalLiabEquity=totalLiabilities+totalEquity;
   var diff=totalAssets-totalLiabEquity;
 
@@ -24505,7 +24745,7 @@ function _computeBalanceSheet(asOfDate){
     fixedAssets:fixedAssets,totalAssets:totalAssets,
     suppDebt:suppDebt,pendingTotal:pendingTotal,totalLiabilities:totalLiabilities,
     ownerCapital:ownerCapital,retainedEarnings:retainedEarnings,invCapital:invCapital,batchInvDue:batchInvDue,batchInvCapital:batchInvCapital,batchInvShare:_ba.share,
-    invRetained:invRetained,ownerRetained:ownerRetained,openingBalance:openingBalance,equityAdj:equityAdj,totalEquity:totalEquity,
+    invRetained:invRetained,ownerRetained:ownerRetained,openingBalance:openingBalance,equityAdj:equityAdj,openDebtsEq:openDebtsEq,loansOut:loansOut,loansIn:loansIn,totalEquity:totalEquity,
     totalLiabEquity:totalLiabEquity,diff:diff,
     // بنود معادلة النقدية الفردية (لعرضها في نافذة "معادلة النقدية" جنب كل بند)
     totalCollected:totalCollected,capitalIn:capitalIn,
@@ -26744,6 +26984,13 @@ function renderSettings(){
     '<button class="settings-btn" style="background:#fff7ed;color:#c2410c" onclick="openCashCheck()">🧾 فحص النقدية (تكرار وأخطاء)</button>'+
     (window.__isOwner?('<div style="font-size:11px;color:#94a3b8;margin:12px 0 6px">صيانة البيانات (بمعاينة قبل أي تعديل + نقطة تراجع):</div>'+
       '<button class="settings-btn" style="background:#fffbeb;color:#b45309" onclick="openSupDedupeModal()">🏭 دمج الموردين المكررين</button>'+
+  '<button class="settings-btn" style="background:#ecfeff;color:#0e7490" onclick="openCycleRelinkPreview()">🔗 إصلاح ربط دفعات المستثمرين بالدورات (معاينة)</button>'+
+      '<button class="settings-btn" style="background:#fef3c7;color:#92400e" onclick="openDupPays()">🧹 دفعات مكررة</button>'+
+      '<button class="settings-btn" style="background:#fef3c7;color:#92400e" onclick="openOldIdLines()">🧷 أسطر بكود صنف قديم</button>'+
+      '<button class="settings-btn" style="background:#fef3c7;color:#92400e" onclick="openStartFix()">🧮 تصحيح نقدية أول المدة</button>'+
+      '<button class="settings-btn" style="background:#fef3c7;color:#92400e" onclick="openUnlinkedBuys()">🔗 مشتريات مش مربوطة بصنف</button>'+
+      '<button class="settings-btn" style="background:#fef3c7;color:#92400e" onclick="openNoDebtSales()">🧾 فواتير من غير دين</button>'+
+      '<button class="settings-btn" style="background:#fef3c7;color:#92400e" onclick="openPctFixPreview()">🎯 تصحيح نسبة دفعات المستثمرين (معاينة)</button>'+
       '<button class="settings-btn" style="background:#eff6ff;color:#1d4ed8" onclick="openOrphanLinksModal()">🔗 إصلاح روابط الأصناف القديمة</button>'+
       '<button class="settings-btn" style="background:#f5f3ff;color:#6d28d9" onclick="openInvCostDiffReport()">📊 فرق تكلفة دفعات المستثمرين (قراءة فقط)</button>'):'')+
     '</div>'+
@@ -33222,35 +33469,51 @@ function _gfPanelHtml(){
 }
 // ⚠️ v424 — قايمة المستثمرين بنمط المخزن: بحث + ٤ مربعات بتفلتر + كروت + ＋ عايم. البحث والفلتر بيخفوا الكروت من غير إعادة رسم.
 var _invTile='all';
+function __sheet(title,items){document.getElementById('modal-title').textContent=title;document.getElementById('modal-body').innerHTML=items.map(function(x){return '<button type="button" class="btn btn-full" style="display:block;margin-bottom:7px;padding:12px;text-align:start;background:#f1f5f9;color:#0f172a;border:none;border-radius:11px;font-family:inherit;font-weight:700" onclick="'+x[1]+'">'+x[0]+'</button>';}).join('')+'<button type="button" class="btn btn-outline btn-full" onclick="closeModal()">إغلاق</button>';openModal();}
+function _invListMenu(){__sheet('⋮ المستثمرين',[['🔎 عرض: الكل',"closeModal();_invListFilter('all')"],['⚠️ محتاج انتباه',"closeModal();_invListFilter('warn')"],['💰 فيه أرباح مستحقة',"closeModal();_invListFilter('due')"],['✅ فيه متاح للسحب',"closeModal();_invListFilter('avail')"],['🛒 متاح للشراء',"closeModal();_invListFilter('buy')"],['📊 مقارنة بدائل الاستثمار',"closeModal();openInvCompare(null)"],['📒 سجل الخصومات',"closeModal();openInvDiscLog()"],['📦 تقرير وتفاصيل البضاعة',"closeModal();_invGoodsReportModal()"],['🔗 إصلاح ربط دفعات الدورات (معاينة)',"closeModal();openCycleRelinkPreview()"]]);}
+function _invGoodsReportModal(){document.getElementById('modal-title').textContent='📦 تقرير وتفاصيل البضاعة';document.getElementById('modal-body').innerHTML=_gfPanelHtml()+_invGoodsTabHtml()+'<button type="button" class="btn btn-outline btn-full" onclick="closeModal()">إغلاق</button>';openModal();}
+function _invListPeriodModal(){document.getElementById('modal-title').textContent='📅 الفترة';document.getElementById('modal-body').innerHTML=renderPeriodFilterHTML('_gfPeriod','_invListPeriodModal')+'<button type="button" class="btn btn-primary btn-full" onclick="closeModal();renderInvestors()">تطبيق</button>';openModal();}
+function _invCardMenu(id){
+  var n=_invById(id);if(!n)return;var T=_invStats(n).T;
+  __sheet('🤝 '+n.name+' — متاح للسحب '+fmt(T.profAvail),[['📂 فتح صفحة المستثمر',"openInvestor('"+id+"')"],['💰 توزيع أرباح',"_invQuick('"+id+"','dist')"],['💸 دفع له',"_invQuick('"+id+"','pay')"],['➕ إيداع',"_invQuick('"+id+"','dep')"],['📦 دفعة بضاعة',"_invQuick('"+id+"','batch')"],['✏️ تعديل',"_invQuick('"+id+"','edit')"]]);
+}
+function _invQuick(id,k){
+  _invId=id;window.__ivFromList=true;window.__onModalClose=null;
+  ({dist:function(){_invDistModal();},pay:function(){_invMoney('payout');},dep:function(){_invMoney('deposit');},batch:function(){_invBatchForm(null);},edit:function(){_invForm(id);}})[k]();openModal();
+}
+function _invAfter(){if(window.__ivFromList){window.__ivFromList=false;window.__onModalClose=null;closeModal();renderInvestors();}else openInvestor(_invId);}
 function _invListFilter(k){
-  if(k)_invTile=(_invTile===k?'all':k);
+  if(k){_invTile=(k==='all'||_invTile===k?'all':k);if(k!==undefined&&document.getElementById('accounting-body'))renderInvestors();}
   var q=normalizeAr((document.getElementById('invp-q')||{}).value||'');
   document.querySelectorAll('.invp-card').forEach(function(c){c.style.display=(normalizeAr(c.getAttribute('data-n')).indexOf(q)>=0&&(_invTile==='all'||c.getAttribute('data-f').indexOf(_invTile)>=0))?'':'none';});
   document.querySelectorAll('[data-tile]').forEach(function(t){t.style.outline=t.getAttribute('data-tile')===_invTile?'2px solid #1e40af':'none';});
 }
 function _invPeopleHtml(){
-  _invTile='all';
-  var _sv=_gfInv;_gfInv='all';var _gm={};try{_gfCalc().forEach(function(r){_gm[r.n.id]=r;});}finally{_gfInv=_sv;} // ⚠️ v425 — دخل الفترة من فلتر التاريخ (_gfPeriod)
-  var R=function(x){return fmt(Math.round(x*100)/100);},S={cap:0,due:0,avail:0,warn:0};
+  // ⚠️ v432 — بند ٣٧: زر فترة نحيف + 🔍 + ⋮، شريط أرقام واحد، صف = سطر أساسي + سطر صغير + مبلغ، الضغط = قايمة خيارات (فتح/توزيع/دفع/إيداع/دفعة/تعديل)، ＋ عايم.
+  var R=function(x){return fmt(Math.round(x*100)/100);},S={cap:0,due:0,avail:0,unc:0,buy:0,warn:0};
+  var sv=_gfInv;_gfInv='all';var gm={};try{_gfCalc().forEach(function(r){gm[r.n.id]=r;});}finally{_gfInv=sv;}
   var cards=_invList().filter(function(n){return !n.archived;}).map(function(n,ix){
     var T=_invStats(n).T,ok=_invCStatus(n)==='approved',warn=!ok||T.capCash<-0.001||T.profRem<-0.001;
-    S.cap+=T.capRem;S.due+=Math.max(0,T.profRem);S.avail+=T.capCash;if(warn)S.warn++;
-    var f='cap'+(T.profRem>0.001?' due':'')+(T.capCash>0.001?' avail':'')+(warn?' warn':'');
-    return '<div class="invp-card" data-n="'+esc(n.name)+'" data-f="'+f+'" onclick="openInvestor(\''+n.id+'\')" style="cursor:pointer;display:flex;gap:10px;align-items:center;background:#fff;color:#0f172a;border-radius:14px;padding:11px 12px;margin-bottom:8px;border-inline-start:5px solid '+(warn?'#f59e0b':'#16a34a')+'">'+
-      '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:14px">'+(ix+1)+'. '+esc(n.name)+' <span style="font-size:10px;border-radius:6px;padding:2px 6px;background:'+(ok?'#dcfce7;color:#166534':'#fef3c7;color:#92400e')+'">'+(ok?'عقد معتمد':'عقد مش معتمد')+'</span></div>'+
-      '<div style="font-size:11.5px;color:#64748b;margin-top:4px">رأس ماله '+R(T.capRem)+' · أرباحه '+R(T.profRem)+' · في بضاعة '+R(T.remCost)+'</div>'+
-      '<div style="font-size:11.5px;color:#047857;margin-top:2px">📈 نصيبه في '+_gfPeriodLabel()+': <b>'+R((_gm[n.id]||{}).income||0)+'</b></div></div>'+
-      '<div style="text-align:center"><div style="font-size:10px;color:#64748b">متاح للشراء</div><b style="font-size:15px;color:'+(T.capCash<-0.001?'#dc2626':'#15803d')+'">'+R(T.capCash)+'</b></div></div>';
+    S.cap+=T.capRem;S.due+=T.profRem;S.avail+=T.profAvail;S.unc+=T.profUncoll;S.buy+=T.capCash;if(warn)S.warn++;
+    var f=(T.profRem>0.001?' due':'')+(T.profAvail>0.001?' avail':'')+(T.capCash>0.001?' buy':'')+(warn?' warn':'');
+    return '<div class="invp-card" data-n="'+esc(n.name)+'" data-f="'+f+'" onclick="_invCardMenu(\''+n.id+'\')" style="cursor:pointer;display:flex;gap:10px;align-items:center;background:#fff;color:#0f172a;border-radius:13px;padding:9px 11px;margin-bottom:7px;border-inline-start:5px solid '+(warn?'#f59e0b':'#16a34a')+'">'+
+      '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:14px">'+(ix+1)+'. '+esc(n.name)+' <span style="font-size:10px;border-radius:6px;padding:1px 6px;background:'+(ok?'#dcfce7;color:#166534':'#fef3c7;color:#92400e')+'">'+(ok?'عقد معتمد':'عقد مش معتمد')+'</span></div>'+
+      '<div style="font-size:11px;color:#64748b;margin-top:3px">رأس ماله '+R(T.capRem)+' · مستحق '+R(T.profRem)+' · في بضاعة '+R(T.remCost)+(T.profUncoll>0.005?' · لسه متحصّلش '+R(T.profUncoll):'')+(_gfPeriod.mode!=='all'?' · 📈 فترة '+R((gm[n.id]||{}).income||0):'')+'</div></div>'+
+      '<div style="text-align:center"><div style="font-size:10px;color:#64748b">متاح للسحب</div><b style="font-size:15px;color:'+(T.profAvail>0.001?'#15803d':'#94a3b8')+'">'+R(T.profAvail)+'</b></div></div>';
   }).join('');
-  var tile=function(k,l,v,c,bg){return '<div data-tile="'+k+'" onclick="_invListFilter(\''+k+'\')" style="cursor:pointer;background:'+bg+';color:'+c+';border-radius:12px;padding:8px 4px;text-align:center"><div style="font-size:10.5px;font-weight:800">'+l+'</div><b style="font-size:13px">'+v+'</b></div>';};
   var partners=DB.accounts.investors||[];
-  return renderPeriodFilterHTML('_gfPeriod','renderInvestors')+'<div style="font-size:10.5px;color:#64748b;margin:-2px 2px 8px">فلتر التاريخ بيأثر على «نصيبه في الفترة» بس. الأرصدة والمربعات دايمًا لحد النهارده.</div>'+'<input id="invp-q" class="search-input" placeholder="🔍 بحث بالاسم..." oninput="_invListFilter()" style="width:100%;box-sizing:border-box;margin-bottom:8px">'+
-    '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">'+tile('cap','رأس المال',R(S.cap),'#1e40af','#dbeafe')+tile('due','أرباح مستحقة',R(S.due),'#166534','#dcfce7')+tile('avail','متاح للشراء',R(S.avail),'#6d28d9','#ede9fe')+tile('warn','محتاج انتباه',S.warn,'#92400e','#fef3c7')+'</div>'+
+  var strip='<div style="background:#f1f5f9;color:#0f172a;border-radius:11px;padding:8px 11px;margin-bottom:8px;font-size:12px;line-height:1.9">'+
+    '💰 أرباح مستحقة <b>(قبل التحصيل)</b>: <b>'+R(S.due)+'</b> • متاح للسحب <b>(بعد التحصيل)</b>: <b style="color:#15803d">'+R(S.avail)+'</b> • لسه متحصّلش: <b style="color:#b45309">'+R(S.unc)+'</b><br>'+
+    '🏦 رأس المال: <b>'+R(S.cap)+'</b> • متاح للشراء: <b>'+R(S.buy)+'</b>'+(S.warn?' • ⚠️ محتاج انتباه: <b>'+S.warn+'</b>':'')+'</div>';
+  var top='<div style="display:flex;gap:6px;margin-bottom:8px"><button type="button" onclick="_invListPeriodModal()" style="flex:1;padding:8px;border:none;border-radius:10px;background:#e0e7ff;color:#3730a3;font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;text-align:start">📅 '+_gfPeriodLabel()+'</button>'+
+    '<button type="button" onclick="var q=document.getElementById(\'invp-q\');q.style.display=q.style.display===\'none\'?\'\':\'none\';q.focus()" style="width:42px;border:none;border-radius:10px;background:#e0e7ff;cursor:pointer;font-size:16px">🔍</button>'+
+    '<button type="button" onclick="_invListMenu()" style="width:42px;border:none;border-radius:10px;background:#e0e7ff;cursor:pointer;font-size:18px;font-weight:900">⋮</button></div>'+
+    '<input id="invp-q" class="search-input" placeholder="🔍 بحث بالاسم..." oninput="_invListFilter()" style="display:none;width:100%;box-sizing:border-box;margin-bottom:8px">';
+  return top+strip+(_invTile!=='all'?'<div style="font-size:11px;color:#3730a3;margin:0 2px 6px">🔎 فلتر: '+({due:'فيه أرباح مستحقة',avail:'فيه متاح للسحب',buy:'متاح للشراء',warn:'محتاج انتباه'}[_invTile]||'')+' — <a onclick="_invListFilter(\'all\')" style="text-decoration:underline;cursor:pointer">إلغاء</a></div>':'')+
     (cards||'<div class="empty">لا يوجد مستثمرو بضاعة</div>')+
     '<div style="font-weight:900;font-size:13px;margin:12px 2px 8px">💼 الشركاء</div>'+partners.map(function(i){return _invRow(i);}).join('')+
-    '<button type="button" class="btn btn-primary btn-full" style="margin:8px 0" onclick="openAddInvestorModal()">+ شريك (نسبة من الصافي)</button>'+
-    '<button type="button" class="btn btn-full" style="background:#ecfeff;color:#0e7490;border:none;padding:12px;margin-bottom:8px" onclick="openInvCompare(null)">📊 مقارنة بدائل الاستثمار</button>'+
-    '<details><summary style="cursor:pointer;font-weight:800;font-size:12.5px;padding:8px 2px">📦 تقرير وتفاصيل البضاعة</summary>'+_gfPanelHtml()+_invGoodsTabHtml()+'</details><div style="height:80px"></div>'+
+    '<button type="button" class="btn btn-primary btn-full" style="margin:8px 0;padding:12px" onclick="openAddInvestorModal()">+ شريك (نسبة من الصافي)</button>'+
+    '<div style="height:80px"></div>'+
     '<button type="button" id="invp-fab" title="مستثمر جديد" onclick="_invForm(null)" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;border:none;background:#047857;color:#fff;font-size:30px;line-height:1;cursor:pointer">＋</button>';
 }
 function _invDistBodyHtml(){
