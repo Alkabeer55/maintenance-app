@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>مركز الصيانة v445</title>
+<title>مركز الصيانة v461</title>
 <meta name="theme-color" content="#0f172a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.querySelectorAll('[data-appname]').forEach(function(e){e.textContent=APP_CONFIG.name;});
   if(APP_CONFIG.sbUrl&&APP_CONFIG.sbKey) return;
   var lb=document.getElementById('login-box'), sbx=document.getElementById('setup-box'); if(lb) lb.style.display='none'; if(sbx) sbx.style.display='block';
-});var BUILD_STAMP="v445 — ١٢ رجب ١٤٤٨ هـ";
+});var BUILD_STAMP="v461 — ٢١ رجب ١٤٤٨ هـ";
 /* ============================================================
    📜 الدستور — القواعد الثابتة للتطوير (اسمها المختصر: "الدستور")
    تُراعى إلزاميًا في أي تحديث جديد — قول "زي الدستور" وأنا هرجع للبلوك ده قبل أي تعديل
@@ -164,6 +164,7 @@ document.addEventListener('DOMContentLoaded',function(){
      35) ⚠️ v305 — شاشة المخزون: (أ) حالة الفلاتر محفوظة في القوايم المخفية inv-type/company/tech/consign-filter + _invCategory/_invStockFilter/_invSort — أي قايمة بتتبني من جديد لازم تتبني بـselected وإلا الفلتر بيتصفّر بصمت (فلتر النوع ضاع كده). (ب) أي إجراء نادر يتحط في openInvMore بنفس شرط الصلاحية القديم — ممنوع زرار ثابت جديد في هيدر الشاشة. (ج) الكارت للأساسيات بس والإجراءات جوه .inv-act بتظهر بالضغط. (د) أي فلتر جديد يتضاف في _invFilterRender وكشريحة في renderInventory (chips).
     36) ⚠️ v306 — المستثمرين: أي عملية مستثمر (إيداع/سحب/رد رأس مال/دفعة/دورة توزيع/مستثمر) لازم تعدّي بالترتيب: _invGuard(تاريخ العملية) ← _invBackup(سبب) ← التعديل ← _invAudit(...) ← persist. ممنوع تعديل نسبة أو تكلفة دفعة اتباع منها (النسبة بتتغيّر بـ pct_hist بتاريخ سريان عن طريق _invPctAt، والتكلفة بدفعة جديدة). ممنوع حذف دفعة عليها مبيعات أو مستثمر عليه حركات (أرشفة بدل الحذف). إقفال الشهر لازم يثبّت لقطة (_invTakeSnapshot) وأي دالة مستثمرين جديدة لازم تتضاف في __ONCE_GUARDED.
        37) ⚠️ v344 — أساسيات تصميم الشاشات (النموذج المعتمد = شاشة المصروفات v332→v342، وبنطبّقه على كل شاشة بعد كده):
+    • (v447) أي صفحة داخلية جوه قسم (تبويب فرعي) لازم زرار الرجوع (الموبايل والهيدر) يرجّع منها لقايمة القسم الأول — شوف __invSubBack.
         أ) البيانات أول: المنطقة الثابتة (sticky) فوق = أقل حد ممكن (الفترة في زر واحد نحيف يفتح نافذة + 🔍 + ⋮ + التابات)
            وممنوع فلاتر/أزرار كتير ثابتة — نقيسها قبل وبعد (المصروفات: ١٣٣ ← ٧٣ بكسل). أي شاشة محتاجة سكرول عشان تشوف أول بيان = شاشة غلط.
         ب) الأرقام الملخّصة في شريط واحد (إجمالي + ٢-٣ أرقام صغيرة) بدل كروت كبيرة.
@@ -217,6 +218,22 @@ document.addEventListener('DOMContentLoaded',function(){
         ط) ⚠️ v348 — دمج الأصناف (execMergeProducts): إعادة الربط بتعدّي على __mergeCollect (أي productId/product_id في الجداول المذكورة في __MERGE_REF_COLS + settings.bundles) — ممنوع ترجع لحلقات يدوية لكل جدول.
            أي جدول/بلوب جديد بيخزّن مرجع لصنف لازم يتضاف في __MERGE_REF_COLS. الدمج ممنوع لو صنف أمانة أو مربوط بدفعة مستثمر. «تراجع آخر دمج» (undoLastMerge) نقطته في localStorage على نفس الجهاز بس.
            البحث في الفاتورة بيدوّر في aliases كمان (الأسماء اللي اتحفظت من الدمج).
+85) ⚠️ v461 — تعديل الطقم (editBundle) + الإحصائيات والمقارنة والأكثر مبيعًا في صفحة واحدة.
+84) ⚠️ v460 — فك القطع وبيع الخردة لمكنة الإيجار بعد رجوعها بس (__atClient).
+83) ⚠️ v459 — صرف حبر/قطع من المخزن على مكنة الإيجار (openMachSupply) + الخردة بتفتح فاتورة بيعها.
+82) ⚠️ v458 — ربط مكنة الإيجار بصنف المخزون ومنع بيعها + خردة + إهلاك افتراضي 36 شهر ومتوسط العمر.
+81) ⚠️ v457 — ربح مكنة الإيجار (openMachLedger). تكلفة المكنة للتقرير بس، النقل مصروف فعلي.
+80) ⚠️ v456 — الإيجار: المطلوب والمتأخرات، حساب لحظي، تذكير واتساب، تقرير، تبديل المكنة للاسكراب.
+79) ⚠️ v455 — إيجار المكن (openRentals). الفاتورة هي المصدر، وحالة العقد محسوبة من الفواتير الموجودة.
+78) ⚠️ v454 — التقسيط من الفاتورة (__saleInstallApply) + عقد بيع/إيجار ببنود قابلة للتعديل (openContract).
+77) ⚠️ v453 — اسم المكنة (nick) في العميل والفاتورة + تقسيط الدين (settings.installments).
+76) ⚠️ v452 — عجز الجرد مبقاش يتخصم من الكاش (مصروف دفتري) + زرار ＋ في المخزون بيفتح المشتريات + اختصار أنواع قطع الغيار.
+75) ⚠️ v451 — زرار «مصروف قطع من المخزون» في نافذة المصروف (openStockExpense) — نفس source='internal_use'.
+74) ⚠️ v450 — استهلاك داخلي: مصروف source='internal_use' بيدخل الربح ومبيتخصمش من الكاش.
+73) ⚠️ v449 — نقل بيانات من برنامج تاني بملف CSV (openCsvImport).
+72) ⚠️ v448 — عداد الألوان هو الظاهر في الفاتورة والأسود بزرار، وزرار تبديل (__counterOrder).
+71) ⚠️ v447 — الرجوع من صفحات المخزون الداخلية (__invSubBack) + تصنيف متعدد للأصناف (openBulkEdit).
+70) ⚠️ v446 — من غير جلسة محلية مبنبعتش لـbusiness_state (كان بيرجع 42501 لكل قسم)، التغييرات بتستنى في الطابور. وفشل getUser بسبب النت مبيتقالش عليه «الجلسة انتهت». أي دالة رفع جديدة لازم تنادي __bsNoSession.
 69) ⚠️ v445 — (أ) تعديل فاتورة بيتزامن مع دفتر العميل زي الفاتورة الجديدة (كان مش بيضيف الماكينة). (ب) تحذير لو فاتورة فيها خدمة من غير سيريال أو موديل. (ج) المبيعات ودفتر العملاء بنمط بند 37: ⋮ + ＋ عايم، صف مضغوط، ضغطة = قايمة، الملخص مخفي. ⚠️ لازم يفضل: syncClientFromSale بيتنادى في الجديد والتعديل.
 68) ⚠️ v444 — صفحة المستثمر بنمط بند 37: شريط أرقام واحد (ضغطة = كشف كامل)، زر فترة نحيف بيفتح نافذة (فترة + دفعة)، الصف = سطر أساسي + سطر صغير + مبلغ، ضغطة = قايمة/تفاصيل، ＋ عايم (إيداع/دفع/دفعة/توزيع)، ⋮ فيه PDF/واتساب/تعديل/خيارات/سجل الخصومات. جدول المبيعات والكشف اتحوّلوا لصفوف. ⚠️ لازم يفضل: مفيش جداول عرضية، والنوافذ الفرعية بترجع لنفس التبويب (_ivSub(true)).
 67) ⚠️ v443 — المشتريات بنمط بند 37: عنوان فيه ⋮ بس، زر فترة نحيف + 🔍 + 🎚️، الملخص مخفي (خيار في ⋮ وجوه الفلتر)، الصف = مورد + سطر صغير + مبلغ، الضغط = قايمة (الأصناف/تعديل/نسخ/سداد/حذف)، ＋ عايم (#purch-fab) فيه مشترى/ماكينة اسكراب/صورة/كرر مشترى. أطقم الشراء مطوية. 📋 نسخ الصنف في الفورم. ⚠️ لازم يفضل: الإضافة بـ＋ عايم، والملخص مخفي افتراضيًا.
@@ -5174,6 +5191,7 @@ async function __pullAllFromServer(){
   async function __pushBizBlobsToServer(){
     if(__bsWriteBlocked()) return; // ⚠️ v377
     if(!window.__currentProfile || typeof sb === 'undefined') return;
+    if(await __bsNoSession()){ __BIZ_BLOBS.forEach(function(b){ __queueForSync('__bizblob__', b.id, b.id); }); return; } // v446
     if(__navOffline()){
       __BIZ_BLOBS.forEach(function(b){ __queueForSync('__bizblob__', b.id, b.id); });
       return;
@@ -5331,15 +5349,26 @@ async function __pullAllFromServer(){
     try{
       var u=await __raceTimeout(sb.auth.getUser(),3000);
       if(u===__TIMED_OUT) return 'السيرفر رفض الكتابة ومقدرتش أتأكد من الجلسة (النت ضعيف) — التغييرات محفوظة عندك. '+base;
+      var ue=u&&u.error; if(ue&&(ue.name==='AuthRetryableFetchError'||ue.status===0||ue.status>=500||/fetch|network/i.test(ue.message||''))) return 'السيرفر رفض الكتابة ومقدرتش أتأكد من الجلسة (النت ضعيف) — التغييرات محفوظة عندك. '+base;
       if(!(u&&u.data&&u.data.user)) return 'جلسة الدخول انتهت — سجّل خروج ثم ادخل تاني (التغييرات محفوظة عندك وهتتزامن). '+base;
       return 'السيرفر رفض الكتابة رغم إن جلستك سليمة — غالبًا صلاحيات (RLS) على جدول business_state، بلّغ المالك. '+base;
     }catch(e){ return base; }
   }
   window.__bsFailMsg=__bsFailMsg;
+  // ⚠️ v446 — من غير جلسة، الطلب بيروح كـanon والسيرفر بيرفضه بـ42501. getSession محلي؛ لو رجّع خطأ (نت) بنكمّل عادي.
+  async function __bsNoSession(){
+    try{
+      var s=await __raceTimeout(sb.auth.getSession(),3000);
+      if(s===__TIMED_OUT||!s||s.error||!s.data||s.data.session) return false;
+      __reportError('المزامنة متوقفة','جلسة الدخول انتهت — سجّل خروج ثم ادخل تاني (التغييرات محفوظة عندك وهتتزامن).');
+      return true;
+    }catch(e){ return false; }
+  }
   async function __bsReportFail(ctx, err){ __reportError(ctx, await __bsFailMsg(err)); }
   async function __pushSettingsToServer(){
     if(__bsWriteBlocked()) return; // ⚠️ v377
     if(!window.__currentProfile || typeof sb === 'undefined') return;
+    if(await __bsNoSession()){ __queueForSync('__settings__','settings','settings'); return; } // v446
     if(__navOffline()){ __queueForSync('__settings__','settings','settings'); return; }
     try{
       var res = await sb.from('business_state').upsert({id:'settings', data:DB.settings||{}, updated_by:window.__currentProfile.id, updated_at:new Date().toISOString()});
@@ -5356,6 +5385,7 @@ async function __pullAllFromServer(){
   async function __pushArchiveToServer(){
     if(__bsWriteBlocked()) return; // ⚠️ v377
     if(!window.__currentProfile || typeof sb === 'undefined') return;
+    if(await __bsNoSession()){ __queueForSync('__archive__','archive','archive'); return; } // v446
     if(__navOffline()){ __queueForSync('__archive__','archive','archive'); return; }
     try{
       var res = await sb.from('business_state').upsert({id:'archive', data:DB.archive||{}, updated_by:window.__currentProfile.id, updated_at:new Date().toISOString()});
@@ -5372,6 +5402,7 @@ async function __pullAllFromServer(){
   async function __pushMovCounterToServer(){
     if(__bsWriteBlocked()) return; // ⚠️ v377
     if(!window.__currentProfile || typeof sb === 'undefined') return;
+    if(await __bsNoSession()){ __queueForSync('__mov_counter__','mov_counter','mov_counter'); return; } // v446
     if(__navOffline()){ __queueForSync('__mov_counter__','mov_counter','mov_counter'); return; }
     try{
       var res = await sb.from('business_state').upsert({id:'mov_counter', data:{value:DB.movCounter||0}, updated_by:window.__currentProfile.id, updated_at:new Date().toISOString()});
@@ -5597,6 +5628,7 @@ async function __pushBlobSafe(id){
 }
   async function __pushAccountsToServer(){
     if(!window.__currentProfile || typeof sb === 'undefined') return;
+    if(await __bsNoSession()){ __queueForSync('__accounts__','accounts','accounts'); return; } // v446
     // v157 — لو الجهاز أوفلاين أصلاً، منحاولش نبعت للسيرفر خالص (كان بيظهر خطأ
     // "Failed to fetch" مخيف وهو أوفلاين عمدًا). بس نضيفها لطابور المزامنة بهدوء
     // وهتترفع تلقائي لما النت يرجع (نفس آلية طابور الأوفلاين).
@@ -5633,6 +5665,7 @@ async function __pushBlobSafe(id){
   }
   async function __pushClientsToServer(){
     if(!window.__currentProfile || typeof sb === 'undefined') return;
+    if(await __bsNoSession()){ __queueForSync('__clients__','clients','clients'); return; } // v446
     if(__navOffline()){
       __queueForSync('__clients__', 'clients', 'clients');
       return;
@@ -5662,6 +5695,7 @@ async function __pushBlobSafe(id){
   async function __pushScrapToServer(){
     if(__bsWriteBlocked()) return; // ⚠️ v377
     if(!window.__currentProfile || typeof sb === 'undefined') return;
+    if(await __bsNoSession()){ __queueForSync('__scrap__','scrap_machines','scrap_machines'); return; } // v446
     if(__navOffline()){
       __queueForSync('__scrap__', 'scrap_machines', 'scrap_machines');
       return;
@@ -6114,7 +6148,7 @@ async function __pushBlobSafe(id){
                     <button class="btn-add" style="background:#475569" onclick="openInvMore()">⋯ المزيد</button>
         </div>
       </div>
-      <div id="inv-main"><div class="inv-bar"><input type="text" class="search-input" placeholder="🔍 بحث بالاسم..." id="inv-search" oninput="renderInventory()"><button class="inv-fbtn" id="inv-fbtn" onclick="openInvFilter()">🎚️ فلتر</button></div><div id="inventory-list"></div><div style="height:80px"></div><button type="button" id="inv-fab" title="منتج جديد" onclick="openProductModal()" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;border:none;background:#2563eb;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.45);touch-action:manipulation">＋</button></div>
+      <div id="inv-main"><div class="inv-bar"><input type="text" class="search-input" placeholder="🔍 بحث بالاسم..." id="inv-search" oninput="renderInventory()"><button class="inv-fbtn" id="inv-fbtn" onclick="openInvFilter()">🎚️ فلتر</button></div><div id="inventory-list"></div><div style="height:80px"></div><button type="button" id="inv-fab" title="شراء صنف جديد" onclick="openPurchaseModal()" style="position:fixed;left:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:40;width:56px;height:56px;border-radius:50%;border:none;background:#2563eb;color:#fff;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.45);touch-action:manipulation">＋</button></div>
       <div id="inv-stats" style="display:none">
         <button onclick="switchInvTab('list')" style="display:flex;align-items:center;gap:6px;background:#f1f5f9;border:none;border-radius:10px;padding:9px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:12px;color:#374151">← رجوع للمخزون</button>
         <div id="inv-stats-body"></div>
@@ -6302,7 +6336,7 @@ async function __pushBlobSafe(id){
     <div id="screen-expenses" class="screen">
       <div class="screen-header">
         <div class="screen-title">💸 المصاريف</div>
-        <div style="display:flex;gap:6px">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
           <button class="btn-add" style="background:#ca8a04" onclick="openFixedExpensesQuickModal()">📌 ثابتة</button>
           <button class="btn-add" style="background:#0891b2" onclick="openBatchExpenseModal()">📑 كذا مصروف</button>
           <button class="btn-add" onclick="openExpenseModal()">+ مصروف</button>
@@ -6402,9 +6436,9 @@ var APP_TITLE=APP_CONFIG.name;
 // ⚠️ v173 — إصلاح: الرقم ده كان مجمّد على 143 من فترة طويلة بينما رقم الإصدار الحقيقي
 // (العنوان + BUILD_STAMP + الـ Changelog) وصل لـ v172 — يعني المستخدم كان شايف رقمين
 // مختلفين للإصدار حسب مكان العرض في نفس التطبيق. من دلوقتي لازم يتزود مع كل تحديث فعلي.
-var APP_VERSION=445;
+var APP_VERSION=461;
 // ⚠️ v303 — BUILD_STAMP كان مش متعرّف خالص (شاشة الإعدادات كانت بتعرض "?") — اتعرّف دلوقتي وبيتزود مع كل تحديث
-var BUILD_STAMP='v'+APP_VERSION+' — ١٢ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
+var BUILD_STAMP='v'+APP_VERSION+' — ٢١ رجب ١٤٤٨ هـ'; // ⚠️ v331 — رقم النسخة بيتولّد من APP_VERSION (كان واقف على v323 لأن في تعريفين، والتاني بيكسب). ممنوع تكتب رقم نسخة يدوي هنا.
 // ⚠️ v295 — عنوان الصفحة كان رقم نسخته ثابت ومتنسي (فضل v294 مع إن النسخة اتغيّرت). دلوقتي بياخد الرقم من APP_VERSION دايمًا.
 try{document.title=document.title.replace(/v\d+\s*$/,'v'+APP_VERSION);}catch(_eT){}
 
@@ -8212,7 +8246,369 @@ function __overlayTap(){
   if(__modalHasWork()){showToast('✋ فيه بيانات مكتوبة — دوس ✕ (أو ⬇️ تصغير) للخروج','#d97706');return;}
   closeModal();
 }
-function openModal(){
+// ⚠️ v448 — مين العداد الظاهر في الفاتورة (الألوان افتراضيًا) — إعداد على الجهاز
+function __counterFirst(){ try{return localStorage.getItem('mc_counter_first')||'color';}catch(e){return 'color';} }
+function __counterSwap(){ try{localStorage.setItem('mc_counter_first',__counterFirst()==='color'?'black':'color');}catch(e){} __counterOrder(); }
+function __counterOrder(){
+  var c=document.getElementById('sale-color-row'), k=document.getElementById('sale-counter'), l=document.getElementById('sale-color-link');
+  if(!c||!k||!l) return;
+  var b=k.closest('.sp-cn'), colorFirst=__counterFirst()==='color', ci=document.getElementById('sale-color-counter');
+  var bl=document.getElementById('sale-black-link'), sw=document.getElementById('sale-counter-swap');
+  if(!bl){ bl=l.cloneNode(); bl.id='sale-black-link'; bl.textContent='⚫ ＋ عداد أسود'; bl.onclick=function(){b.style.display='';this.style.display='none';}; l.after(bl);
+    sw=l.cloneNode(); sw.id='sale-counter-swap'; sw.onclick=__counterSwap; bl.after(sw); }
+  sw.style.display=''; sw.textContent=colorFirst?'⇅ خلي الأسود هو الظاهر':'⇅ خلي الألوان هو الظاهر';
+  if(colorFirst){ b.before(c); c.style.display=''; b.style.display=k.value?'':'none'; l.style.display='none'; bl.style.display=k.value?'none':''; }
+  else{ b.after(c); b.style.display=''; bl.style.display='none'; c.style.display=ci.value?'':'none'; l.style.display=ci.value?'none':''; }
+}
+// ⚠️ v449 — نقل الأصناف/العملاء/الموردين من ملف CSV (للمالك) — المكرر بالاسم بيتساب
+var __CSV_F={
+ products:{name:['الاسم','اسم الصنف','الصنف','name','item','product'],company:['الشركة','الماركة','company','brand'],qty:['الكمية','الرصيد','qty','quantity','stock'],buy_price:['سعر الشراء','التكلفة','cost','buy price'],sell_price:['سعر البيع','price','sell price']},
+ clients:{name:['الاسم','اسم العميل','العميل','name','customer'],phone:['التليفون','الموبايل','الهاتف','phone','mobile'],address:['العنوان','address']},
+ suppliers:{name:['الاسم','اسم المورد','المورد','name','supplier'],phone:['التليفون','الموبايل','الهاتف','phone','mobile']}};
+var __csvRows=[],__csvType='';
+function __csvParse(t){
+  t=t.replace(/^\uFEFF/,''); var head=t.split('\n')[0], d=[',',';','\t'].sort(function(a,b){return head.split(b).length-head.split(a).length;})[0];
+  var rows=[],r=[],c='',q=false;
+  for(var i=0;i<t.length;i++){var x=t[i];
+    if(q){ if(x==='"'){ if(t[i+1]==='"'){c+='"';i++;} else q=false; } else c+=x; }
+    else if(x==='"'&&!c) q=true; else if(x===d){r.push(c);c='';} else if(x==='\n'){r.push(c);rows.push(r);r=[];c='';} else if(x!=='\r') c+=x; }
+  if(c||r.length){r.push(c);rows.push(r);} return rows;
+}
+function __csvNum(s){ s=String(s||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(/٫/g,'.').replace(/[^0-9.\-]/g,''); return parseFloat(s)||0; }
+function openCsvImport(){
+  if(!window.__isOwner) return;
+  document.getElementById('modal-title').textContent='🔄 نقل بيانات من برنامج تاني';
+  document.getElementById('modal-body').innerHTML='<p style="font-size:13px;line-height:1.7">صدّر من البرنامج القديم أو Excel بصيغة <b>CSV</b>، وأول سطر فيه عناوين الأعمدة (الاسم، الشركة، الكمية، سعر الشراء، سعر البيع، التليفون، العنوان). خد نسخة احتياطية الأول.</p>'+
+   '<select id="csv-type" class="search-input" style="width:100%;margin-bottom:8px"><option value="products">أصناف المخزون</option><option value="clients">العملاء</option><option value="suppliers">الموردين</option></select>'+
+   '<input type="file" id="csv-file" accept=".csv,.txt" onchange="__csvPick(this)"><div id="csv-preview" style="margin-top:10px"></div>';
+  openModal();
+}
+function __csvPick(inp){
+  var f=inp.files[0]; if(!f) return;
+  var rd=new FileReader(); rd.onload=function(){
+    var t=new TextDecoder('utf-8').decode(rd.result); if(t.indexOf('\uFFFD')>-1) t=new TextDecoder('windows-1256').decode(rd.result);
+    __csvPreview(t); }; rd.readAsArrayBuffer(f);
+}
+function __csvPreview(t){
+  __csvType=v('csv-type'); var rows=__csvParse(t), F=__CSV_F[__csvType], out=document.getElementById('csv-preview'), idx={};
+  var head=(rows.shift()||[]).map(function(x){return normalizeAr(x.trim().toLowerCase());});
+  Object.keys(F).forEach(function(k){ F[k].some(function(a){var i=head.indexOf(normalizeAr(a.toLowerCase())); if(i>-1){idx[k]=i;return true;} return false;}); });
+  if(idx.name===undefined){ __csvRows=[]; out.innerHTML='⚠️ مفيش عمود «الاسم» في أول سطر'; return; }
+  var key=function(o){return normalizeAr(o.name)+'|'+(__csvType==='products'?normalizeAr(o.company||''):'');};
+  var seen={}; (DB[__csvType]||[]).forEach(function(o){seen[key(o)]=1;});
+  var skip=0; __csvRows=[];
+  rows.forEach(function(r){ var o={}; Object.keys(idx).forEach(function(k){o[k]=(r[idx[k]]||'').trim();});
+    if(!o.name) return; if(seen[key(o)]){skip++;return;} seen[key(o)]=1; __csvRows.push(o); });
+  out.innerHTML='جديد: <b>'+__csvRows.length+'</b> — مكرر هيتساب: <b>'+skip+'</b><br>الأعمدة: '+Object.keys(idx).map(function(k){return F[k][0];}).join('، ')+
+    '<br>'+__csvRows.slice(0,3).map(function(o){return '• '+esc(o.name);}).join('<br>')+
+    (__csvRows.length?'<button class="btn" style="width:100%;margin-top:10px;background:#16a34a;color:#fff" onclick="__runOnce(this,__csvSave)">استيراد '+__csvRows.length+'</button>':'');
+}
+async function __csvSave(){
+  if(!window.__isOwner) return;
+  var list=__csvRows, type=__csvType, added=[]; __csvRows=[]; if(!DB[type]) DB[type]=[];
+  list.forEach(function(o){
+    var x;
+    if(type==='products') x={id:genId(),name:o.name,company:o.company||'',category:'parts',unit:'جديد',qty:__csvNum(o.qty),min_qty:0,buy_price:__csvNum(o.buy_price),sell_price:__csvNum(o.sell_price),scrap_price:0,created_at:today(),updated_at:today(),source:'import'};
+    else if(type==='clients') x={id:genId(),code:genClientCode(),name:o.name,phone:o.phone||'',address:o.address||'',machines:[],created_at:today()};
+    else x={id:__supDetId(o.name),code:genSupplierCode(),name:o.name,phone:o.phone||'',date:today()};
+    DB[type].push(x); added.push(x);
+  });
+  closeModal(); await persist();
+  if(type==='clients') await __pushClientsToServer(); else for(var i=0;i<added.length;i++) await dbUpsert(type,added[i]);
+  showToast('✅ اتنقل '+added.length,'#16a34a');
+}
+// ⚠️ v454 — خيار التقسيط في الفاتورة الجديدة + عقد قابل للطباعة
+function __saleInstBox(){
+  var paid=document.getElementById('sale-paid'); if(!paid||document.getElementById('si-on')) return;
+  if((document.getElementById('modal-body').textContent||'').indexOf('حفظ التعديل')>-1) return;
+  var d=document.createElement('div'); d.style.cssText='margin:8px 0;font-size:13px';
+  d.innerHTML='<label style="font-weight:800"><input type="checkbox" id="si-on"> 📅 بيع بالتقسيط (المدفوع = المقدم)</label><div id="si-f" style="display:none;gap:6px;margin-top:6px"><input type="number" id="si-count" class="search-input" style="width:64px" value="3" title="عدد الأقساط"><select id="si-every" class="search-input"><option value="month">شهري</option><option value="week">أسبوعي</option></select><input type="date" id="si-first" class="search-input" style="flex:1;min-width:0" value="'+today()+'"></div>';
+  (paid.closest('.field').parentElement).after(d);
+  d.querySelector('#si-on').onchange=function(){ d.querySelector('#si-f').style.display=this.checked?'flex':'none'; };
+}
+async function __saleInstallApply(saleId){
+  var on=document.getElementById('si-on'); if(!on||!on.checked) return;
+  var debt=DB.debts.find(function(x){return x.source_sale_id===saleId;});
+  if(!debt){showToast('⚠️ مفيش متبقي على الفاتورة — متعملش تقسيط','#d97706');return;}
+  var n=parseInt(v('si-count'),10); if(!(n>0&&n<=120)) n=3;
+  if(!DB.settings.installments) DB.settings.installments={};
+  DB.settings.installments[debt.id]={count:n,every:v('si-every'),first:v('si-first')||today(),base:debt.paid||0,amount:money(debt.total-(debt.paid||0))};
+  await persist(); await __pushSettingsToServer();
+  setTimeout(function(){openInstallments(debt.id);},400);
+}
+var __CONTRACT={
+ sale:'١- البضاعة المبيّنة أعلاه تم استلامها بحالة سليمة بعد معاينتها.\n٢- يلتزم المشتري بسداد الأقساط في مواعيدها.\n٣- في حالة التأخر عن قسطين يحق للبائع المطالبة بكامل المتبقي.\n٤- لا يحق للمشتري بيع البضاعة أو التصرف فيها قبل سداد كامل الثمن.',
+ rent:'١- استلم المستأجر المكنة المبيّنة أعلاه بحالة سليمة.\n٢- يلتزم المستأجر بسداد الإيجار في مواعيده.\n٣- يتحمل المستأجر أي تلف ناتج عن سوء الاستخدام.\n٤- المكنة ملك المؤجر ولا يجوز بيعها أو نقلها بدون موافقته.'};
+function openContract(id){
+  var d=DB.debts.find(function(x){return x.id===id;}); if(!d) return;
+  document.getElementById('modal-title').textContent='📄 العقد';
+  document.getElementById('modal-body').innerHTML='<select id="ct-type" class="search-input" style="width:100%"><option value="sale">عقد بيع بالتقسيط</option><option value="rent">عقد إيجار</option></select>'+
+    '<textarea id="ct-terms" class="search-input" style="width:100%;height:200px;margin:8px 0;line-height:1.8"></textarea>'+
+    '<button class="btn btn-green btn-full" onclick="printContract(\''+id+'\')">🖨️ حفظ البنود وطباعة</button>';
+  var t=document.getElementById('ct-type'), box=document.getElementById('ct-terms');
+  t.onchange=function(){ box.value=(DB.settings.contractTerms||{})[t.value]||__CONTRACT[t.value]; }; t.onchange(); openModal();
+}
+async function printContract(id){
+  var d=DB.debts.find(function(x){return x.id===id;}), type=v('ct-type'), terms=v('ct-terms'), p=(DB.settings.installments||{})[id];
+  var s=(DB.sales||[]).find(function(x){return x.id===d.source_sale_id;})||{};
+  if(!DB.settings.contractTerms) DB.settings.contractTerms={};
+  DB.settings.contractTerms[type]=terms; await persist(); __pushSettingsToServer();
+  var row=function(a,b){return b?'<tr><th style="width:35%">'+a+'</th><td>'+esc(String(b))+'</td></tr>':'';};
+  printSection(type==='rent'?'عقد إيجار':'عقد بيع بالتقسيط','<table><tbody>'+row('الطرف الثاني',d.name)+row('التاريخ',fmtDate(d.date))+row('المكنة',__machLabel(d.name,s.serial))+row('الموديل',s.model)+row('السيريال',s.serial)+
+    row(type==='rent'?'إجمالي المبلغ':'إجمالي الفاتورة',fmt(s.total||d.total))+row('المقدم',s.paid?fmt(s.paid):'')+row('المتبقي',fmt(money(d.total-(d.paid||0))))+
+    row('الأقساط',p?p.count+' '+(p.every==='week'?'أسبوعي':'شهري')+' — كل قسط حوالي '+fmt(money(p.amount/p.count))+' — أولها '+fmtDate(p.first):'')+
+    '</tbody></table><div style="white-space:pre-wrap;line-height:2;margin:14px 0">'+esc(terms)+'</div><div style="display:flex;justify-content:space-between;margin-top:40px"><span>توقيع الطرف الأول: ............</span><span>توقيع الطرف الثاني: ............</span></div>');
+}
+// ⚠️ v455 — إيجار المكن: الفاتورة هي المصدر الوحيد (إيراد/دين/عداد). آخر عداد وميعاد الاستحقاق محسوبين من الفواتير الموجودة، فحذف فاتورة بيرجّعهم لوحدهم
+var __RT={fixed:'إيجار ثابت',meter:'بالعداد (سعر الورقة)',bundle:'مبلغ ثابت لعدد ورق + الزيادة'};
+function __rentals(){ return DB.settings.rentals||(DB.settings.rentals=[]); }
+function __rState(r){
+  var b=(r.bills||[]).filter(function(x){return x.swap||(DB.sales||[]).some(function(s){return s.id===x.sale;});});
+  var last=b[b.length-1]||{k:r.k0,c:r.c0};
+  var d=new Date(r.start+'T12:00:00'), day=d.getDate(); d.setDate(1); d.setMonth(d.getMonth()+b.filter(function(x){return !x.swap;}).length+1); d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));
+  var pk=last.pend||0, pc=last.pendC||0;
+  return {k:last.k,c:last.c,pk:pk,pc:pc,nk:last.k+pk,nc:last.c+pc,due:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+}
+function __rCalc(r,k,c){
+  var s=__rState(r), pk=Math.max(0,k-s.k), pc=r.cprice?Math.max(0,c-s.c):0, t=0;
+  if(r.type==='fixed') t=r.amount; else if(r.type==='meter') t=pk*r.price+pc*r.cprice; else t=r.amount+Math.max(0,pk-r.pages)*r.price+pc*r.cprice;
+  return {total:money(t),pk:pk,pc:pc};
+}
+function __rClient(r){ return DB.clients.find(function(c){return c.id===r.client;})||{name:'',machines:[]}; }
+function __rModal(t,html){ document.getElementById('modal-title').textContent=t; document.getElementById('modal-body').innerHTML=html; openModal(); }
+function openRentals(){
+  var h='<button class="btn btn-green btn-full" onclick="openRentalForm()">＋ عقد إيجار جديد</button>';
+  __rentals().filter(function(r){return r.active;}).forEach(function(r){ var s=__rState(r);
+    h+='<div style="border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-top:8px;font-size:13px"><b>'+esc(__rClient(r).name)+'</b> — '+esc(r.model||'')+' ('+esc(r.serial)+')<br>'+__RT[r.type]+' | '+(s.due<=today()?'🔴 مستحق ':'⏳ ')+fmtDate(s.due)+' | آخر عداد '+s.nk+(s.pk?' (+'+s.pk+' من القديمة)':'')+'<br><b>المطلوب: '+(r.type==='meter'?'حسب العداد':fmt(r.amount)+(r.type==='bundle'?' + الزيادة':''))+'</b> | متأخرات: <b>'+fmt(__rUnpaid(r))+'</b>'+
+    '<div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn btn-sm btn-green" onclick="openRentalBill(\''+r.id+'\')">🧾 تحصيل الشهر</button><button class="btn btn-sm" onclick="printRental(\''+r.id+'\')">📄 العقد</button><button class="btn btn-sm" onclick="rentRemind(\''+r.id+'\')">📲 تذكير</button><button class="btn btn-sm" onclick="rentReport(\''+r.id+'\')">📊 تقرير</button><button class="btn btn-sm" onclick="openMachLedger(\''+esc(r.serial)+'\')">📒 ربح المكنة</button><button class="btn btn-sm" onclick="openMachSupply(\''+esc(r.serial)+'\')">🧴 صرف حبر/قطع</button><button class="btn btn-sm" onclick="openRentSwap(\''+r.id+'\')">🔁 تبديل</button><button class="btn btn-sm" style="background:#fee2e2;color:#b91c1c" onclick="endRental(\''+r.id+'\')">إنهاء</button></div></div>'; });
+  var all=[];__rentals().forEach(function(r){(r.bills||[]).forEach(function(b){if(b.swap)all.push(b.from);});if(!r.active)all.push(r.serial);});
+  all.filter(function(x,i){return all.indexOf(x)===i;}).forEach(function(x){h+='<button class="btn btn-full" style="margin-top:6px" onclick="openMachLedger(\''+esc(x)+'\')">📒 مكنة سابقة '+esc(x)+'</button>';});
+  __rModal('📠 إيجار المكن',h);
+}
+function openRentalForm(){
+  if(!__hasPerm('sales','can_insert')){showToast('🚫 مفيش صلاحية','#dc2626');return;}
+  var o=''; DB.clients.forEach(function(c){(c.machines||[]).forEach(function(m){ if(m.serial) o+='<option value="'+esc(c.id+'|'+m.id)+'">'+esc(c.name+' — '+(m.nick||m.model||'')+' — '+m.serial)+'</option>';});});
+  __rModal('＋ عقد إيجار','<p style="font-size:12px">المكنة لازم تكون متسجلة عند العميل بسيريال.</p><select id="rn-m" class="search-input" style="width:100%">'+o+'</select>'+
+    '<select id="rn-type" class="search-input" style="width:100%;margin:8px 0">'+Object.keys(__RT).map(function(k){return '<option value="'+k+'">'+__RT[k]+'</option>';}).join('')+'</select>'+
+    fld('rn-amount','المبلغ الشهري (ثابت/باقة)','number',0)+fld('rn-pages','عدد الورق داخل الباقة','number',0)+fld('rn-price','سعر الورقة الأسود/الزيادة','number',0)+fld('rn-cprice','سعر ورقة الألوان (0 لو مفيش)','number',0)+
+    fld('rn-k','عداد البداية أسود','number',0)+fld('rn-c','عداد البداية ألوان','number',0)+fld('rn-dep','التأمين (بيتكتب في العقد بس)','number',0)+
+    '<label style="font-size:12px">تاريخ البداية</label><input type="date" id="rn-start" class="search-input" style="width:100%" value="'+today()+'">'+
+    '<button class="btn btn-green btn-full" style="margin-top:8px" onclick="__runOnce(this,saveRental)">حفظ العقد</button>');
+}
+async function saveRental(){
+  var ids=v('rn-m').split('|'), c=DB.clients.find(function(x){return String(x.id)===ids[0];}), m=c&&c.machines.find(function(x){return String(x.id)===ids[1];});
+  if(!m){showToast('⚠️ سجّل مكنة بسيريال عند العميل الأول','#dc2626');return;}
+  if(__rentals().some(function(r){return r.active&&r.serial===m.serial;})){showToast('⚠️ المكنة دي ليها عقد شغال','#dc2626');return;}
+  var n=function(i){return __csvNum(v(i));};
+  __rentals().push({id:genId(),client:c.id,serial:m.serial,model:m.model||'',type:v('rn-type'),amount:n('rn-amount'),pages:n('rn-pages'),price:n('rn-price'),cprice:n('rn-cprice'),k0:n('rn-k'),c0:n('rn-c'),deposit:n('rn-dep'),start:v('rn-start')||today(),bills:[],active:true});
+  await persist(); await __pushSettingsToServer(); openRentals();
+}
+function openRentalBill(id){
+  var r=__rentals().find(function(x){return x.id===id;}), s=__rState(r);
+  __rModal('🧾 تحصيل إيجار '+__rClient(r).name,fld('rb-k','العداد الحالي أسود (السابق '+s.nk+')','number',s.nk)+(r.cprice?fld('rb-c','العداد الحالي ألوان (السابق '+s.nc+')','number',s.nc):'')+
+    '<button class="btn btn-green btn-full" onclick="rentalToInvoice(\''+id+'\')">احسب وافتح الفاتورة</button><div id="rb-out" style="margin-top:8px;font-weight:900;text-align:center"></div>');
+  var live=function(){var k=__csvNum(v('rb-k')),c=r.cprice?__csvNum(v('rb-c')):s.c,q=__rCalc(r,k,c);document.getElementById('rb-out').textContent=(k<s.nk||(r.cprice&&c<s.nc))?'⚠️ العداد أقل من السابق':'الورق: '+q.pk+(r.cprice?' + ألوان '+q.pc:'')+' — المطلوب: '+fmt(q.total);};
+  ['rb-k','rb-c'].forEach(function(i){var e=document.getElementById(i);if(e)e.oninput=live;}); live();
+}
+function rentalToInvoice(id){
+  var r=__rentals().find(function(x){return x.id===id;}), s=__rState(r);
+  var k=__csvNum(v('rb-k')), c=r.cprice?__csvNum(v('rb-c')):s.nc;
+  if(k<s.nk||(r.cprice&&c<s.nc)){showToast('⚠️ العداد أقل من السابق','#dc2626');return;}
+  var q=__rCalc(r,k,c); if(!(q.total>0)){showToast('⚠️ المبلغ صفر','#dc2626');return;}
+  closeModal(); openSaleModal();
+  setTimeout(function(){
+    var set=function(i,val){var e=document.getElementById(i); if(e) e.value=val;};
+    set('sale-customer',__rClient(r).name); set('sale-serial',r.serial); set('sale-model',r.model); set('sale-counter',k); if(r.cprice) set('sale-color-counter',c);
+    set('srv-price-inline',q.total); set('srv-name-inline','إيجار — '+q.pk+' ورقة'+(r.cprice?' + '+q.pc+' ألوان':'')); addServiceInline();
+    document.getElementById('modal-body').insertAdjacentHTML('beforeend','<input type="hidden" id="rn-bill" value="'+esc(id)+'" data-k="'+k+'" data-c="'+c+'">');
+    _saleCounterUpdate();
+  },200);
+}
+async function __rentalApply(sale){
+  var e=document.getElementById('rn-bill'); if(!e) return;
+  var r=__rentals().find(function(x){return x.id===e.value;}); if(!r) return;
+  (r.bills||(r.bills=[])).push({sale:sale.id,k:+e.dataset.k,c:+e.dataset.c});
+  await persist(); await __pushSettingsToServer();
+}
+async function endRental(id){
+  confirmAction('تنهي عقد الإيجار ده؟ الفواتير والديون القديمة هتفضل زي ما هي.',async function(){ __rentals().find(function(x){return x.id===id;}).active=false; await persist(); await __pushSettingsToServer(); openRentals(); });
+}
+function printRental(id){
+  var r=__rentals().find(function(x){return x.id===id;}), row=function(a,b){return b?'<tr><th style="width:35%">'+a+'</th><td>'+esc(String(b))+'</td></tr>':'';};
+  printSection('عقد إيجار','<table><tbody>'+row('المستأجر',__rClient(r).name)+row('الموديل',r.model)+row('السيريال',r.serial)+row('بداية العقد',fmtDate(r.start))+row('نظام الإيجار',__RT[r.type])+
+    row('المبلغ الشهري',r.type==='meter'?'':fmt(r.amount))+row('ورق الباقة',r.type==='bundle'?r.pages:'')+row('سعر الورقة',r.type==='fixed'?'':r.price+' ج')+row('سعر ورقة الألوان',r.type!=='fixed'&&r.cprice?r.cprice+' ج':'')+row('عداد البداية',r.k0)+row('التأمين',r.deposit?fmt(r.deposit):'')+
+    '</tbody></table><div style="white-space:pre-wrap;line-height:2;margin:14px 0">'+esc((DB.settings.contractTerms||{}).rent||__CONTRACT.rent)+'</div><div style="display:flex;justify-content:space-between;margin-top:40px"><span>توقيع المؤجر: ............</span><span>توقيع المستأجر: ............</span></div>');
+}
+// ⚠️ v456 — تذكير واتساب (يدوي بضغطة) + تقرير العقد + تبديل المكنة (القديمة تدخل الاسكراب بتكلفة صفر)
+function __rUnpaid(r){
+  return money((r.bills||[]).reduce(function(t,b){var d=DB.debts.find(function(x){return b.sale&&x.source_sale_id===b.sale;});return t+(d?Math.max(0,d.total-(d.paid||0)):0);},0));
+}
+var __RMSG='أهلاً {name}، بنفكرك إن ميعاد تحصيل إيجار المكنة {model} يوم {date}. المطلوب: {amount}. المتأخرات: {late}.';
+function rentRemind(id){
+  var r=__rentals().find(function(x){return x.id===id;});
+  __rModal('📲 تذكير '+__rClient(r).name,'<textarea id="rm-msg" class="search-input" style="width:100%;height:130px">'+esc(DB.settings.rentMsg||__RMSG)+'</textarea><p style="font-size:11px">{name} {model} {date} {amount} {late} بتتملى لوحدها.</p><button class="btn btn-green btn-full" onclick="rentSend(\''+id+'\')">فتح واتساب</button>');
+}
+function rentSend(id){
+  var r=__rentals().find(function(x){return x.id===id;}), c=__rClient(r), t=v('rm-msg'), s=__rState(r);
+  var p=String(c.phone||'').replace(/\D/g,''); if(!p){showToast('⚠️ العميل ملوش رقم تليفون','#dc2626');return;}
+  if(p[0]==='0') p='2'+p;
+  DB.settings.rentMsg=t; persist(); __pushSettingsToServer();
+  var m={name:c.name,model:r.model,date:fmtDate(s.due),amount:r.type==='meter'?'حسب العداد':fmt(r.amount),late:fmt(__rUnpaid(r))};
+  window.open('https://wa.me/'+p+'?text='+encodeURIComponent(t.replace(/\{(\w+)\}/g,function(a,k){return k in m?m[k]:a;})),'_blank');
+}
+function rentReport(id){
+  var r=__rentals().find(function(x){return x.id===id;}), tot=0;
+  var rows=(r.bills||[]).map(function(b){
+    if(b.swap) return '<tr><td>'+fmtDate(b.date)+'</td><td colspan="3">تبديل: '+esc(b.from)+' ← '+esc(b.to)+'</td></tr>';
+    var s=DB.sales.find(function(x){return x.id===b.sale;}); if(!s) return ''; tot+=s.total||0;
+    return '<tr><td>'+fmtDate(s.date)+'</td><td>'+b.k+(r.cprice?' / '+b.c:'')+'</td><td>'+esc(s.serial||'')+'</td><td>'+fmt(s.total)+'</td></tr>';}).join('');
+  printSection('تقرير إيجار — '+__rClient(r).name,'<p>من '+fmtDate(r.start)+' إلى '+fmtDate(today())+'</p><table><tbody><tr><th>التاريخ</th><th>العداد</th><th>السيريال</th><th>المبلغ</th></tr>'+rows+'</tbody></table><p><b>الإجمالي: '+fmt(money(tot))+' — المتأخرات: '+fmt(__rUnpaid(r))+'</b></p>');
+}
+function openRentSwap(id){
+  var r=__rentals().find(function(x){return x.id===id;}), s=__rState(r);
+  __rModal('🔁 تبديل المكنة','<p style="font-size:12px">القديمة ('+esc(r.model)+' — '+esc(r.serial)+') هتدخل الاسكراب.</p>'+fld('sw-old','عدادها الأخير أسود','number',s.nk)+fld('sw-oldc','عدادها الأخير ألوان','number',s.nc)+
+    fld('sw-model','موديل الجديدة','text','')+fld('sw-serial','سيريال الجديدة','text','')+fld('sw-k','عداد الجديدة أسود','number',0)+fld('sw-c','عداد الجديدة ألوان','number',0)+
+    '<button class="btn btn-green btn-full" onclick="__runOnce(this,function(){return saveRentSwap(\''+id+'\');})">تنفيذ التبديل</button>');
+}
+async function saveRentSwap(id){
+  if(!__hasPerm('sales','can_insert')){showToast('🚫 مفيش صلاحية','#dc2626');return;}
+  var r=__rentals().find(function(x){return x.id===id;}), s=__rState(r), serial=v('sw-serial').trim(), model=v('sw-model').trim();
+  var ok=__csvNum(v('sw-old')), oc=__csvNum(v('sw-oldc'));
+  if(!serial||!model||serial===r.serial||ok<s.nk||(r.cprice&&oc<s.nc)){showToast('⚠️ راجع السيريال والموديل والعداد','#dc2626');return;}
+  if(!DB.scrap_machines) DB.scrap_machines=[];
+  DB.scrap_machines.unshift({id:genId(),name:r.model+' — '+r.serial,model:r.model,buy_price:0,buy_date:today(),note:'مستبدلة من إيجار '+__rClient(r).name,parts_extracted:[],status:'active',no_purchase:true});
+  // ورق القديمة اللي لسه متحاسبش بيترحّل على أول تحصيل
+  r.bills.push({swap:true,date:today(),from:r.serial,to:serial,pend:ok-s.k,pendC:oc-s.c,k:__csvNum(v('sw-k'))-(ok-s.k),c:__csvNum(v('sw-c'))-(oc-s.c)});
+  r.serial=serial; r.model=model;
+  var c=__rClient(r); if(c.machines&&!c.machines.some(function(m){return m.serial===serial;})) c.machines.push({id:genId(),model:model,serial:serial});
+  await persist(); await __pushScrapToServer(); await __pushClientsToServer(); await __pushSettingsToServer(); openRentals();
+}
+// ⚠️ v457 — ربح كل مكنة إيجار: تكلفتها أصل (مفيش حركة فلوس عند التسليم/الرجوع)، النقل مصروف فعلي، الإيراد من الفواتير بالسيريال
+function __ledger(sn){ var a=DB.settings.machineLedger||(DB.settings.machineLedger={}); return a[sn]||(a[sn]={cost:0,exp:[],done:false}); }
+function __machStats(sn){
+  var L=__ledger(sn), inc=(DB.sales||[]).filter(function(s){return String(s.serial||'').trim()===sn;}).reduce(function(t,s){return t+(s.total||0);},0);
+  var exp=(DB.expenses||[]).filter(function(e){return L.exp.indexOf(e.id)>-1;}).reduce(function(t,e){return t+(e.amount||0);},0);
+  var parts=[];(DB.scrap_machines||[]).forEach(function(m){ if(String(m.name||'').split(' — ').pop()===sn) parts=parts.concat(m.parts_extracted||[]); });
+  var pv=parts.reduce(function(t,p){return t+(p.qty||0)*(p.sell_price||0);},0);
+  return {inc:money(inc),exp:money(exp),cost:L.cost||0,net:money(inc-exp-(L.cost||0)),parts:parts,pv:money(pv),done:L.done};
+}
+function openMachLedger(sn){
+  var s=__machStats(sn), row=function(a,b){return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0"><span>'+a+'</span><b>'+b+'</b></div>';};
+  __rModal('📒 مكنة '+sn+(s.done?' (مستنفذة)':''),row('تكلفة شرائها',fmt(s.cost))+row('إيراد فواتيرها',fmt(s.inc))+row('حبر وقطع ونقل عليها',fmt(s.exp))+
+    (DB.expenses||[]).filter(function(e){return __ledger(sn).exp.indexOf(e.id)>-1;}).map(function(e){return '<div style="font-size:12px">• '+fmtDate(e.date)+' — '+esc(e.type==='نقل'?e.label:e.note)+': '+fmt(e.amount)+'</div>';}).join('')+
+    (L0(sn).gone?'':'<button class="btn btn-full" style="margin-top:6px;background:#fef3c7;color:#92400e" onclick="openMachSupply(\''+esc(sn)+'\')">🧴 صرف حبر/قطع من المخزن عليها</button>')+
+    row(s.net>=0?'✅ صافي المكسب':'⏳ لسه ما رجّعتش تكلفتها',fmt(Math.abs(s.net)))+row('قطع اتفكت منها (بسعر البيع، مش محسوبة في المكسب)',fmt(s.pv))+
+    s.parts.map(function(p){return '<div style="font-size:12px">• '+esc(p.name)+' × '+p.qty+'</div>';}).join('')+
+    __depHtml(sn,s)+
+    (L0(sn).gone?'<p><b>🗑️ اتباعت خردة — مبقتش موجودة</b></p>': (__atClient(sn)?'<p style="font-size:12px">🔒 عند العميل — الفك وبيع الخردة بيظهروا لما ترجع (إنهاء العقد أو تبديلها).</p>':(__inScrap(sn)?'':'<button class="btn btn-full" onclick="__runOnce(this,function(){return rentToScrap(\''+esc(sn)+'\');})">🔩 دخّلها الاسكراب (فك قطع)</button>'))+'<select id="ml-prod" class="search-input" style="width:100%;margin-top:8px"><option value="">— صنفها في المخزون —</option>'+DB.products.filter(function(p){return p.category==='machine';}).map(function(p){return '<option value="'+esc(p.id)+'"'+(L0(sn).productId===String(p.id)?' selected':'')+'>'+esc(p.name)+'</option>';}).join('')+'</select><button class="btn btn-full" onclick="saveMachLedger(\''+esc(sn)+'\',3)">ربط بالمخزون</button>'+(__atClient(sn)?'':'<button class="btn btn-full" style="margin-top:6px" onclick="saveMachLedger(\''+esc(sn)+'\',4)">🗑️ اتباعت خردة</button>'))+
+    fld('ml-cost','تكلفة شرائها (للتقرير بس)','number',s.cost)+'<button class="btn btn-full" onclick="saveMachLedger(\''+esc(sn)+'\',0)">حفظ التكلفة</button>'+
+    fld('ml-exp','مصروف نقل/صيانة دفعته دلوقتي','number','')+'<button class="btn btn-full" onclick="__runOnce(this,function(){return saveMachLedger(\''+esc(sn)+'\',1);})">تسجيل المصروف</button>'+
+    '<button class="btn btn-full" style="margin-top:6px;background:#fee2e2;color:#b91c1c" onclick="saveMachLedger(\''+esc(sn)+'\',2)">'+(s.done?'إلغاء «مستنفذة»':'🏁 تعليمها مستنفذة')+'</button>');
+  setTimeout(function(){var e=document.getElementById('ml-exp');if(e)e.value='';},50); // عشان المصروف ما يتسجلش مرتين
+}
+async function saveMachLedger(sn,what){
+  if(!__hasPerm('expenses','can_insert')){showToast('🚫 مفيش صلاحية','#dc2626');return;}
+  var L=__ledger(sn);
+  if(what===0) L.cost=__csvNum(v('ml-cost'));
+  else if(what===2) { L.done=!L.done; L.doneDate=L.done?today():''; }
+  else if(what===3){ L.productId=v('ml-prod'); var pr=DB.products.find(function(x){return String(x.id)===L.productId;}); if(pr&&!L.cost) L.cost=pr.buy_price||0; }
+  else if(what===5){ var n=parseInt(v('ml-life'),10); if(n>0) DB.settings.depMonths=n; }
+  else if(what===4){ if(__atClient(sn)){showToast('🔒 المكنة لسه عند العميل','#dc2626');return;} confirmAction('المكنة دي اتباعت خردة؟ هتتشال من المخزون بتكلفتها، وبعدها تتفتح فاتورة تكتب فيها تمن الحديد. النتيجة = تمن البيع − التكلفة.',async function(){
+      var pr=DB.products.find(function(x){return String(x.id)===L.productId;});
+      if(pr&&pr.qty>=1){ var ex={id:genId(),label:'تكلفة مكنة اتباعت خردة '+sn,amount:money(pr.buy_price||0),type:'استهلاك داخلي',note:sn,date:today(),source:'internal_use'}; pr.qty=money(pr.qty-1); DB.expenses.push(ex); await dbUpsert('products',pr); await dbUpsert('expenses',ex); }
+      L.gone=true; L.done=true; L.doneDate=today(); await persist(); await __pushSettingsToServer();
+      closeModal(); openSaleModal(); setTimeout(function(){ var a=document.getElementById('sale-serial'), n=document.getElementById('srv-name-inline'); if(a) a.value=sn; if(n) n.value='بيع خردة مكنة '+sn; showToast('اكتب المشتري وتمن الحديد','#0891b2'); },300); }); return; }
+  else { var a=__csvNum(v('ml-exp')); if(!(a>0)) return;
+    var e={id:genId(),label:'نقل/صيانة مكنة إيجار '+sn,amount:a,type:'نقل',note:sn,date:today()}; DB.expenses.push(e); L.exp.push(e.id); await dbUpsert('expenses',e); }
+  await persist(); await __pushSettingsToServer(); openMachLedger(sn);
+}
+// ⚠️ v458 — المكنة المستأجرة/المسحوبة متتباعش + إهلاك للتقرير بس (مفيش قيود)
+function L0(sn){ return (DB.settings.machineLedger||{})[sn]||{}; }
+function __rented(pid){
+  var a=DB.settings.machineLedger||{}, rs=DB.settings.rentals||[];
+  return Object.keys(a).filter(function(sn){var L=a[sn]; return !L.gone&&L.productId===String(pid)&&rs.some(function(r){return (r.active&&r.serial===sn)||(L.inScrap&&r.serial===sn)||(r.bills||[]).some(function(b){return b.swap&&b.from===sn;});});}).length;
+}
+function __rentedGuard(){
+  var need={}; _saleItems.forEach(function(i){ if(i.productId&&!i.fromScrap) need[i.productId]=(need[i.productId]||0)+(+i.qty||0); });
+  var bad=DB.products.find(function(p){ return need[p.id]&&__rented(p.id)&&need[p.id]>p.qty-__rented(p.id); });
+  if(bad) showToast('🔒 '+bad.name+' مستأجرة أو مسحوبة — مش متاحة للبيع','#dc2626');
+  return !bad;
+}
+function __months(a,b){ var x=new Date(a+'T12:00:00'), y=new Date(b+'T12:00:00'); return Math.max(1,(y.getFullYear()-x.getFullYear())*12+y.getMonth()-x.getMonth()+1); }
+function __rentStart(sn){ var d=(DB.settings.rentals||[]).filter(function(r){return r.serial===sn||(r.bills||[]).some(function(b){return b.swap&&b.from===sn;});}).map(function(r){return r.start;}).sort(); return d[0]||''; }
+function __depHtml(sn,s){
+  var st=__rentStart(sn), L=L0(sn), life=DB.settings.depMonths||36, all=DB.settings.machineLedger||{};
+  var used=st?Math.min(life,__months(st,L.doneDate||today())):0, dep=money(s.cost/life*used);
+  var lives=Object.keys(all).filter(function(k){return all[k].doneDate&&__rentStart(k);}).map(function(k){return __months(__rentStart(k),all[k].doneDate);});
+  return '<div style="font-size:13px;margin-top:8px;line-height:2">إهلاك '+used+' من '+life+' شهر: <b>'+fmt(dep)+'</b> ('+fmt(money(s.cost/life))+' في الشهر)<br>المكسب بعد الإهلاك: <b>'+fmt(money(s.inc-s.exp-dep))+'</b>'+
+    (lives.length?'<br>متوسط عمر المكن اللي خلصت: <b>'+Math.round(lives.reduce(function(a,b){return a+b;},0)/lives.length)+' شهر</b> (من '+lives.length+')':'')+'</div>'+
+    fld('ml-life','عمر الإهلاك الافتراضي بالشهور (لكل المكن)','number',life)+'<button class="btn btn-full" onclick="saveMachLedger(\''+esc(sn)+'\',5)">حفظ العمر</button>';
+}
+// ⚠️ v460 — مفيش فك ولا خردة للمكنة وهي عند العميل
+function __atClient(sn){ return (DB.settings.rentals||[]).some(function(r){return r.active&&r.serial===sn;}); }
+function __inScrap(sn){ return (DB.scrap_machines||[]).some(function(m){return String(m.name||'').split(' — ').pop()===sn;}); }
+async function rentToScrap(sn){
+  if(!__hasPerm('products','can_update')){showToast('🚫 مفيش صلاحية','#dc2626');return;}
+  if(__atClient(sn)||__inScrap(sn)) return;
+  var r=(DB.settings.rentals||[]).find(function(x){return x.serial===sn;}), model=r?r.model:'';
+  if(!DB.scrap_machines) DB.scrap_machines=[];
+  DB.scrap_machines.unshift({id:genId(),name:model+' — '+sn,model:model,buy_price:0,buy_date:today(),note:'رجعت من الإيجار',parts_extracted:[],status:'active',no_purchase:true});
+  __ledger(sn).inScrap=true;
+  await persist(); await __pushScrapToServer(); await __pushSettingsToServer(); showToast('✅ دخلت الاسكراب','#16a34a'); openMachLedger(sn);
+}
+// ⚠️ v453 — اسم المكنة في الفاتورة (من بيانات العميل، من غير عمود جديد في الفواتير)
+function __machLabel(cust,serial){
+  var c=_clientByName(cust); if(!c||!serial) return '';
+  var m=(c.machines||[]).find(function(x){return String(x.serial||'').trim()===String(serial).trim();});
+  return m&&m.nick?m.nick+' (رقم '+_machineNoOf(c,m)+')':'';
+}
+function __machPicker(ev){
+  var se=document.getElementById('sale-serial'), mo=document.getElementById('sale-model'); if(!se||!mo) return;
+  var c=_clientByName(v('sale-customer')), ms=c?(c.machines||[]):[], sel=document.getElementById('sale-mach');
+  var fill=function(m){ se.value=m.serial||''; mo.value=m.model||''; _saleCounterUpdate(); };
+  if(ev&&(ev.target===se||ev.target===mo)&&ev.type==='change'){
+    var t=normalizeAr(ev.target.value); var hit=t&&ms.find(function(m){return m.nick&&normalizeAr(m.nick)===t;}); if(hit) fill(hit); }
+  var key=c?c.id+':'+ms.length:'';
+  if(sel&&sel.dataset.k===key) return; if(sel) sel.remove(); if(!ms.length) return;
+  sel=document.createElement('select'); sel.id='sale-mach'; sel.dataset.k=key; sel.className='search-input'; sel.style.cssText='width:100%;margin-top:6px';
+  sel.innerHTML='<option value="">🖨️ اختار مكنة العميل ('+ms.length+')</option>'+ms.map(function(m,i){return '<option value="'+i+'">'+esc((m.nick||'مكنة')+' — رقم '+_machineNoOf(c,m)+' — '+(m.model||'')+(m.serial?' — '+m.serial:''))+'</option>';}).join('');
+  sel.onchange=function(){ if(sel.value!=='') fill(ms[+sel.value]); };
+  document.getElementById('serial-hint').after(sel);
+}
+['change','focusin','input'].forEach(function(t){document.addEventListener(t,__machPicker);});
+// ⚠️ v453 — التقسيط: جدول متابعة فوق الدين نفسه، السداد بزرار السداد العادي (مفيش تغيير في الحسابات)
+function openInstallments(id){
+  var d=DB.debts.find(function(x){return x.id===id;}); if(!d) return;
+  var p=(DB.settings.installments||{})[id], rem=money(d.total-(d.paid||0)), h='';
+  if(p){
+    var paid=money((d.paid||0)-p.base), each=money(p.amount/p.count), acc=0;
+    for(var i=0;i<p.count;i++){
+      var val=i===p.count-1?money(p.amount-each*(p.count-1)):each; acc=money(acc+val);
+      var dt=new Date(p.first+'T12:00:00');
+      if(p.every==='week') dt.setDate(dt.getDate()+7*i); else { var day=dt.getDate(); dt.setDate(1); dt.setMonth(dt.getMonth()+i); dt.setDate(Math.min(day,new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate())); }
+      var iso=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2);
+      h+='<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:13px"><span>'+(paid>=acc?'✅':iso<today()?'🔴 متأخر':'⏳')+' قسط '+(i+1)+' — '+fmtDate(iso)+'</span><b>'+fmt(val)+'</b></div>';
+    }
+  }
+  h+='<div style="margin-top:10px;font-size:12px">المتبقي: <b>'+fmt(rem)+'</b> — لو فيه مقدم سجّله بالسداد الأول.</div>'+
+    '<button class="btn btn-full" style="margin:6px 0;background:#dcfce7;color:#15803d" onclick="openPayDebtModal(\''+id+'\')">💰 سداد (مقدم أو قسط)</button>'+
+    fld('in-count','عدد الأقساط','number',p?p.count:3)+
+    '<select id="in-every" class="search-input" style="width:100%;margin-bottom:8px"><option value="month">شهري</option><option value="week"'+(p&&p.every==='week'?' selected':'')+'>أسبوعي</option></select>'+
+    '<label style="font-size:12px">تاريخ أول قسط</label><input type="date" id="in-first" class="search-input" style="width:100%" value="'+(p?p.first:today())+'">'+
+    '<button class="btn btn-green btn-full" style="margin-top:8px" onclick="saveInstallments(\''+id+'\')">'+(p?'إعادة جدولة المتبقي':'حفظ الأقساط')+'</button>';
+  h+=p?'<button class="btn btn-full" style="margin-top:6px;background:#eef2ff;color:#3730a3" onclick="openContract(\''+id+'\')">📄 العقد وطباعته</button>':'';
+  document.getElementById('modal-title').textContent='📅 أقساط '+d.name;
+  document.getElementById('modal-body').innerHTML=h; openModal();
+}
+async function saveInstallments(id){
+  if(!__hasPerm('debts','can_update')){showToast('🚫 مفيش صلاحية','#dc2626');return;}
+  var d=DB.debts.find(function(x){return x.id===id;}), n=parseInt(v('in-count'),10), first=v('in-first');
+  if(!d||!(n>0&&n<=120)||!first){showToast('⚠️ راجع العدد والتاريخ','#dc2626');return;}
+  if(!DB.settings.installments) DB.settings.installments={};
+  DB.settings.installments[id]={count:n,every:v('in-every'),first:first,base:d.paid||0,amount:money(d.total-(d.paid||0))};
+  await persist(); await __pushSettingsToServer(); openInstallments(id);
+}
+function openModal(){ setTimeout(__counterOrder,0); setTimeout(__saleInstBox,0);
   try{var _ov0=document.getElementById('modal-overlay');if(_ov0&&!_ov0.classList.contains('open'))__modalDirty=false;}catch(e){}document.getElementById('modal-overlay').classList.add('open');setTimeout(__fitModalToViewport,50);}
 function closeModal(){
   var __oc=window.__onModalClose;window.__onModalClose=null; // ⚠️ v399 — كول-باك بعد القفل (الرجوع لفورم المصروف من إدارة العناوين)
@@ -9286,7 +9682,15 @@ function navigate(screen){
   document.getElementById('content').scrollTop=0;
 }
 
+// ⚠️ v447 — الرجوع من صفحة داخلية في المخزون (إحصائيات/مقارنة/جرد) يرجّع لقايمة المخزون، مش يطلع من القسم
+function __invSubBack(){
+  var s=document.getElementById('screen-inventory');
+  if(!s||!s.classList.contains('active')||_invTab==='list') return false;
+  if(_invTab==='stocktake'&&_activeStocktakeId){_activeStocktakeId=null;renderStocktake();return true;}
+  switchInvTab('list'); return true;
+}
 function navigateBack(){
+  if(__invSubBack()) return;
   // مش بيخرج من التطبيق أبداً
   if(_navHistory.length>1){
     _navHistory.pop();
@@ -10037,6 +10441,7 @@ function renderInventory(){
       '<div style="display:flex;align-items:center;gap:10px">'+
       '<span style="background:#0f172a;color:#fff;border-radius:7px;padding:1px 7px;font-size:11px;font-weight:900;min-width:22px;text-align:center;flex-shrink:0">'+(_pi+1)+'</span>'+
       '<div style="flex:1;min-width:0"><div class="item-name" style="word-break:break-word">'+esc(p.name)+'</div>'+
+(__rented(p.id)?'<div style="font-size:11px;font-weight:800;color:#b45309">🔒 مستأجرة/مسحوبة × '+__rented(p.id)+'</div>':'')+
       '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:3px">'+
       (isMachine?'<span style="background:#ede9fe;color:#7c3aed;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:700">🖨️ ماكينة</span>':'')+
       (p.unit?'<span style="background:'+typeColor+';color:'+typeTextColor+';border-radius:6px;padding:1px 7px;font-size:10px;font-weight:700">'+esc(p.unit)+'</span>':'')+
@@ -10124,17 +10529,19 @@ function _invFilterRender(){
     (DB.settings.invDefaultFilter?'<button class="btn btn-outline" style="font-size:12px" onclick="invUnpinFilter();_invFilterRender()">🗑️</button>':'')+'</div></div>';
 }
 // ===== ⋯ المزيد: كل الأزرار النادرة بنفس الصلاحيات القديمة =====
+function __goPartTypes(){ navigate('settings'); openSettingsSection('general'); setTimeout(function(){
+  var el=[].slice.call(document.querySelectorAll('#screen-settings div')).filter(function(d){return d.textContent.trim()==='🔩 أنواع قطع الغيار';})[0];
+  if(el) el.scrollIntoView({block:'start'}); },300); }
 function openInvMore(){
   var row=function(icon,title,sub,click,bg){return '<button type="button" onclick="closeModal();'+click+'" style="display:flex;align-items:center;gap:11px;width:100%;text-align:right;padding:11px 12px;margin-bottom:7px;border:none;border-radius:12px;background:'+bg+';font-family:inherit;cursor:pointer"><span style="font-size:22px">'+icon+'</span><span style="flex:1"><span style="display:block;font-size:14px;font-weight:800;color:#0f172a">'+title+'</span><span style="display:block;font-size:11px;color:#64748b;margin-top:1px">'+sub+'</span></span></button>';};
   var untagged=DB.products.filter(function(p){return !p.company;}).length;
   var h='';
   h+=row('🔩','تفكيك اسكراب','فك ماكينة واستخراج قطع ليها',"navigate('scrap')",'#fee2e2');
   if(__hasPerm('products','can_update'))h+=row('🧩','الأطقم','تجميع وفكّ أطقم (طقم حبر = ٤ ألوان)',"openKitsModal()",'#f5f3ff');
-  h+=row('📋','جرد المخزون','جرد فعلي ومطابقة الكميات',"switchInvTab('stocktake')",'#dcfce7');
-  h+=row('📅','مقارنة فترات','قارن المخزون بين تاريخين',"switchInvTab('compare')",'#cffafe');
-  h+=row('📊','إحصائيات المخزون','قيم وتوزيع الأصناف',"switchInvTab('stats')",'#ede9fe');
-  h+=row('🏆','الأكثر مبيعًا','ترتيب الأصناف حسب المبيع',"openBestSellersModal()",'#fef9c3');
-  if(!_multiSelect)h+=row('☑️','تحديد متعدد','اختار أصناف للطباعة أو الحذف',"startMultiSelect('products','inv-ms-toolbar')",'#f1f5f9');
+  if(window.__isOwner)h+=row('🔩','أنواع قطع الغيار','إضافة وتعديل الأنواع',"__goPartTypes()",'#dbeafe');
+h+=row('📋','جرد المخزون','جرد فعلي ومطابقة الكميات',"switchInvTab('stocktake')",'#dcfce7');
+  h+=row('📊','الإحصائيات','القيم والمقارنة والأكثر مبيعًا في صفحة واحدة',"switchInvTab('stats')",'#ede9fe');
+if(!_multiSelect)h+=row('☑️','تحديد متعدد','اختار أصناف للطباعة أو الحذف',"startMultiSelect('products','inv-ms-toolbar')",'#f1f5f9');
   h+=row('🖨️','طباعة الكل المعروض','حسب الفلاتر الحالية',"printAllInventory()",'#f5f3ff');
   if(!_multiSelect&&__hasPerm('products','can_delete'))h+=row('🔗','دمج منتجات مكررة','اقتراحات لدمج الأصناف المتشابهة',"openMergeSuggestionsModal()",'#fef9c3');
   if(!_multiSelect&&__hasPerm('products','can_insert')){
@@ -10588,7 +10995,55 @@ function _prodUnlockCost(){
     var n=document.getElementById('prod-cost-lock');if(n)n.remove();
   });
 }
-function openProductModal(id){
+// ⚠️ v450 — استهلاك داخلي (شحم/خامات): بيخصم الكمية ويسجل مصروف مش نقدي (source='internal_use')
+async function saveInternalUse(id){
+  if(!__hasPerm('products','can_update')||!__hasPerm('expenses','can_insert')){showToast('🚫 مفيش صلاحية','#dc2626');return;}
+  var p=DB.products.find(function(x){return x.id===id;}), q=parseFloat(v('iu-qty'));
+  if(!p||!(q>0)||q>p.qty){showToast('⚠️ الكمية غير صحيحة','#dc2626');return;}
+  var e={id:genId(),label:'استهلاك داخلي — '+p.name,amount:money(q*(p.buy_price||0)),type:'استهلاك داخلي',note:p.name+' × '+q,date:today(),source:'internal_use'};
+  p.qty=money(p.qty-q); p.updated_at=today(); DB.expenses.push(e); closeModal();
+  await persist(); await dbUpsert('products',p); await dbUpsert('expenses',e);
+  renderInventory(); showToast('✅ اتسجل الاستهلاك','#16a34a');
+}
+function __internalUseBox(id){
+  var p=DB.products.find(function(x){return x.id===id;}), m=document.getElementById('modal-body');
+  if(!p||!(p.qty>0)||p.consignment||!m||document.getElementById('iu-qty')) return;
+  var d=document.createElement('div'); d.style.cssText='display:flex;gap:6px;margin-top:10px';
+  d.innerHTML='<input id="iu-qty" type="number" step="any" class="search-input" placeholder="كمية مستهلكة" style="flex:1"><button type="button" class="btn" style="background:#fef3c7;color:#92400e">🧴 استهلاك داخلي</button>';
+  d.lastChild.onclick=function(){__runOnce(this,function(){return saveInternalUse(id);});};
+  m.appendChild(d);
+}
+// ⚠️ v451 — مصروف تشغيل من المخزون (كذا صنف) بسعر التكلفة — نفس محاسبة internal_use
+function openMachSupply(sn){ openStockExpense(); var m=document.getElementById('modal-body');
+  document.getElementById('modal-title').textContent='🧴 صرف على المكنة '+sn;
+  if(document.getElementById('se-qty-sn')) document.getElementById('se-qty-sn').value=sn; else m.insertAdjacentHTML('beforeend','<input type="hidden" id="se-qty-sn" value="'+esc(sn)+'">'); }
+function openStockExpense(){
+  if(!__hasPerm('products','can_update')||!__hasPerm('expenses','can_insert')){showToast('🚫 مفيش صلاحية','#dc2626');return;}
+  var list=DB.products.filter(function(p){return p.qty>0&&!p.consignment&&p.category!=='machine';});
+  document.getElementById('modal-title').textContent='🧴 مصروف تشغيل من المخزون';
+  document.getElementById('modal-body').innerHTML='<input class="search-input" style="width:100%" placeholder="🔍 دور على الصنف" oninput="var q=normalizeAr(this.value);document.querySelectorAll(\'.se-row\').forEach(function(r){r.style.display=normalizeAr(r.dataset.n).indexOf(q)>-1?\'flex\':\'none\';})">'+
+    '<div style="max-height:45vh;overflow:auto;margin:8px 0">'+list.map(function(p){var n=p.name+' '+(p.company||'');
+      return '<div class="se-row" data-n="'+esc(n)+'" style="display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e2e8f0"><span style="flex:1;font-size:13px">'+esc(n)+' <small>(متاح '+p.qty+')</small></span><input type="number" step="any" min="0" data-id="'+esc(p.id)+'" class="search-input se-qty" style="width:80px" placeholder="0"></div>';}).join('')+'</div>'+
+    '<button class="btn" style="width:100%;background:#92400e;color:#fff" onclick="__runOnce(this,saveStockExpense)">حفظ المصروف</button>';
+  openModal();
+}
+async function saveStockExpense(){
+  if(!__hasPerm('products','can_update')||!__hasPerm('expenses','can_insert')) return;
+  var picks=[], bad=false;
+  document.querySelectorAll('.se-qty').forEach(function(i){var q=parseFloat(i.value); if(!(q>0)) return;
+    var p=DB.products.find(function(x){return String(x.id)===i.dataset.id;}); if(!p||q>p.qty) bad=true; else picks.push([p,q]);});
+  if(bad||!picks.length){showToast('⚠️ راجع الكميات','#dc2626');return;}
+  var e={id:genId(),label:'مصروف تشغيل من المخزون',type:'مصروف تشغيل',source:'internal_use',date:today(),
+    amount:money(picks.reduce(function(s,x){return s+x[1]*(x[0].buy_price||0);},0)),
+    note:picks.map(function(x){return x[0].name+' × '+x[1];}).join('، ')};
+  picks.forEach(function(x){x[0].qty=money(x[0].qty-x[1]);x[0].updated_at=today();});
+  var snEl=document.getElementById('se-qty-sn'), sn=snEl?snEl.value:'';
+  if(sn){ e.label='صرف على مكنة إيجار '+sn; __ledger(sn).exp.push(e.id); }
+  DB.expenses.push(e); closeModal(); await persist(); if(sn) await __pushSettingsToServer();
+  for(var i=0;i<picks.length;i++) await dbUpsert('products',picks[i][0]);
+  await dbUpsert('expenses',e); if(sn) openMachLedger(sn); else navigate('expenses'); showToast('✅ اتسجل المصروف','#16a34a');
+}
+function openProductModal(id){ if(id) setTimeout(function(){__internalUseBox(id);},0);
   _prodId=id||null;
   var p=id?DB.products.find(function(x){return x.id===id;}):null;
   _prodLandedAtOpen=p?(+p.landed_cost||+p.buy_price||0):null;
@@ -11779,6 +12234,7 @@ function openSalesMore(){
   var h='';
 h+=row('📊',_salesSumOn()?'إخفاء الملخص':'إظهار الملخص','إجمالي ومحصّل ومتبقي فوق القايمة',"salesToggleSum()",'#f1f5f9');
   if(!_multiSelect)h+=row('☑️','تحديد متعدد','اختار فواتير للطباعة أو الحذف',"startMultiSelect('sales')",'#f1f5f9');
+  h+=row('📠','إيجار المكن','ثابت / بالعداد / باقة ورق',"openRentals()",'#dbeafe');
   h+=row('🖨️','طباعة كل الفواتير','كل فواتير المبيعات PDF',"exportSalesPDF()",'#f5f3ff');
   document.getElementById('modal-title').textContent='⋯ المزيد — المبيعات';
   document.getElementById('modal-body').innerHTML=h;
@@ -12249,7 +12705,7 @@ function _saleCounterUpdate(){
   });
   var row=document.getElementById('sale-color-row'),lnk=document.getElementById('sale-color-link');
   if(row){
-    var showC=!!(last.c||_saleNum(v('sale-color-counter'))!==null||row.getAttribute('data-open')==='1');
+    var showC=!!(last.c||_saleNum(v('sale-color-counter'))!==null||row.getAttribute('data-open')==='1'||__counterFirst()==='color');
     row.style.display=showC?'':'none';
     if(lnk)lnk.style.display=showC?'none':'';
   }
@@ -12875,7 +13331,7 @@ function openKitsModal(){
   if(!ks.length)h+='<div style="text-align:center;color:#94a3b8;padding:16px;font-size:13px">مفيش أطقم لسه — اعمل حزمة فيها صنفين أو أكتر.</div>';
   ks.forEach(function(x){
     var kp=x.b.kitProductId?DB.products.find(function(p){return p.id===x.b.kitProductId;}):null;
-    h+='<div style="background:#f8fafc;border-radius:12px;padding:10px 12px;margin-bottom:8px"><div style="font-weight:800;font-size:14px">🧩 '+esc(x.b.name)+'</div>'+
+    h+='<div style="background:#f8fafc;border-radius:12px;padding:10px 12px;margin-bottom:8px"><div style="font-weight:800;font-size:14px">🧩 '+esc(x.b.name)+' <button class="btn btn-sm" onclick="editBundle('+x.i+')">✏️ تعديل</button></div>'+
       '<div style="font-size:11px;color:#64748b;margin:3px 0">'+(x.b.items||[]).map(function(it){return esc(it.name||'')+' ×'+(+it.qty||1);}).join(' • ')+'</div>'+
       '<div style="font-size:11.5px;margin-bottom:6px">'+(kp?'📦 الطقم في المخزن: <b>'+esc(kp.name)+'</b> (رصيد '+fmtQty(+kp.qty||0)+')':'<span style="color:#b45309">⚠️ مفيش صنف للطقم في المخزن (للتجميع والفكّ)</span>')+' <button type="button" onclick="kitLinkPick('+x.i+')" style="border:none;background:#e0e7ff;color:#3730a3;border-radius:7px;padding:2px 8px;font-size:11px;cursor:pointer">'+(kp?'تغيير':'🔗 اربط')+'</button></div>'+
       (kp?'<div style="display:flex;gap:6px"><button class="btn btn-outline" style="flex:1;font-size:13px" onclick="kitOpModal('+x.i+',\'break\')">🔧 فكّ طقم</button><button class="btn btn-outline" style="flex:1;font-size:13px" onclick="kitOpModal('+x.i+',\'assemble\')">🧩 تجميع طقم</button></div>':'')+'</div>';
@@ -13024,7 +13480,8 @@ function openBundlesSettings(){
     (list.length?list.map(function(b,i){
       return '<div style="display:flex;justify-content:space-between;align-items:center;background:#f8fafc;border-radius:9px;padding:9px 12px;margin-bottom:6px">'+
       '<div><b style="font-size:13px">📦 '+esc(b.name)+'</b><div style="font-size:11px;color:#94a3b8">'+b.items.length+' قطعة</div></div>'+
-      '<button onclick="delBundle('+i+')" style="background:#fee2e2;border:none;border-radius:7px;padding:5px 9px;color:#dc2626;font-weight:700;cursor:pointer">🗑️</button>'+
+      '<button onclick="editBundle('+i+')" style="background:#dbeafe;border:none;border-radius:7px;padding:5px 9px">✏️</button>'+
+'<button onclick="delBundle('+i+')" style="background:#fee2e2;border:none;border-radius:7px;padding:5px 9px;color:#dc2626;font-weight:700;cursor:pointer">🗑️</button>'+
       '</div>';
     }).join(''):'<div class="empty" style="padding:12px 0">لا توجد حزم بعد</div>')+
     '<button onclick="openAddBundleModal()" style="width:100%;padding:10px;background:#dbeafe;color:#1e40af;border:none;border-radius:9px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-top:8px">+ حزمة جديدة</button>'+
@@ -13036,7 +13493,13 @@ async function delBundle(i){
   await persist();
   openBundlesSettings();
 }
-function openAddBundleModal(){
+var _bundleEditIdx=null;
+function editBundle(i){ // ⚠️ v461
+  var b=DB.settings.bundles[i]; openAddBundleModal(); _bundleEditIdx=i;
+  _bundleDraftItems=(b.items||[]).map(function(x){return Object.assign({},x);});
+  document.getElementById('modal-title').textContent='✏️ تعديل '+b.name; document.getElementById('bundle-name').value=b.name; renderBundleDraftList();
+}
+function openAddBundleModal(){ _bundleEditIdx=null;
   _bundleDraftItems=[];
   document.getElementById('modal-title').textContent='📦 حزمة جديدة';
   document.getElementById('modal-body').innerHTML=
@@ -13080,7 +13543,9 @@ async function saveBundleDraft(){
   var name=v('bundle-name').trim();
   if(!name)return showToast('⚠️ اكتب اسم الحزمة','#dc2626');
   if(!_bundleDraftItems.length)return showToast('⚠️ ضيف قطعة واحدة على الأقل','#dc2626');
-  DB.settings.bundles=(DB.settings.bundles||[]).concat([{name:name,items:_bundleDraftItems.slice()}]);
+  if(_bundleEditIdx!==null) Object.assign(DB.settings.bundles[_bundleEditIdx],{name:name,items:_bundleDraftItems.slice()});
+  else DB.settings.bundles=(DB.settings.bundles||[]).concat([{name:name,items:_bundleDraftItems.slice()}]);
+  __pushSettingsToServer();
   await persist();
   showToast('✅ اتحفظت الحزمة','#16a34a');
   openBundlesSettings();
@@ -13343,6 +13808,7 @@ function addServiceLine(){addServiceInline();}
 // فعلاً بيمثل "الموجود جاهز للبيع الآن".
 
 async function saveSale(){
+  if(!__rentedGuard()) return; // v458
   var __editingSale = !!_saleId;
   if(!__hasPerm('sales', __editingSale?'can_update':'can_insert')){
     showToast('🚫 مفيش صلاحية '+(__editingSale?'تعديل':'إضافة')+' فواتير. كلم المالك.', '#dc2626');
@@ -13533,7 +13999,9 @@ if(customer&&(v('sale-serial')||v('sale-model')))syncClientFromSale(customer,v('
       _saleFromMovementId=null;
     }
     await persist();
-    closeModal();renderSales();renderHome();
+    await __saleInstallApply(obj.id); // v454
+  await __rentalApply(obj); // v455
+  closeModal();renderSales();renderHome();
     if(_saleNextSameCustomer){ // v232 — فتح فاتورة جديدة بنفس اسم العميل بس، باقي البيانات فاضية للمكنة التالية
       _saleNextSameCustomer=false;
       setTimeout(function(){openSaleModal();setTimeout(function(){var ci=document.getElementById('sale-customer');if(ci)ci.value=customer;},60);},250);
@@ -13883,7 +14351,7 @@ function renderLedger(customerName){
       var pm=s.payment_method||'كاش';
       var profit=_saleNetProfit(s);
       return '<div class="ledger-row"><div><div style="font-weight:700;font-size:13px">'+fmtDate(s.date)+'</div>'+
-        (s.serial?'<div style="font-size:11px;color:#94a3b8">سيريال: '+esc(s.serial)+'</div>':'')+
+        (s.serial?'<div style="font-size:11px;color:#94a3b8">'+(__machLabel(s.customer,s.serial)?esc(__machLabel(s.customer,s.serial))+' — ':'')+'سيريال: '+esc(s.serial)+'</div>':'')+
         '<div style="font-size:10px;color:#64748b">'+pm+'</div>'+
         '</div><div style="text-align:left"><div class="ledger-credit">'+fmt(s.total)+'</div>'+
         '<div style="font-size:11px;color:#64748b">مدفوع: '+fmt(s.paid||0)+'</div>'+
@@ -16071,6 +16539,7 @@ function renderDebts(){
           :'')+
           '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
           (!dPaid?'<button class="btn btn-sm" style="background:#dcfce7;color:#15803d;border:none;border-radius:8px;padding:6px 12px" onclick="openPayDebtModal(\''+d.id+'\')">💰 سداد</button>':'')+
+(!dPaid?'<button class="btn btn-sm" style="background:#fef9c3;color:#854d0e;border:none;border-radius:8px;padding:6px 12px" onclick="openInstallments(\''+d.id+'\')">📅 '+((DB.settings.installments||{})[d.id]?'الأقساط':'تقسيط')+'</button>':'')+
           '<button class="btn btn-sm" style="background:#f5f3ff;color:#7c3aed;border:none;border-radius:8px;padding:6px 12px" onclick="printDebt(\''+d.id+'\')">🖨️</button>'+
           '<button class="btn btn-sm" style="background:#ecfeff;color:#0e7490;border:none;border-radius:8px;padding:6px 12px" onclick="_debtLedger(\''+d.id+'\')">📒 كشف</button>'+
           '<button class="btn btn-sm btn-outline" onclick="openEditDebtModal(\''+d.id+'\')">✏️</button>'+
@@ -17149,6 +17618,7 @@ function addExpSubcategory(cat,sub){
 
 // ===== مصروف سريع (مدفوع فعلاً) =====
 function openExpenseModal(prefill){
+  setTimeout(function(){var m=document.getElementById('modal-body');if(!prefill&&m&&!document.getElementById('se-open'))m.insertAdjacentHTML('afterbegin','<button type="button" id="se-open" class="btn btn-full" style="background:#fef3c7;color:#92400e;margin-bottom:8px" onclick="openStockExpense()">🧴 مصروف قطع من المخزون</button>');},0); // v451
   var __fx=!!(prefill&&prefill.fixedMode); // ⚠️ v400 — وضع «التزام شهري»: نفس فورم المصروف بالظبط، بس بيتسجّل كالتزام بدل مصروف مدفوع
   document.getElementById('modal-title').textContent=__fx?'📌 التزام شهري ثابت':((prefill&&prefill.editId)?'✏️ تعديل مصروف':(prefill?'💸 نسخ مصروف سابق':'💸 تسجيل مصروف مدفوع'));
   var cats=getExpCategories();
@@ -23551,7 +24021,7 @@ function renderFinancialLedger(){
   });
   // مصروفات (فيها الرواتب والسلف والالتزامات الدورية كلها لأنها بتتسجل كمصروف)
   DB.expenses.forEach(function(e){
-    if(!e.date||!inRange(e.date))return;
+    if(!e.date||!inRange(e.date)||e.source==='internal_use'||e.source==='stocktake')return;
     var lbl=e.is_advance?'سلفة':(e.type==='رواتب'?'راتب':'مصروف');
     events.push({date:e.date,icon:e.is_advance?'💵':(e.type==='رواتب'?'👤':'💸'),type:lbl,desc:(e.note||e.label||e.type||'—'),amount:e.amount,sign:-1,nav:'openEditExpenseModal(\''+e.id+'\')'});
   });
@@ -24580,7 +25050,7 @@ function _computeBalanceSheet(asOfDate){
   // خصمناها تاني هنا كمصروف، يبقى بنخصم نفس الفلوس مرتين من الكاش. فبنستبعدها من حساب
   // الكاش بس (وبتفضل متحسوبة كخسارة حقيقية في تقرير الأرباح totalExp تحت، لأنها فعلاً
   // خسارة اقتصادية حتى لو مش حدث نقدي جديد وقت تسجيلها).
-  var totalPaidOutCash=expenses.filter(function(x){return x.source!=='damaged_item'&&x.source!=='scrap_writeoff'&&x.source!=='accrued_expense'&&x.source!=='debt_discount';}).reduce(function(s,x){return s+x.amount;},0); // ⚠️ v298 — خسارة الاسكراب مش حدث نقدي (التكلفة اتدفعت وقت شراء الماكينة)
+  var totalPaidOutCash=expenses.filter(function(x){return x.source!=='stocktake'&&x.source!=='internal_use'&&x.source!=='damaged_item'&&x.source!=='scrap_writeoff'&&x.source!=='accrued_expense'&&x.source!=='debt_discount';}).reduce(function(s,x){return s+x.amount;},0); // ⚠️ v298 — خسارة الاسكراب مش حدث نقدي (التكلفة اتدفعت وقت شراء الماكينة)
   // رصيد افتتاحي — أي مبلغ كان موجوداً فعلياً في الخزنة قبل بدء استخدام النظام
   // (بديل صحيح محاسبياً عن كتابة "أرباح محتجزة" داخل رأس المال، لأن الرصيد الافتتاحي
   // ليس ربحاً من عمليات مسجّلة هنا ولا رأس مال جديد، فلا يجب أن يدخل في totalHistoricalProfit)
@@ -26980,6 +27450,7 @@ function renderSettings(){
       return '<button onclick="setBackupInterval('+opt[1]+');renderSettings()" style="padding:8px 12px;border:2px solid '+(active?'#2563eb':'#e2e8f0')+';border-radius:9px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:'+(active?'#dbeafe':'#fff')+';color:'+(active?'#1e40af':'#64748b')+'">'+opt[0]+'</button>';
     }).join('')+'</div></div>'+
     '<button class="settings-btn success" onclick="exportBackup()">📤 تصدير نسخة الآن</button>'+
+(window.__isOwner?'<button class="settings-btn" onclick="openCsvImport()" style="margin-bottom:8px">🔄 نقل بيانات من برنامج تاني (CSV)</button>':'')+
     (window.__isOwner?'<button class="settings-btn" onclick="exportServerBackup()" style="margin-top:8px">☁️ نسخة من السيرفر (للمالك)</button>':'')+
     '<button class="settings-btn" onclick="document.getElementById(\'import-file\').click()" style="margin-top:8px">📥 استيراد نسخة</button>'+
     '<input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(this)">'+
@@ -29031,7 +29502,7 @@ function __auditBalanceSheet(){
   var stockedPurch=0; purchases.forEach(function(pu){(pu.items||[]).forEach(function(it){ if(it.scrapMachineId) return; var linked=it.productId&&it.productId!=='__new__'; if(linked||it.addToStock===true) stockedPurch+=(it.qty||0)*(it.price||0); });});
   var consInIds={}; products.forEach(function(p){ if(p.consignment==='in') consInIds[p.id]=1; });
   var cogsNonScrap=0; sales.forEach(function(s){(s.items||[]).forEach(function(it){ if(it.fromScrap||consInIds[it.productId||it.product_id]) return; cogsNonScrap+=(it.qty||0)*(it.buyPrice||it.buy_price||0); });});
-  var stkShort=(DB.expenses||[]).filter(function(e){return e.source==='stocktake';}).reduce(function(s,e){return s+(e.amount||0);},0);
+  var stkShort=(DB.expenses||[]).filter(function(e){return e.source==='stocktake'||e.source==='internal_use';}).reduce(function(s,e){return s+(e.amount||0);},0);
   var stkSurplus=(acc.inventory_adjustments||[]).reduce(function(s,x){return s+(x.amount||0);},0);
   var invSum=nowNonScrap-(opValue+stockedPurch-cogsNonScrap+stkSurplus-stkShort);
   inv.sort(function(a,b){return Math.abs(b.undocumented_value)-Math.abs(a.undocumented_value);});
@@ -29326,7 +29797,8 @@ function printInvoice(id){
     '<div class="info-row"><span><b>العميل:</b></span><span>'+clientDisp(s.customer,s.serial)+'</span></div>'+
     '<div class="info-row"><span><b>رقم الفاتورة:</b></span><span dir="ltr">#'+_saleNo(s)+'</span></div>'+
     '<div class="info-row"><span><b>التاريخ:</b></span><span>'+esc(fmtDate(s.date))+'</span></div>'+
-    (s.serial?'<div class="info-row"><span><b>السيريال:</b></span><span>'+esc(s.serial)+'</span></div>':'')+
+    (__machLabel(s.customer,s.serial)?'<div class="info-row"><span><b>المكنة:</b></span><span>'+esc(__machLabel(s.customer,s.serial))+'</span></div>':'')+
+(s.serial?'<div class="info-row"><span><b>السيريال:</b></span><span>'+esc(s.serial)+'</span></div>':'')+
     (s.model?'<div class="info-row"><span><b>الموديل:</b></span><span>'+esc(s.model)+'</span></div>':'')+
     (s.counter?'<div class="info-row"><span><b>العداد:</b></span><span>'+esc(s.counter)+((s.color_counter||s.colorCounter)?' | ألوان: '+esc(s.color_counter||s.colorCounter):'')+'</span></div>':'')+
     '<br>'+
@@ -29472,6 +29944,31 @@ async function exportAllSectionsPDF(){
   });
 }
 
+// ⚠️ v447 — تعديل تصنيف كذا صنف مرة واحدة
+function openBulkEdit(){
+  var uniq=function(a){return a.map(function(x){return x;}).filter(function(x,i,s){return x&&s.indexOf(x)===i;});};
+  var col=function(k){return DB.products.map(function(p){return p[k];});};
+  var sel=function(id,label,list){return '<label style="display:block;font-weight:800;margin:8px 0 4px">'+label+'</label><select id="'+id+'" class="search-input" style="width:100%"><option value="">— من غير تغيير —</option>'+uniq(list).map(function(v){return '<option value="'+esc(v)+'">'+esc(v)+'</option>';}).join('')+'</select>';};
+  document.getElementById('modal-title').textContent='✏️ تصنيف '+Object.keys(_selected).length+' صنف';
+  document.getElementById('modal-body').innerHTML=
+    sel('bulk-company','الشركة',(DB.settings.companies||[]).concat(col('company')))+
+    sel('bulk-tech','انك جيت / ليزر',(DB.settings.techTypes||[]).concat(col('tech_type')))+
+    sel('bulk-unit','النوع',(DB.settings.partTypes||[]).concat(DB.settings.machineTypes||[]))+
+    '<button class="btn" style="width:100%;margin-top:12px;background:#16a34a;color:#fff" onclick="saveBulkEdit()">حفظ</button>';
+  openModal();
+}
+async function saveBulkEdit(){
+  if(!__hasPerm('products','can_update')){__permDeny('products','upd');return;}
+  var patch={};[['company','bulk-company'],['tech_type','bulk-tech'],['unit','bulk-unit']].forEach(function(f){var v=document.getElementById(f[1]).value;if(v)patch[f[0]]=v;});
+  if(!Object.keys(patch).length){showToast('اختار حاجة تغيّرها','#dc2626');return;}
+  var ids=Object.keys(_selected);closeModal();cancelMultiSelect();
+  for(var i=0;i<ids.length;i++){
+    var p=DB.products.find(function(x){return String(x.id)===ids[i];});if(!p)continue;
+    var d=Object.assign({},patch,{updated_at:new Date().toISOString()});
+    Object.assign(p,d);await dbUpdate('products',p.id,d);
+  }
+  renderInventory();showToast('✅ اتعدّل '+ids.length+' صنف','#16a34a');
+}
 function updateMsToolbar(){
   var bar = document.getElementById(_multiToolbarId);
   if(!bar) return;
@@ -29481,6 +29978,7 @@ function updateMsToolbar(){
     '<span style="font-size:13px;font-weight:700">تم تحديد '+count+_sumTxt+'</span>'+
     '<div style="display:flex;gap:6px;margin-right:auto;flex-wrap:wrap">'+
     (count>0?'<button class="btn btn-sm" style="background:#ede9fe;color:#7c3aed" onclick="printSelectedGeneric()">🖨️ طباعة ('+count+')</button>':'')+
+    (count>0&&_multiTable==='products'&&__hasPerm('products','can_update')?'<button class="btn btn-sm" style="background:#dbeafe;color:#1d4ed8" onclick="openBulkEdit()">✏️ تصنيف ('+count+')</button>':'')+
     (count>=2&&_multiTable==='products'?'<button class="btn btn-sm" style="background:#fef9c3;color:#92400e" onclick="openMergeConfirm(Object.keys(_selected))">🔗 دمج ('+count+')</button>':'')+
     (count>0?'<button class="btn btn-sm btn-red" onclick="deleteSelected()">🗑️ حذف ('+count+')</button>':'')+ 
     (count>0?'<button class="btn btn-sm" style="background:#dcfce7;color:#15803d" onclick="exportSelected()">📤 تصدير</button>':'')+
@@ -32831,7 +33329,8 @@ function openAddMachineModal(clientId){
   document.getElementById('modal-title').textContent='🖨️ إضافة ماكينة — '+esc(c.name);
   document.getElementById('modal-body').innerHTML=
     fld('nm-model','الموديل','text','','مثال: 5290 Ep',true)+
-    fld('nm-serial','السيريال','text','')+
+    fld('nm-nick','اسم المكنة (مثال: مكنة الاستقبال)','text','')+
+fld('nm-serial','السيريال','text','')+
     fld('nm-no','رقم المكنة (بيظهر في الفاتورة للشركات: شركة — فرع — مكنة رقم)','number',String(_nextMachineNo(c)))+
     fld('nm-counter','العداد الأسود','number','')+
     fld('nm-color','العداد الألوان','number','')+
@@ -32848,7 +33347,7 @@ function openAddMachineModal(clientId){
 async function saveMachine(clientId){
   var model=v('nm-model');if(!model)return showToast('⚠️ الموديل مطلوب','#dc2626');
   var _c0=DB.clients.find(function(x){return x.id===clientId;});
-  var nm={id:genId(),model:model,serial:v('nm-serial'),no:(+v('nm-no')>0?+v('nm-no'):(_c0?_nextMachineNo(_c0):1)),counter:v('nm-counter'),color_counter:v('nm-color'),date:v('nm-date'),notes:v('nm-notes'),status:v('nm-status-val')||'active'};
+  var nm={id:genId(),model:model,nick:v('nm-nick'),serial:v('nm-serial'),no:(+v('nm-no')>0?+v('nm-no'):(_c0?_nextMachineNo(_c0):1)),counter:v('nm-counter'),color_counter:v('nm-color'),date:v('nm-date'),notes:v('nm-notes'),status:v('nm-status-val')||'active'};
   DB.clients=DB.clients.map(function(c){return c.id!==clientId?c:Object.assign({},c,{machines:_machinesWithNo(c).concat([nm])});});
   if(v('nm-serial'))addArchive('serials',v('nm-serial'));
   await persist();closeModal();renderClients();showToast('✅ تم إضافة الماكينة','#16a34a');
@@ -32933,7 +33432,8 @@ function openEditMachineModal(clientId,machineId){
   document.getElementById('modal-title').textContent='✏️ تعديل الماكينة';
   document.getElementById('modal-body').innerHTML=
     fld('em-model','الموديل','text',m.model||'')+
-    fld('em-serial','السيريال','text',m.serial||'')+
+    fld('em-nick','اسم المكنة','text',m.nick||'')+
+fld('em-serial','السيريال','text',m.serial||'')+
     fld('em-no','رقم المكنة (بيظهر في الفاتورة للشركات)','number',String(_machineNoOf(c,m)||''))+
     fld('em-counter','العداد الأسود','number',m.counter||'')+
     fld('em-color','العداد الألوان','number',m.color_counter||'')+
@@ -32951,7 +33451,7 @@ async function saveEditMachine(clientId,machineId){
   DB.clients=DB.clients.map(function(c){
     if(c.id!==clientId)return c;
     return Object.assign({},c,{machines:_machinesWithNo(c).map(function(m){
-      return m.id!==machineId?m:Object.assign({},m,{model:v('em-model'),serial:v('em-serial'),no:(+v('em-no')>0?+v('em-no'):m.no),counter:v('em-counter'),color_counter:v('em-color'),notes:v('em-notes'),status:v('em-status-val')||'active'});
+      return m.id!==machineId?m:Object.assign({},m,{model:v('em-model'),nick:v('em-nick'),serial:v('em-serial'),no:(+v('em-no')>0?+v('em-no'):m.no),counter:v('em-counter'),color_counter:v('em-color'),notes:v('em-notes'),status:v('em-status-val')||'active'});
     })});
   });
   await persist();closeModal();renderClients();showToast('✅ تم تعديل الماكينة','#16a34a');
@@ -38371,13 +38871,20 @@ function renderMore(){
 
 
 var _invTab='list';
+function __statsBest(){ // ⚠️ v461
+  var box=document.getElementById('inv-best');
+  if(!box){ box=document.createElement('div'); box.id='inv-best'; document.getElementById('inv-stats').appendChild(box); }
+  else document.getElementById('inv-stats').appendChild(box);
+  var top=_computeBestSellers().slice(0,10);
+  box.innerHTML='<div class="card" style="margin-top:10px;padding:12px"><b>🏆 الأكثر مبيعًا</b>'+(top.length?top.map(function(r,i){return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px"><span>'+(i+1)+'. '+esc(r.name)+'</span><b>'+r.qty+'</b></div>';}).join(''):'<div class="empty">مفيش بيانات بيع لسه</div>')+'</div>';
+}
 function switchInvTab(tab){
   _invTab=tab;
   document.getElementById('inv-main').style.display=tab==='list'?'block':'none';
   document.getElementById('inv-stats').style.display=tab==='stats'?'block':'none';
-  document.getElementById('inv-compare').style.display=tab==='compare'?'block':'none';
+  document.getElementById('inv-compare').style.display=(tab==='compare'||tab==='stats')?'block':'none';
   document.getElementById('inv-stocktake').style.display=tab==='stocktake'?'block':'none';
-  if(tab==='stats')renderInventoryStats();
+  if(tab==='stats'){renderInventoryStats();renderInventoryCompare();__statsBest();}
   else if(tab==='compare')renderInventoryCompare();
   else if(tab==='stocktake')renderStocktake();
   else renderInventory();
@@ -39008,6 +39515,7 @@ try{
   window.addEventListener('popstate', function(e){
     if(__peekOpen&&_movPeekClose()){history.pushState({trap:true},'','');return;} // v255
     if(__modalBack()){history.pushState({trap:true},'','');return;} // v252 — النافذة المفتوحة الأول
+    if(__invSubBack()){history.pushState({trap:true},'','');return;} // v447
     if(_navHistory.length>1){
       navigateBack();
       history.pushState({trap:true},'','');
